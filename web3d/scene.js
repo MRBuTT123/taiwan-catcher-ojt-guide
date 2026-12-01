@@ -1787,21 +1787,21 @@
     this.fillerSnackGroup.visible = false;
     this.displayRoot.add(this.fillerSnackGroup);
 
-    // --- Step 3: Base Layer Face-Up Plushies (tightly packed OUTSIDE the empty L-shaped chute corridor!) ---
-    // Empty L-corridor around chute: Right leg x in [-0.07..+0.15], z in [-0.14..+0.42]; Back leg x in [-0.44..+0.15], z in [-0.14..+0.05]
+    // --- Step 3: Base Layer Face-Up Plushies (tightly packed across ENTIRE deck, including underneath the L-corridor!) ---
     // Cardboard box bounds: x: -0.12..+0.24, z: -0.41..-0.15, top y = 1.115
     this.baseLayerGroup = new THREE.Group();
     var baseLowerCoords = [
-      // Right playfield OUTSIDE the L-corridor (x >= 0.23)
-      [0.23, 0.34], [0.37, 0.34],
-      [0.23, 0.19], [0.37, 0.19],
-      [0.23, 0.04], [0.37, 0.04],
-      [0.23, -0.10], [0.37, -0.10],
+      // Right apron (full 3 columns including under right leg of L-corridor)
+      [0.05, 0.34], [0.21, 0.34], [0.37, 0.34],
+      [0.05, 0.19], [0.21, 0.19], [0.37, 0.19],
+      [0.05, 0.04], [0.21, 0.04], [0.37, 0.04],
+      // Strip directly under back leg of L-corridor (cleanly in front of box wall z = -0.15)
+      [-0.36, -0.07], [-0.22, -0.07], [-0.08, -0.07], [0.07, -0.07], [0.22, -0.07],
       // Right strip beside box (x = 0.37)
-      [0.37, -0.24], [0.37, -0.37],
-      // Back-left area BEHIND the L-corridor (z <= -0.23)
-      [-0.24, -0.24], [-0.36, -0.24],
-      [-0.24, -0.36], [-0.36, -0.36]
+      [0.37, -0.10], [0.37, -0.24], [0.37, -0.37],
+      // Back-left area behind L-corridor & beside box
+      [-0.24, -0.22], [-0.36, -0.22],
+      [-0.24, -0.35], [-0.36, -0.35]
     ];
     baseLowerCoords.forEach(function (pt, idx) {
       var p = createKawaiiPlush(this.plushGeos, idx, 0.92);
@@ -1937,15 +1937,15 @@
 
   CatcherScene.prototype._applyChuteGap = function () {
     var g = clamp(this.chuteGap, 0, 1);
-    var shift = lerp(0.0, 0.09, g);
+    var shift = lerp(0.0, 0.08, g);
 
-    // ONLY 3 plushies sit along the otherwise EMPTY L-shaped chute corridor (matching staff SOP diagram!):
-    // A: Midway along right side of drop chute (with open empty space before & after A!)
-    this.plushA.position.set(0.03 + shift, 0.995, 0.23);
+    // ONLY 3 upright plushies (A, B, C) stand ON TOP OF the flat face-up base layer inside the L-corridor!
+    // A: Midway along right side of drop chute
+    this.plushA.position.set(0.03 + shift, 1.092, 0.23);
     // B: Inner diagonal corner of the L-corridor
-    this.plushB.position.set(0.03 + shift, 0.995, -0.055 - shift * 0.55);
-    // C: Midway along back side of drop chute (with open empty space left & right of C!)
-    this.plushC.position.set(-0.25, 0.995, -0.055 - shift * 0.55);
+    this.plushB.position.set(0.03 + shift, 1.092, -0.055 - shift * 0.45);
+    // C: Midway along back side of drop chute
+    this.plushC.position.set(-0.25, 1.092, -0.055 - shift * 0.45);
 
     if (this.tossGapHighlight) {
       this._rebuildTossGapHighlight();
@@ -2165,25 +2165,43 @@
       this.tossGapHighlight.remove(child);
     }
     var g = clamp(this.chuteGap, 0, 1);
-    var gapW = lerp(0.14, 0.23, g);
+    var gapW = lerp(0.14, 0.22, g);
     var col = g < 0.25 ? 0x0284c7 : (g <= 0.65 ? 0x10b981 : 0xd97706);
     var mat = new THREE.MeshBasicMaterial({
       color: col,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.30,
       side: THREE.DoubleSide,
       depthWrite: false
     });
-    // Strip along entire right leg of L-corridor (open empty toss zone!)
+    // Translucent highlight hovering right above the flat face-up base layer (y = 1.078) so BOTH the base layer underneath AND the empty upper L-zone read clearly!
     var stripR = new THREE.Mesh(new THREE.PlaneGeometry(gapW, 0.39), mat);
     stripR.rotation.x = -Math.PI / 2;
-    stripR.position.set(-0.068 + gapW / 2, 0.986, 0.245);
-    // Strip along entire back leg of L-corridor
+    stripR.position.set(-0.068 + gapW / 2, 1.078, 0.245);
     var stripB = new THREE.Mesh(new THREE.PlaneGeometry(0.39 + gapW, gapW), mat);
     stripB.rotation.x = -Math.PI / 2;
-    stripB.position.set(-0.265 + gapW / 2, 0.986, 0.050 - gapW / 2);
+    stripB.position.set(-0.265 + gapW / 2, 1.078, 0.050 - gapW / 2);
 
-    this.tossGapHighlight.add(stripR, stripB);
+    // Crisp outer emerald boundary line outlining the empty L-corridor (like staff SOP diagram!)
+    var xIn = -0.068;
+    var xOut = xIn + gapW;
+    var zFront = 0.44;
+    var zIn = 0.050;
+    var zBack = zIn - gapW;
+    var xLeft = -0.46;
+    var outlinePts = [
+      new THREE.Vector3(xIn, 1.081, zFront),
+      new THREE.Vector3(xOut, 1.081, zFront),
+      new THREE.Vector3(xOut, 1.081, zBack),
+      new THREE.Vector3(xLeft, 1.081, zBack),
+      new THREE.Vector3(xLeft, 1.081, zIn),
+      new THREE.Vector3(xIn, 1.081, zIn),
+      new THREE.Vector3(xIn, 1.081, zFront)
+    ];
+    var outlineGeo = new THREE.BufferGeometry().setFromPoints(outlinePts);
+    var outlineLine = new THREE.Line(outlineGeo, new THREE.LineBasicMaterial({ color: col }));
+
+    this.tossGapHighlight.add(stripR, stripB, outlineLine);
   };
 
   CatcherScene.prototype._updateLabVisualGuides = function () {
