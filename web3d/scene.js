@@ -1787,21 +1787,21 @@
     this.fillerSnackGroup.visible = false;
     this.displayRoot.add(this.fillerSnackGroup);
 
-    // --- Step 3: Base Layer Face-Up Plushies (tightly packed around & neatly covering top of Step 2 cardboard box!) ---
+    // --- Step 3: Base Layer Face-Up Plushies (tightly packed OUTSIDE the empty L-shaped chute corridor!) ---
+    // Empty L-corridor around chute: Right leg x in [-0.07..+0.15], z in [-0.14..+0.42]; Back leg x in [-0.44..+0.15], z in [-0.14..+0.05]
     // Cardboard box bounds: x: -0.12..+0.24, z: -0.41..-0.15, top y = 1.115
     this.baseLayerGroup = new THREE.Group();
     var baseLowerCoords = [
-      // Front-right apron (cleanly in front of box front wall z = -0.15)
-      [0.05, 0.34], [0.21, 0.34], [0.37, 0.34],
-      [0.05, 0.19], [0.21, 0.19], [0.37, 0.19],
-      [0.05, 0.04], [0.21, 0.04], [0.37, 0.04],
-      [-0.08, -0.07], [0.07, -0.07], [0.22, -0.07],
-      // Right strip beside box (box ends at x = +0.24)
-      [0.36, -0.10], [0.36, -0.24], [0.36, -0.37],
-      // Back-left strip beside box (box starts at x = -0.12)
-      [-0.24, -0.07], [-0.36, -0.07],
-      [-0.24, -0.21], [-0.36, -0.21],
-      [-0.24, -0.35], [-0.36, -0.35]
+      // Right playfield OUTSIDE the L-corridor (x >= 0.23)
+      [0.23, 0.34], [0.37, 0.34],
+      [0.23, 0.19], [0.37, 0.19],
+      [0.23, 0.04], [0.37, 0.04],
+      [0.23, -0.10], [0.37, -0.10],
+      // Right strip beside box (x = 0.37)
+      [0.37, -0.24], [0.37, -0.37],
+      // Back-left area BEHIND the L-corridor (z <= -0.23)
+      [-0.24, -0.24], [-0.36, -0.24],
+      [-0.24, -0.36], [-0.36, -0.36]
     ];
     baseLowerCoords.forEach(function (pt, idx) {
       var p = createKawaiiPlush(this.plushGeos, idx, 0.92);
@@ -1811,10 +1811,10 @@
       this.baseLayerGroup.add(p);
     }, this);
 
-    // Tightly packed 3x2 face-up plush layer completely covering the cardboard box top (y = 1.148)
+    // Tightly packed 3x2 face-up plush layer covering the cardboard box top (y = 1.148, z <= -0.21)
     var baseOnBoxCoords = [
-      [-0.07, -0.20], [0.06, -0.20], [0.19, -0.20],
-      [-0.07, -0.34], [0.06, -0.34], [0.19, -0.34]
+      [-0.07, -0.22], [0.06, -0.22], [0.19, -0.22],
+      [-0.07, -0.35], [0.06, -0.35], [0.19, -0.35]
     ];
     baseOnBoxCoords.forEach(function (pt, idx) {
       var p = createKawaiiPlush(this.plushGeos, idx + 2, 0.92);
@@ -1825,31 +1825,31 @@
     }, this);
     this.displayRoot.add(this.baseLayerGroup);
 
-    // --- Step 4: Perimeter Layers Facing Outward Toward Player (+Z) — completely concealing cardboard box! ---
+    // --- Step 4: Perimeter Layers Facing Outward Toward Player (+Z) — keeping the L-shaped chute corridor 100% CLEAR! ---
     this.perimeterGroup = new THREE.Group();
     var perimSpecs = [
-      // Front-right edge facing straight toward viewer
-      { x: 0.19, y: 1.07, z: 0.34, ry: 0.06, rx: -0.12, pal: 0 },
-      { x: 0.34, y: 1.07, z: 0.34, ry: -0.12, rx: -0.10, pal: 1 },
-      // Right glass wall angled toward front-right viewer
-      { x: 0.36, y: 1.08, z: 0.17, ry: 0.45, rx: -0.10, pal: 2 },
-      { x: 0.36, y: 1.09, z: -0.01, ry: 0.35, rx: -0.12, pal: 3 },
-      { x: 0.36, y: 1.11, z: -0.17, ry: 0.25, rx: -0.12, pal: 4 },
-      { x: 0.35, y: 1.12, z: -0.32, ry: 0.20, rx: -0.12, pal: 0 },
-      // Front & left plush curtain hugging right against cardboard box so ZERO box shows!
-      { x: -0.14, y: 1.08, z: -0.10, ry: -0.10, rx: -0.12, pal: 3 },
-      { x: -0.01, y: 1.08, z: -0.10, ry: -0.05, rx: -0.12, pal: 0 },
-      { x: 0.13, y: 1.08, z: -0.10, ry: 0.05, rx: -0.12, pal: 1 },
-      { x: 0.25, y: 1.09, z: -0.11, ry: 0.12, rx: -0.12, pal: 2 },
-      { x: -0.22, y: 1.08, z: -0.22, ry: 0.24, rx: -0.10, pal: 1 },
-      { x: -0.22, y: 1.09, z: -0.34, ry: 0.20, rx: -0.10, pal: 4 },
-      // Back wall row perched above the concealed cardboard box, facing player
-      { x: 0.20, y: 1.21, z: -0.34, ry: 0.05, rx: -0.10, pal: 1 },
-      { x: 0.06, y: 1.21, z: -0.34, ry: 0.0, rx: -0.10, pal: 0 },
-      { x: -0.09, y: 1.21, z: -0.34, ry: -0.08, rx: -0.10, pal: 2 },
-      { x: -0.34, y: 1.09, z: -0.34, ry: 0.18, rx: -0.10, pal: 4 },
-      // Left wall behind chute facing front-left
-      { x: -0.36, y: 1.08, z: -0.18, ry: 0.38, rx: -0.10, pal: 3 }
+      // Front-right edge (strictly outside L-corridor: x >= 0.24)
+      { x: 0.24, y: 1.07, z: 0.34, ry: 0.06, rx: -0.12, pal: 0 },
+      { x: 0.37, y: 1.07, z: 0.34, ry: -0.12, rx: -0.10, pal: 1 },
+      // Right glass wall & second column outside L-corridor
+      { x: 0.24, y: 1.07, z: 0.18, ry: 0.12, rx: -0.12, pal: 4 },
+      { x: 0.24, y: 1.08, z: 0.02, ry: 0.10, rx: -0.12, pal: 1 },
+      { x: 0.37, y: 1.08, z: 0.18, ry: 0.42, rx: -0.10, pal: 2 },
+      { x: 0.37, y: 1.09, z: 0.01, ry: 0.35, rx: -0.12, pal: 3 },
+      { x: 0.37, y: 1.11, z: -0.16, ry: 0.25, rx: -0.12, pal: 4 },
+      { x: 0.36, y: 1.12, z: -0.32, ry: 0.20, rx: -0.12, pal: 0 },
+      // Back row strictly BEHIND the empty L-corridor (z <= -0.21)
+      { x: 0.23, y: 1.14, z: -0.19, ry: 0.10, rx: -0.12, pal: 2 },
+      { x: 0.08, y: 1.16, z: -0.20, ry: -0.04, rx: -0.12, pal: 0 },
+      { x: -0.08, y: 1.16, z: -0.20, ry: -0.08, rx: -0.12, pal: 3 },
+      { x: -0.23, y: 1.08, z: -0.22, ry: 0.20, rx: -0.10, pal: 1 },
+      { x: -0.36, y: 1.08, z: -0.22, ry: 0.34, rx: -0.10, pal: 3 },
+      // Rear wall row facing player
+      { x: 0.21, y: 1.21, z: -0.35, ry: 0.05, rx: -0.10, pal: 1 },
+      { x: 0.06, y: 1.21, z: -0.35, ry: 0.0, rx: -0.10, pal: 0 },
+      { x: -0.09, y: 1.21, z: -0.35, ry: -0.08, rx: -0.10, pal: 2 },
+      { x: -0.23, y: 1.09, z: -0.35, ry: 0.12, rx: -0.10, pal: 4 },
+      { x: -0.36, y: 1.09, z: -0.35, ry: 0.20, rx: -0.10, pal: 0 }
     ];
     perimSpecs.forEach(function (sp) {
       var p = createKawaiiPlush(this.plushGeos, sp.pal, 1.0);
@@ -1859,36 +1859,32 @@
     }, this);
     this.displayRoot.add(this.perimeterGroup);
 
-    // --- Step 5: Chute Edge Key Points A, B, C & Adjustable Playfield Plushies ---
+    // --- Step 5: ONLY 3 Key Plushies at Points A, B, C inside the otherwise EMPTY L-shaped toss zone! ---
     this.chuteEdgeGroup = new THREE.Group();
-    this.plushA = createKawaiiPlush(this.plushGeos, 0, 1.02);
-    this.plushB = createKawaiiPlush(this.plushGeos, 1, 1.02);
-    this.plushC = createKawaiiPlush(this.plushGeos, 2, 1.02);
-    this.plushMid1 = createKawaiiPlush(this.plushGeos, 3, 0.98);
-    this.plushMid2 = createKawaiiPlush(this.plushGeos, 4, 0.98);
+    this.plushA = createKawaiiPlush(this.plushGeos, 0, 1.00);
+    this.plushB = createKawaiiPlush(this.plushGeos, 1, 1.00);
+    this.plushC = createKawaiiPlush(this.plushGeos, 2, 1.00);
 
-    this.plushA.rotation.set(-0.14, -0.18, 0);
-    this.plushB.rotation.set(-0.14, -0.35, 0);
-    this.plushC.rotation.set(-0.14, 0.12, 0);
-    this.plushMid1.rotation.set(-0.12, -0.12, 0);
-    this.plushMid2.rotation.set(-0.12, 0.15, 0);
+    this.plushA.rotation.set(-0.12, -0.16, 0);
+    this.plushB.rotation.set(-0.12, -0.32, 0);
+    this.plushC.rotation.set(-0.12, 0.10, 0);
 
-    this.chuteEdgeGroup.add(this.plushA, this.plushB, this.plushC, this.plushMid1, this.plushMid2);
+    this.chuteEdgeGroup.add(this.plushA, this.plushB, this.plushC);
     this.displayRoot.add(this.chuteEdgeGroup);
 
-    // --- Step 7: Elevated Back-Right Corner Slope Display (fully cloaks concealed cardboard riser!) ---
+    // --- Step 7: Elevated Back-Right Corner Slope Display (strictly outside L-corridor!) ---
     this.cornerSlopeGroup = new THREE.Group();
     var slopeSpecs = [
-      // Tier 2 mid-slope sealing the top of the concealed cardboard box
-      { x: -0.08, y: 1.21, z: -0.22, ry: -0.12, rx: -0.14, pal: 4 },
-      { x: 0.06, y: 1.23, z: -0.21, ry: -0.10, rx: -0.16, pal: 3 },
-      { x: 0.21, y: 1.25, z: -0.21, ry: -0.25, rx: -0.16, pal: 1 },
-      { x: 0.21, y: 1.18, z: -0.04, ry: -0.22, rx: -0.18, pal: 0 },
-      { x: 0.35, y: 1.24, z: -0.09, ry: -0.35, rx: -0.18, pal: 2 },
+      // Tier 2 mid-slope (kept cleanly outside empty L-zone: x >= 0.20 or z <= -0.22)
+      { x: -0.08, y: 1.22, z: -0.24, ry: -0.12, rx: -0.14, pal: 4 },
+      { x: 0.06, y: 1.24, z: -0.23, ry: -0.10, rx: -0.16, pal: 3 },
+      { x: 0.22, y: 1.25, z: -0.21, ry: -0.25, rx: -0.16, pal: 1 },
+      { x: 0.25, y: 1.18, z: -0.04, ry: -0.22, rx: -0.18, pal: 0 },
+      { x: 0.36, y: 1.24, z: -0.09, ry: -0.35, rx: -0.18, pal: 2 },
       // Tier 3 back-right crown
-      { x: 0.35, y: 1.33, z: -0.26, ry: -0.40, rx: -0.15, pal: 0 },
-      { x: 0.21, y: 1.36, z: -0.33, ry: -0.20, rx: -0.14, pal: 4 },
-      { x: 0.35, y: 1.41, z: -0.34, ry: -0.42, rx: -0.12, pal: 1 }
+      { x: 0.36, y: 1.33, z: -0.26, ry: -0.40, rx: -0.15, pal: 0 },
+      { x: 0.22, y: 1.36, z: -0.34, ry: -0.20, rx: -0.14, pal: 4 },
+      { x: 0.36, y: 1.41, z: -0.34, ry: -0.42, rx: -0.12, pal: 1 }
     ];
     slopeSpecs.forEach(function (sp) {
       var p = createKawaiiPlush(this.plushGeos, sp.pal, 1.0);
@@ -1941,18 +1937,15 @@
 
   CatcherScene.prototype._applyChuteGap = function () {
     var g = clamp(this.chuteGap, 0, 1);
-    var shift = lerp(0.015, 0.165, g);
+    var shift = lerp(0.0, 0.09, g);
 
-    // A: Front-right edge next to chute
-    this.plushA.position.set(-0.005 + shift, 1.075, 0.28);
-    // B: Inner diagonal corner of chute
-    this.plushB.position.set(0.015 + shift * 0.92, 1.08, -0.025 - shift * 0.65);
-    // C: Back-left behind chute
-    this.plushC.position.set(-0.27, 1.075, -0.035 - shift * 0.95);
-
-    // Neighbor filler plushies smoothly accommodate gap (keep clear of hero grab zone at x=0.14, z=0.14)
-    this.plushMid1.position.set(0.28 + shift * 0.30, 1.08, 0.14);
-    this.plushMid2.position.set(-0.11, 1.18, -0.19 - shift * 0.25);
+    // ONLY 3 plushies sit along the otherwise EMPTY L-shaped chute corridor (matching staff SOP diagram!):
+    // A: Midway along right side of drop chute (with open empty space before & after A!)
+    this.plushA.position.set(0.03 + shift, 0.995, 0.23);
+    // B: Inner diagonal corner of the L-corridor
+    this.plushB.position.set(0.03 + shift, 0.995, -0.055 - shift * 0.55);
+    // C: Midway along back side of drop chute (with open empty space left & right of C!)
+    this.plushC.position.set(-0.25, 0.995, -0.055 - shift * 0.55);
 
     if (this.tossGapHighlight) {
       this._rebuildTossGapHighlight();
@@ -2172,23 +2165,23 @@
       this.tossGapHighlight.remove(child);
     }
     var g = clamp(this.chuteGap, 0, 1);
-    var gapW = lerp(0.055, 0.19, g);
-    var col = g < 0.25 ? 0x38bdf8 : (g <= 0.65 ? 0x10b981 : 0xfb923c);
+    var gapW = lerp(0.14, 0.23, g);
+    var col = g < 0.25 ? 0x0284c7 : (g <= 0.65 ? 0x10b981 : 0xd97706);
     var mat = new THREE.MeshBasicMaterial({
       color: col,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.28,
       side: THREE.DoubleSide,
       depthWrite: false
     });
-    // Strip along right edge of chute
+    // Strip along entire right leg of L-corridor (open empty toss zone!)
     var stripR = new THREE.Mesh(new THREE.PlaneGeometry(gapW, 0.39), mat);
     stripR.rotation.x = -Math.PI / 2;
-    stripR.position.set(-0.065 + gapW / 2, 0.992, 0.245);
-    // Strip along back edge of chute
+    stripR.position.set(-0.068 + gapW / 2, 0.986, 0.245);
+    // Strip along entire back leg of L-corridor
     var stripB = new THREE.Mesh(new THREE.PlaneGeometry(0.39 + gapW, gapW), mat);
     stripB.rotation.x = -Math.PI / 2;
-    stripB.position.set(-0.265 + gapW / 2, 0.992, 0.048 - gapW / 2);
+    stripB.position.set(-0.265 + gapW / 2, 0.986, 0.050 - gapW / 2);
 
     this.tossGapHighlight.add(stripR, stripB);
   };
