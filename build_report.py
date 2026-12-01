@@ -847,8 +847,8 @@ def build_document():
         doc,
         "Lưu ý quan trọng tại B1 (Volt Mode)",
         "Critical Note on B1 (Volt Mode)",
-        "Chế độ mặc định 'Figure' sẽ ném/hất đồ vật khi càng lên đến đỉnh; chế độ 'Doll' và 'BigDoll' sẽ giữ và kéo đồ về tận miệng lỗ. Nếu muốn càng KHÔNG ném đồ vật khi lên đỉnh, bắt buộc chỉnh thêm phần Low Volt Method: Top → Low V.",
-        "Default 'Figure' mode tosses the prize when the claw reaches the top; 'Doll' and 'BigDoll' continue holding and carry it back to the chute. To prevent the claw from tossing at the top, also adjust Low Volt Method: Top → Low V.",
+        "Chế độ mặc định 'Figure' sẽ ném/hất đồ vật về phía ngược lại so với lỗ rơi (vào trong máy) khi càng lên đến đỉnh; chế độ 'Doll' và 'BigDoll' sẽ giữ và kéo đồ về tận miệng lỗ. Nếu muốn càng KHÔNG ném ngược khi lên đỉnh, bắt buộc chỉnh thêm phần Low Volt Method: Top → Low V.",
+        "Default 'Figure' mode tosses the prize backward (away from the drop chute, inward into the cabinet) when the claw reaches the top; 'Doll' and 'BigDoll' continue holding and carry it back to the chute. To prevent top-tossing, also adjust Low Volt Method: Top → Low V.",
         style="gold",
     )
 
@@ -1361,11 +1361,11 @@ def build_document():
             "1) Strong-V, Mid-V1 & Time (B2, B3, B6, B7): Cài lực điện áp và thời gian sao cho càng LUÔN bám chắc và nhấc được đồ lên (nếu càng không bám/không kéo lên nổi, khách sẽ có cảm giác bị lừa/scam, rất khó thắng và mất vui).\n"
             "2) Down Time (BK): Cài vừa đủ độ swing — lắc quá mạnh sẽ mất kiểm soát; độ swing vừa phải mới tạo gameplay thú vị.\n"
             "3) Drop Depth (BM): Chỉnh độ sâu thả càng tùy theo từng mặt hàng để kiểm soát độ khó. KHÔNG cho càng chạm xuống tận đáy cùng vì lớp đáy chỉ là lớp trang trí.\n"
-            "4) Pull Time (BB) & Pull Power (BC): Tinh chỉnh 2 thông số này để kiểm soát độ văng/ném (swing/toss) của thú về phía lỗ khi càng thu về.",
+            "4) Pull Time (BB) & Pull Power (BC): Tinh chỉnh 2 thông số này để kiểm soát độ văng/ném ngược (swing/backward toss) của thú về phía ngược lại so với lỗ khi càng lên đỉnh.",
             "1) Strong-V, Mid-V1 & Time (B2, B3, B6, B7): Ensure the claw always grips and lifts the prize — otherwise gameplay feels unfair ('scammy'), overly difficult, and unenjoyable.\n"
             "2) Down Time (BK): Tune for controlled swing — excessive swinging loses control; moderate swing maximizes fun.\n"
             "3) Drop Depth (BM): Adjust depth per item to dial difficulty. Never allow the claw to drop all the way to the bottom decorative layer.\n"
-            "4) Pull Time (BB) & Pull Power (BC): Fine-tune these two parameters to control how effectively the machine swings/tosses prizes toward the chute.",
+            "4) Pull Time (BB) & Pull Power (BC): Fine-tune these two parameters to control the backward swing/toss away from the chute when the claw reaches the top.",
         ),
         (
             "04",

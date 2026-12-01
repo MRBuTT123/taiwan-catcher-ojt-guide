@@ -2026,13 +2026,13 @@
       new THREE.Vector3(0.15, 1.20, 0.14)
     ], 0x0284c7, 0.0085);
 
-    // Stage 3A: Figure Mode — Lift & Toss parabolic arc over L-barrier into chute (Arcade Vermilion)
+    // Stage 3A: Figure Mode — Taiwan Catcher ALWAYS tosses AWAY from the front-left chute (+X, -Z inward!)
     this.arcStage3Figure = this._makeCurveArrow([
-      new THREE.Vector3(0.15, 1.22, 0.14),
-      new THREE.Vector3(0.13, 1.48, 0.15),
-      new THREE.Vector3(-0.06, 1.54, 0.21),
-      new THREE.Vector3(-0.22, 1.32, 0.24),
-      new THREE.Vector3(-0.26, 0.92, 0.25)
+      new THREE.Vector3(0.14, 1.24, 0.14),
+      new THREE.Vector3(0.15, 1.50, 0.12),
+      new THREE.Vector3(0.24, 1.56, 0.04),
+      new THREE.Vector3(0.33, 1.38, -0.04),
+      new THREE.Vector3(0.36, 1.15, -0.10)
     ], 0xe63b1e, 0.0095);
 
     // Stage 3B: Doll / BigDoll Mode — Lift, Horizontal Carry, Straight Drop (Deep Emerald)
@@ -2230,18 +2230,18 @@
       ];
       colHex = 0x0f766e;
     } else {
-      var reach = lerp(0.05, 0.56, this.labBC / 5.0);
-      var endX = 0.14 - reach;
-      var endZ = lerp(0.14, 0.26, clamp(reach / 0.42, 0, 1));
-      var apexY = 1.49 + lerp(0.01, 0.12, this.labBC / 5.0);
-      var landsInChute = (endX <= -0.10 && endX >= -0.45);
+      // Taiwan Catcher Figure Mode ALWAYS tosses BACKWARD / OPPOSITE to the front-left chute (+X, -Z inward!)
+      var reach = lerp(0.02, 0.28, this.labBC / 5.0);
+      var endX = 0.14 + reach;
+      var endZ = lerp(0.14, -0.14, this.labBC / 5.0);
+      var apexY = 1.48 + lerp(0.01, 0.12, this.labBC / 5.0);
       pts = [
         new THREE.Vector3(0.14, 1.48, 0.14),
-        new THREE.Vector3(lerp(0.14, endX, 0.42), apexY, lerp(0.14, endZ, 0.45)),
-        new THREE.Vector3(lerp(0.14, endX, 0.78), landsInChute ? 1.24 : 1.28, lerp(0.14, endZ, 0.80)),
-        new THREE.Vector3(endX, landsInChute ? 0.92 : 1.12, endZ)
+        new THREE.Vector3(lerp(0.14, endX, 0.42), apexY, lerp(0.14, endZ, 0.42)),
+        new THREE.Vector3(lerp(0.14, endX, 0.78), 1.34, lerp(0.14, endZ, 0.78)),
+        new THREE.Vector3(endX, 1.14, endZ)
       ];
-      colHex = landsInChute ? 0xe63b1e : (endX < -0.45 ? 0xbe123c : 0xd97706);
+      colHex = this.labBC >= 4.0 ? 0xbe123c : (this.labBC <= 0.5 ? 0xd97706 : 0xe63b1e);
     }
     var tCurve = new THREE.CatmullRomCurve3(pts);
     var newGeo = new THREE.TubeGeometry(tCurve, 32, 0.008, 8, false);
@@ -2493,40 +2493,35 @@
       var u3 = (norm - 0.52) / 0.38;
 
       if (this.techVoltMode === 'figure') {
-        // FIGURE MODE: Lift to peak (0..0.42), pull-back snap & release toss (0.42..0.85), drop into chute!
+        // FIGURE MODE: Taiwan Catcher lifts to top (0..0.42) then ALWAYS tosses AWAY from the chute (+X, -Z inward!)
         if (u3 < 0.42) {
           var ul = u3 / 0.42;
-          st.gx = lerp(0.14, 0.10, smoothstep(ul));
-          st.gz = lerp(0.14, 0.16, smoothstep(ul));
+          st.gx = lerp(0.14, 0.16, smoothstep(ul));
+          st.gz = lerp(0.14, 0.11, smoothstep(ul));
           st.cordLen = lerp(0.228, 0.045, smoothstep(ul));
-          // Momentum builds backward swing as it rises
-          st.swingZ = lerp(0.10, -0.36, smoothstep(ul));
-          st.swingX = lerp(0, 0.07, ul);
+          // Positive swingZ kicks claw tips toward +X (OPPOSITE to the front-left chute!)
+          st.swingZ = lerp(0.10, 0.36, smoothstep(ul));
+          st.swingX = lerp(0, -0.09, ul);
           st.open = 0.18;
           this._updateClawVisuals();
           this.getClawTipWorldPos(prizePos);
           prizePos.y -= 0.068;
           prizeRot.z = st.swingZ * 0.8;
         } else {
-          // Released at peak — parabolic toss over acrylic barrier into front-left chute!
+          // Released at peak — flung AWAY from the drop chute (inward into back-right pile!)
           var uf = clamp((u3 - 0.42) / 0.44, 0, 1);
-          st.gx = lerp(0.10, -0.18, smoothstep(uf));
-          st.gz = lerp(0.16, 0.22, smoothstep(uf));
+          st.gx = lerp(0.16, -0.14, smoothstep(uf));
+          st.gz = lerp(0.11, 0.22, smoothstep(uf));
           st.cordLen = 0.045;
-          st.swingZ = lerp(-0.36, 0.0, smoothstep(uf)) * Math.cos(uf * Math.PI * 1.5);
+          st.swingZ = lerp(0.36, 0.0, smoothstep(uf)) * Math.cos(uf * Math.PI * 1.5);
           st.swingX = 0;
           st.open = lerp(0.18, 0.90, clamp(uf * 3.0, 0, 1));
 
-          // Smooth parabolic trajectory over the L-barrier right into chute (-0.26, 0.58, 0.25)
-          var pStart = new THREE.Vector3(0.01, 1.28, 0.17);
-          var pEnd = new THREE.Vector3(-0.26, 0.58, 0.25);
+          var pStart = new THREE.Vector3(0.20, 1.30, 0.10);
+          var pEnd = new THREE.Vector3(0.35, 1.15, -0.10);
           prizePos.lerpVectors(pStart, pEnd, uf);
-          prizePos.y += Math.sin(uf * Math.PI) * 0.27;
-          prizeRot.set(uf * 2.2, -0.3 + uf * 1.4, -uf * 3.1);
-
-          if (uf > 0.72 && uf < 0.78 && this.sparkleActive <= 0) {
-            this._triggerWinSparkles();
-          }
+          prizePos.y += Math.sin(uf * Math.PI) * 0.24;
+          prizeRot.set(-uf * 1.8, -0.3 + uf * 1.2, uf * 2.8);
         }
       } else {
         // DOLL / BIGDOLL MODE (Top -> Low V): Lift, carry all the way over chute, then open & drop!
@@ -2578,7 +2573,7 @@
       st.swingZ = 0;
       st.swingX = 0;
       st.open = 0.85;
-      prizePos.set(-0.26, 0.58, 0.25);
+      prizePos.set(this.techVoltMode === 'figure' ? 0.35 : -0.26, this.techVoltMode === 'figure' ? 1.15 : 0.58, this.techVoltMode === 'figure' ? -0.10 : 0.25);
     }
 
     // Joystick & arcade button feedback
@@ -2695,37 +2690,41 @@
         }
         this.labTestOutcome = hitsBase ? 'win_base_warn' : 'win_carry';
       } else {
-        // Figure Mode Toss based on BC Pull Power!
+        // Figure Mode: Taiwan Catcher ALWAYS tosses OPPOSITE to the chute (+X, -Z inward) scaled by BC Pull Power!
         if (u3 < 0.38) {
           var ul = u3 / 0.38;
           st.cordLen = lerp(dropCord, 0.05, smoothstep(ul));
-          st.swingZ = lerp(0.08, -0.34, smoothstep(ul));
+          st.swingZ = lerp(0.08, lerp(0.04, 0.42, this.labBC / 5.0), smoothstep(ul));
+          st.swingX = lerp(0, -lerp(0.02, 0.12, this.labBC / 5.0), smoothstep(ul));
           st.open = 0.18;
           this._updateClawVisuals();
           this.getClawTipWorldPos(prizePos);
           prizePos.y -= 0.08;
         } else {
           var uf = clamp((u3 - 0.38) / 0.50, 0, 1);
-          var reach = lerp(0.05, 0.56, this.labBC / 5.0);
-          var endX = 0.14 - reach;
-          var endZ = lerp(0.14, 0.25, clamp(reach / 0.42, 0, 1));
-          var landsInChute = (endX <= -0.10 && endX >= -0.45);
-          st.gx = lerp(0.14, -0.14, smoothstep(uf));
+          var reach = lerp(0.02, 0.28, this.labBC / 5.0);
+          var endX = 0.14 + reach;
+          var endZ = lerp(0.14, -0.14, this.labBC / 5.0);
+          st.gx = lerp(0.14, -0.12, smoothstep(uf));
           st.cordLen = 0.05;
-          st.swingZ = lerp(-0.34, 0, smoothstep(uf));
+          st.swingZ = lerp(0.32, 0, smoothstep(uf));
+          st.swingX = 0;
           st.open = lerp(0.18, 0.90, clamp(uf * 3, 0, 1));
 
-          var pStart = new THREE.Vector3(0.04, 1.30, 0.16);
-          var pEnd = new THREE.Vector3(clamp(endX, -0.42, 0.22), landsInChute ? 0.58 : 1.09, endZ);
+          var pStart = new THREE.Vector3(0.18, 1.30, 0.12);
+          var pEnd = new THREE.Vector3(clamp(endX, 0.14, 0.40), 1.14, clamp(endZ, -0.18, 0.14));
           prizePos.lerpVectors(pStart, pEnd, uf);
-          prizePos.y += Math.sin(uf * Math.PI) * lerp(0.08, 0.30, this.labBC / 5.0);
-          prizeRot.set(uf * 2.0, -0.25 + uf * 1.2, -uf * 2.8);
+          prizePos.y += Math.sin(uf * Math.PI) * lerp(0.06, 0.26, this.labBC / 5.0);
+          prizeRot.set(-uf * 1.8, -0.25 + uf * 1.2, uf * 2.6);
 
-          if (landsInChute) {
-            this.labTestOutcome = hitsBase ? 'win_base_warn' : 'win_toss';
-            if (uf > 0.72 && this.sparkleActive <= 0) this._triggerWinSparkles();
+          if (hitsBase) {
+            this.labTestOutcome = 'toss_base_warn';
+          } else if (this.labBC <= 0.5) {
+            this.labTestOutcome = 'toss_none';
+          } else if (this.labBC >= 4.0) {
+            this.labTestOutcome = 'toss_back_strong';
           } else {
-            this.labTestOutcome = endX > -0.10 ? 'short_toss' : 'overshoot';
+            this.labTestOutcome = 'toss_back_ok';
           }
         }
       }
@@ -2781,7 +2780,10 @@
     switch (anchorKey) {
       case 'stage1': v.set(-0.04, 1.37, 0.22); break;
       case 'stage2': v.set(0.20, 1.24, 0.16); break;
-      case 'stage3': v.set(-0.10, 1.60, 0.22); break;
+      case 'stage3':
+        if (this.techVoltMode === 'figure') v.set(0.28, 1.58, 0.02);
+        else v.set(-0.10, 1.58, 0.22);
+        break;
       case 'chute':  v.set(-0.26, 0.92, 0.28); break;
       case 'claw':   this.getClawTipWorldPos(v); v.y += 0.16; return v;
       case 'pointA': v.copy(this.plushA.position); v.y += 0.22; break;
@@ -2798,7 +2800,8 @@
         v.set(0.36, this.depthLaserGroup.position.y + 0.03, 0.34);
         break;
       case 'labToss':
-        v.set(-0.08, 1.58, 0.20);
+        if (this.labVoltMode === 'figure') v.set(0.26, 1.56, 0.04);
+        else v.set(-0.08, 1.58, 0.20);
         break;
       default:
         v.set(0, 1.3, 0);

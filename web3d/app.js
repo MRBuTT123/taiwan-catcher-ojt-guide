@@ -28,8 +28,8 @@
 
     // Contents
     tocHint: {
-      vi: 'Đi lần lượt từ mục 02 đến 06 để nắm chắc tư duy, thông số & quy trình trưng bày, sau đó thực hành trực quan trên máy 3D tại mục 07.',
-      en: 'Walk through sections 02–06 to understand philosophy, board settings, and display SOP — then explore the live 3D machine in section 07.'
+      vi: 'Đi lần lượt từ mục 01 đến 05 để nắm chắc tư duy, thông số & quy trình trưng bày, sau đó thực hành trực quan trên máy 3D tại mục 06.',
+      en: 'Walk through sections 01–05 to understand philosophy, board settings, and display SOP — then explore the live 3D machine in section 06.'
     },
     tocPart1: { vi: 'PHẦN I — LÝ THUYẾT CỐT LÕI', en: 'PART I — THEORY GUIDE' },
     tocPart2: { vi: 'PHẦN II — THỰC HÀNH TRỰC QUAN', en: 'PART II — INTERACTIVE 3D' },
@@ -69,8 +69,8 @@
     // Chapter 03
     c3Headline: { vi: 'HAI GIAI ĐOẠN. MỘT NHỊP LẮC.', en: 'TWO STAGES. ONE RHYTHM.' },
     c3DiagramCap: {
-      vi: '① Hạ càng đu về phía lỗ → ② Tiến tới bấm kẹp (Grab) → ③ Nhấc lên & hất qua vách chắn vào lỗ.',
-      en: '① Swing back toward chute while descending → ② Advance forward & Grab → ③ Lift & toss over barrier.'
+      vi: '① Hạ càng đu về phía lỗ → ② Tiến tới bấm kẹp (Grab) → ③ Chế độ Figure luôn ném ngược về phía đối diện lỗ rơi (vào trong máy).',
+      en: '① Swing back toward chute while descending → ② Advance forward & Grab → ③ Figure mode always tosses backward away from the chute (inward).'
     },
     c3S1Head: { vi: 'STAGE 1 — LUI VỀ (SWING)', en: 'STAGE 1 — SWING-BACK' },
     c3S1Body: {
@@ -79,8 +79,8 @@
     },
     c3S2Head: { vi: 'STAGE 2 — GRAB (TIẾN TỚI)', en: 'STAGE 2 — ADVANCE & GRAB' },
     c3S2Body: {
-      vi: 'Canh đúng nhịp khi càng tiến về phía trước để bấm kẹp trúng thân thú, tạo đà cho càng nhấc lên và ném thú về lỗ.',
-      en: 'Time the grab as the claw swings forward into the prize, capturing momentum for the upward lift and toss.'
+      vi: 'Canh đúng nhịp khi càng tiến về phía trước để bấm kẹp trúng thân thú, tạo đà cho càng nhấc lên và kéo/bật thú hiệu quả.',
+      en: 'Time the grab as the claw swings forward into the prize, capturing momentum for the upward lift.'
     },
     c3SpeedRule: {
       vi: 'Tốc độ càng (Down Speed / Mục D) phải được cài khớp đúng nhịp 2 giai đoạn này để khách cảm nhận được kỹ năng lắc, thay vì chỉ chờ lượt trúng đảm bảo.',
@@ -88,8 +88,8 @@
     },
     c3FigHead: { vi: 'B1: FIGURE MODE (MẶC ĐỊNH)', en: 'B1: FIGURE MODE (DEFAULT)' },
     c3FigBody: {
-      vi: 'Khi càng kéo thú lên đến đỉnh, máy kích hoạt lực giật (BB/BC) và mở càng để ném/hất thú bay qua vách chắn vào lỗ.',
-      en: 'Once the claw reaches the top, it snaps back (BB/BC) and releases to toss the prize over the acrylic barrier into the chute.'
+      vi: 'Khi càng kéo thú lên đến đỉnh, Taiwan Catcher luôn kích hoạt lực giật (BB/BC) để ném/hất đồ vật về phía ngược lại so với lỗ rơi (vào trong máy).',
+      en: 'Once the claw reaches the top, Taiwan Catcher triggers Pull Power (BB/BC) to toss the prize backward — away from the drop chute (inward into the cabinet).'
     },
     c3DollHead: { vi: 'B1: DOLL / BIGDOLL MODE', en: 'B1: DOLL / BIGDOLL MODE' },
     c3DollBody: {
@@ -149,17 +149,17 @@
 
     r1Title: { vi: 'Quan sát Kỹ thuật 2 Giai đoạn', en: 'Watch 2-Stage Swing Mechanics' },
     r1Desc: {
-      vi: 'Kéo chuột xoay 360° quanh tủ máy để xem càng hạ xuống đu về lỗ (1), tiến tới kẹp (2), rồi nhấc lên ném/kéo về lỗ (3).',
-      en: 'Drag to orbit 360° and observe swing-back descent (1), forward grab (2), and peak toss or horizontal carry (3).'
+      vi: 'Kéo chuột xoay 360° quanh tủ máy để xem càng hạ xuống đu về lỗ (1), tiến tới kẹp (2), rồi cách B1 xử lý ở đỉnh: Figure luôn ném ngược về phía đối diện lỗ, còn Doll kéo về lỗ (3).',
+      en: 'Drag to orbit 360° and observe swing-back descent (1), forward grab (2), and top behavior (3): Figure always tosses away from the chute, while Doll carries to the chute.'
     },
     r1ModeLabel: { vi: 'So sánh chế độ B1 (Volt Mode)', en: 'Compare B1 Volt Mode' },
     t1NoteFigure: {
-      vi: 'Figure: Càng lên đỉnh sẽ giật lực BB/BC và mở càng ném thú qua vách chắn mica.',
-      en: 'Figure: Snaps back at top (BB/BC) and releases to toss prize over the acrylic barrier.'
+      vi: 'Figure: Khi càng lên đỉnh sẽ giật lực BB/BC ném thú về phía ngược lại so với lỗ rơi (vào trong máy).',
+      en: 'Figure: At the top, snaps via BB/BC to toss the prize backward — away from the chute (inward).'
     },
     t1NoteDoll: {
-      vi: 'Doll / BigDoll (+ Top → Low V): Giữ chắc và kéo thẳng về miệng lỗ rồi thả xuống.',
-      en: 'Doll / BigDoll (+ Top → Low V): Holds steady and carries horizontally over the chute.'
+      vi: 'Doll / BigDoll (+ Top → Low V): Không ném ngược ở đỉnh — giữ chắc và kéo thẳng về miệng lỗ.',
+      en: 'Doll / BigDoll (+ Top → Low V): Skips backward toss — holds steady and carries over the chute.'
     },
     r1Playback: { vi: 'Điều khiển mô phỏng', en: 'Simulation Playback' },
     btnPause: { vi: 'Tạm dừng', en: 'Pause' },
@@ -167,8 +167,8 @@
     r1Jump: { vi: 'Chọn giai đoạn', en: 'Jump to Stage' },
     sl1: { vi: 'Lui về (Swing-Back về phía lỗ)', en: 'Swing-Back descending toward chute' },
     sl2: { vi: 'Tiến tới & Kẹp (Grab)', en: 'Advance forward & Grab' },
-    sl3Fig: { vi: 'Nhấc lên & Ném qua vách mica', en: 'Lift & Top-Toss over barrier' },
-    sl3Doll: { vi: 'Nhấc lên & Kéo thẳng về lỗ', en: 'Lift & Carry over chute' },
+    sl3Fig: { vi: 'Lên đỉnh & Ném ngược so với lỗ (Figure)', en: 'Peak & Toss Away From Chute (Figure)' },
+    sl3Doll: { vi: 'Nhấc lên & Kéo thẳng về lỗ (Doll)', en: 'Lift & Carry Over Chute (Doll)' },
 
     r2Kicker: { vi: 'LẮP RÁP 7 BƯỚC SOP', en: '7-STEP SOP BUILDER' },
     sopSleeveTitle: { vi: 'Thử đổi Mút bọc đầu càng JS', en: 'Switch JS Claw Tip Sleeves' },
@@ -186,14 +186,12 @@
     btnAutoTour: { vi: '▶ Auto Tour', en: '▶ Auto Tour' },
     btnStopTour: { vi: '■ Dừng Tour', en: '■ Stop' },
 
-    labPresetTitle: { vi: 'Loại hàng hóa', en: 'Prize Preset' },
+    labTitle: { vi: 'TINH CHỈNH THÔNG SỐ (B1–BM)', en: 'PARAMETER CALIBRATION (B1–BM)' },
     btnReset: { vi: 'Mặc định', en: 'Reset' },
-    presetPlush: { vi: 'Thú bông (Plush)', en: 'Plush Toys' },
-    presetSnack: { vi: 'Snack (Naoya: 5)', en: 'Snacks (Naoya: 5)' },
     paramGrip: { vi: 'B2/B3 · Lực kẹp', en: 'B2/B3 · Grip Voltage' },
     paramBK: { vi: 'BK · Down Time (Swing)', en: 'BK · Down Time (Swing)' },
     paramBM: { vi: 'BM · Drop Depth', en: 'BM · Drop Depth' },
-    paramBBBC: { vi: 'BB/BC · Lực ném', en: 'BB/BC · Pull Power' },
+    paramBBBC: { vi: 'BB/BC · Lực ném ngược lỗ', en: 'BB/BC · Backward Pull Power' },
     btnTestDrop: { vi: '▶ Chạy thử 1 lượt (Test Drop)', en: '▶ Run 3D Test Drop' },
     btnTesting: { vi: 'Đang mô phỏng...', en: 'Simulating...' },
 
@@ -501,7 +499,6 @@
     btnSopNext: document.getElementById('btnSopNext'),
 
     // Mode 3
-    labPresetToggle: document.getElementById('labPresetToggle'),
     btnLabReset: document.getElementById('btnLabReset'),
     labVoltToggle: document.getElementById('labVoltToggle'),
     sliderGrip: document.getElementById('sliderGrip'),
@@ -617,10 +614,12 @@
       dots[d].classList.toggle('active', d === idx);
     }
 
-    // Running Header
+    // Running Header (Cover = '—', Contents = 'TOC', Real Chapters = 01..06!)
     var cname = CHAPTER_NAMES[idx] || CHAPTER_NAMES[0];
     el.hdrSectionName.textContent = pair(cname.vi, cname.en);
-    el.hdrPageNum.textContent = '0' + idx;
+    if (idx === 0) el.hdrPageNum.textContent = '';
+    else if (idx === 1) el.hdrPageNum.textContent = 'TOC';
+    else el.hdrPageNum.textContent = '0' + (idx - 1);
 
     // Footer buttons
     el.btnPrevChap.disabled = (idx <= 0);
@@ -817,10 +816,6 @@
   }
 
   function updateLabUI() {
-    var pBtns = el.labPresetToggle.querySelectorAll('.seg-opt');
-    for (var i = 0; i < pBtns.length; i++) {
-      pBtns[i].classList.toggle('active', pBtns[i].getAttribute('data-preset') === state.labPreset);
-    }
     var vBtns = el.labVoltToggle.querySelectorAll('.mini-pill');
     for (var j = 0; j < vBtns.length; j++) {
       vBtns[j].classList.toggle('active', vBtns[j].getAttribute('data-volt') === state.labVoltMode);
@@ -863,35 +858,46 @@
         'Lưu ý: BM quá nông — càng khó chạm tới thú (tăng BK trước rồi chỉnh BM).',
         'Note: BM too shallow — claw barely reaches prize (increase BK first, then BM).'
       );
+    } else if (state.labVoltMode === 'figure' && state.labBC >= 4.0) {
+      el.labVerdict.classList.add('warn');
+      el.labVerdict.textContent = pair(
+        'Lưu ý: BC quá mạnh — máy ném thú bay quá sâu ngược vào góc trong máy.',
+        'Caution: BC too high — flings prizes far backward away from the chute.'
+      );
     } else {
-      el.labVerdict.textContent = state.labPreset === 'snack'
-        ? pair('Cấu hình Snack cân bằng (Mid-V1 40V • Mút trắng • Wholesaler 5).', 'Balanced Snack Setup (Mid-V1 40V • White Tips • Wholesaler 5).')
-        : pair('Cấu hình cân bằng: Đạt đủ 3 mục tiêu Trưng bày – Độ khó – Mượt mà.', 'Balanced Setup: Meets all 3 Key Objectives smoothly.');
+      el.labVerdict.textContent = state.labVoltMode === 'doll'
+        ? pair('Chế độ Doll/BigDoll (Top → Low V): Không ném ngược, kéo thẳng thú về lỗ.', 'Doll/BigDoll Mode (Top → Low V): No backward toss, carries straight to chute.')
+        : pair('Cấu hình cân bằng: Càng nhấc chắc & ném ngược vừa phải về phía đối diện lỗ.', 'Balanced Setup: Firm lift & moderate backward toss away from the chute.');
     }
   }
 
   function showOutcomeToast(outcome) {
     var msg = '';
     var cls = 'win';
-    if (outcome === 'win_toss') {
-      msg = pair('✓ Thắng đẹp (Figure): Càng nhấc chắc và ném thú qua vách mica!', '✓ Clean Win (Figure): Firm lift & smooth toss over barrier!');
+    if (outcome === 'toss_back_ok') {
+      msg = pair('✓ Chuẩn Figure: Càng nhấc chắc lên đỉnh rồi ném ngược về phía đối diện lỗ rơi (vào trong máy)!', '✓ Standard Figure: Lifts firmly to top then tosses backward away from the chute!');
+    } else if (outcome === 'toss_back_strong') {
+      cls = 'warn';
+      msg = pair('⚠ BC quá mạnh: Thú bị hất văng quá sâu về phía ngược lỗ (rất khó chơi).', '⚠ BC too strong: Prize flung far backward into the cabinet.');
+    } else if (outcome === 'toss_none') {
+      msg = pair('• Thả thẳng (BC ≈ 0): Càng mở nhẹ tại đỉnh, không ném ngược vào trong.', '• Straight drop (BC ≈ 0): Releases gently without backward throw.');
+    } else if (outcome === 'toss_base_warn') {
+      cls = 'warn';
+      msg = pair('⚠ Càng nhấc & ném ngược được NHƯNG BM quá sâu — đã chạm lớp đáy trang trí!', '⚠ Lifted & tossed backward, BUT BM is too deep — hit decorative base!');
     } else if (outcome === 'win_carry') {
-      msg = pair('✓ Thắng mượt (Doll/BigDoll): Giữ ổn định & kéo thẳng về lỗ!', '✓ Smooth Win (Doll/BigDoll): Steady carry into chute!');
+      msg = pair('✓ Doll/BigDoll (Top → Low V): Không ném ngược — giữ ổn định & kéo thẳng về lỗ!', '✓ Doll/BigDoll (Top → Low V): No backward toss — steady carry into chute!');
     } else if (outcome === 'win_base_warn') {
       cls = 'warn';
-      msg = pair('⚠ Gắp được nhưng BM quá sâu — chạm lớp đáy trang trí!', '⚠ Won, but BM is too deep — hit decorative base!');
+      msg = pair('⚠ Kéo về lỗ được nhưng BM quá sâu — chạm lớp đáy trang trí!', '⚠ Carried to chute, but BM is too deep — hit decorative base!');
     } else if (outcome === 'scam') {
       cls = 'fail';
       msg = pair('✗ Tuột hàng (Scam feel): Tăng Strong-V / Mid-V1 để càng nhấc được!', '✗ Slipped (Scam feel): Increase Strong-V / Mid-V1!');
-    } else if (outcome === 'wild_miss') {
+    } else if (outcome === 'wild') {
       cls = 'warn';
       msg = pair('✗ Lắc mất kiểm soát: Giảm BK Down Time về mức 4–6.', '✗ Wild swing miss: Lower BK Down Time to 4–6.');
-    } else if (outcome === 'too_shallow') {
-      cls = 'warn';
-      msg = pair('✗ Càng chưa tới thú: Tăng BK trước rồi tăng BM Drop Depth.', '✗ Too shallow: Increase BK first, then BM Drop Depth.');
     } else {
       cls = 'warn';
-      msg = pair('✗ Thiếu lực ném: Tăng BC Pull Power lên 2.0–3.0.', '✗ Short toss: Raise BC Pull Power to 2.0–3.0.');
+      msg = pair('✗ Càng chưa tới thú: Tăng BK trước rồi tăng BM Drop Depth.', '✗ Too shallow: Increase BK first, then BM Drop Depth.');
     }
     el.hudResultBanner.className = 'studio-toast ' + cls;
     el.hudResultBanner.textContent = msg;
@@ -907,8 +913,8 @@
         1: pair('Giai đoạn 1: Lui về (Swing-Back về phía lỗ)', 'Stage 1: Swing-Back descending toward chute'),
         2: pair('Giai đoạn 2: Tiến tới & Bấm Kẹp (Grab)', 'Stage 2: Advance forward & Grab'),
         3: state.techVoltMode === 'figure'
-          ? pair('Giai đoạn 3 (Figure): Nhấc lên đỉnh & Ném vào lỗ', 'Stage 3 (Figure): Lift & Peak Toss')
-          : pair('Giai đoạn 3 (Doll): Giữ kéo thẳng về lỗ (Top → Low V)', 'Stage 3 (Doll): Carry over chute (Top → Low V)')
+          ? pair('Giai đoạn 3 (Figure): Lên đỉnh & Ném ngược so với lỗ rơi!', 'Stage 3 (Figure): Peak & Toss Away From Chute!')
+          : pair('Giai đoạn 3 (Doll): Giữ kéo thẳng về tận lỗ rơi (Top → Low V)!', 'Stage 3 (Doll): Carry smoothly over chute (Top → Low V)!')
       };
       el.hudStatusText.textContent = capMap[state.techStage] || capMap[1];
 
@@ -917,7 +923,7 @@
       pins.push({
         id: 'p3', anchor: 'stage3', style: state.techVoltMode === 'figure' ? '' : 'pin-emerald',
         dimmed: state.techStage !== 3,
-        text: state.techVoltMode === 'figure' ? pair('③ Ném đỉnh', '③ Peak Toss') : pair('③ Kéo về lỗ', '③ Carry')
+        text: state.techVoltMode === 'figure' ? pair('③ Ném ngược lỗ', '③ Toss Away') : pair('③ Kéo về lỗ', '③ Carry')
       });
     } else if (state.studioMode === 'sop') {
       var st = SOP_STEPS[state.sopStep - 1];
@@ -940,8 +946,8 @@
       }
     } else if (state.studioMode === 'lab') {
       el.hudStatusText.textContent = pair(
-        'Thử Setting: ' + (state.labPreset === 'plush' ? 'Thú bông' : 'Snack') + ' • B1: ' + (state.labVoltMode === 'figure' ? 'Figure' : 'Doll'),
-        'Lab: ' + (state.labPreset === 'plush' ? 'Plush' : 'Snack') + ' • B1: ' + (state.labVoltMode === 'figure' ? 'Figure' : 'Doll')
+        'Thử Setting • B1: ' + (state.labVoltMode === 'figure' ? 'Figure (Ném ngược lỗ)' : 'Doll/BigDoll (Kéo về lỗ)'),
+        'Settings Lab • B1: ' + (state.labVoltMode === 'figure' ? 'Figure (Toss Away)' : 'Doll/BigDoll (Carry)')
       );
       pins.push({
         id: 'pbm', anchor: 'depthLaser',
@@ -1137,27 +1143,11 @@
     });
 
     // Mode 3: Lab
-    el.labPresetToggle.addEventListener('click', function (e) {
-      var b = e.target.closest('.seg-opt');
-      if (!b) return;
-      state.labPreset = b.getAttribute('data-preset');
-      state.labStrongV = 30;
-      state.labMidV1 = state.labPreset === 'snack' ? 40 : 50;
-      state.labBK = 5;
-      state.labBM = state.labPreset === 'snack' ? 66 : 68;
-      state.labBC = 2.5;
-      state.labVoltMode = 'figure';
-      el.hudResultBanner.classList.add('hidden');
-      pushLabParams();
-      updateLabUI();
-      updateStudioCaptionAndPins();
-    });
-
     el.btnLabReset.addEventListener('click', function () {
       state.labStrongV = 30;
-      state.labMidV1 = state.labPreset === 'snack' ? 40 : 50;
+      state.labMidV1 = 50;
       state.labBK = 5;
-      state.labBM = state.labPreset === 'snack' ? 66 : 68;
+      state.labBM = 68;
       state.labBC = 2.5;
       state.labVoltMode = 'figure';
       el.hudResultBanner.classList.add('hidden');
