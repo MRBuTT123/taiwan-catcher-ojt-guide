@@ -884,7 +884,7 @@
     // Tab 1 state
     this.techPlaying = true;
     this.techSpeed = 1.0;
-    this.techVoltMode = 'figure'; // 'figure' | 'doll'
+    this.techVoltMode = 'noskill'; // 'noskill' | 'skill'
     this.techTime = 0;
     this.techCycleDuration = 7.4;
 
@@ -2026,7 +2026,14 @@
       new THREE.Vector3(0.15, 1.20, 0.14)
     ], 0x0284c7, 0.0085);
 
-    // Stage 3A: Figure Mode — Taiwan Catcher ALWAYS tosses AWAY from the front-left chute (+X, -Z inward!)
+    // Tab 1 Demo 1 (No Swing): Straight vertical drop arrow + Opposite-to-chute backward toss arc (Red)
+    this.arcNoSkillDrop = this._makeCurveArrow([
+      new THREE.Vector3(0.14, 1.56, 0.14),
+      new THREE.Vector3(0.14, 1.38, 0.14),
+      new THREE.Vector3(0.14, 1.22, 0.14)
+    ], 0x64748b, 0.0075);
+
+    // Demo 1 Stage 3: No-Swing straight grab ALWAYS tosses AWAY from the front-left chute (+X, -Z inward!)
     this.arcStage3Figure = this._makeCurveArrow([
       new THREE.Vector3(0.14, 1.24, 0.14),
       new THREE.Vector3(0.15, 1.50, 0.12),
@@ -2035,17 +2042,17 @@
       new THREE.Vector3(0.36, 1.15, -0.10)
     ], 0xe63b1e, 0.0095);
 
-    // Stage 3B: Doll / BigDoll Mode — Lift, Horizontal Carry, Straight Drop (Deep Emerald)
+    // Demo 2 Stage 3: With Swing & Hook Skill (Bấu) — pulls & flips plush cleanly TOWARD and INTO the drop chute (Emerald!)
     this.arcStage3Doll = this._makeCurveArrow([
-      new THREE.Vector3(0.15, 1.22, 0.14),
-      new THREE.Vector3(0.14, 1.50, 0.15),
-      new THREE.Vector3(-0.06, 1.50, 0.20),
-      new THREE.Vector3(-0.25, 1.48, 0.24),
-      new THREE.Vector3(-0.26, 0.92, 0.25)
+      new THREE.Vector3(0.14, 1.22, 0.14),
+      new THREE.Vector3(0.06, 1.38, 0.17),
+      new THREE.Vector3(-0.07, 1.34, 0.21),
+      new THREE.Vector3(-0.20, 1.22, 0.24),
+      new THREE.Vector3(-0.26, 0.90, 0.25)
     ], 0x0f766e, 0.0095);
     this.arcStage3Doll.visible = false;
 
-    this.techOverlayGroup.add(this.arcStage1, this.arcStage2, this.arcStage3Figure, this.arcStage3Doll);
+    this.techOverlayGroup.add(this.arcNoSkillDrop, this.arcStage1, this.arcStage2, this.arcStage3Figure, this.arcStage3Doll);
 
     // === TAB 2: SOP GUIDES (Toss Gap, Barrier Ruler, Corner Slope Arrow) ===
     this.sopOverlayGroup = new THREE.Group();
@@ -2348,8 +2355,12 @@
       this.activePrizeAnchor.visible = true;
       this.heroPlush.visible = true;
       this.heroSnack.visible = false;
-      this.arcStage3Figure.visible = (this.techVoltMode === 'figure');
-      this.arcStage3Doll.visible = (this.techVoltMode === 'doll');
+      var isSkillDemo = (this.techVoltMode === 'skill');
+      this.arcNoSkillDrop.visible = !isSkillDemo;
+      this.arcStage1.visible = isSkillDemo;
+      this.arcStage2.visible = isSkillDemo;
+      this.arcStage3Figure.visible = !isSkillDemo;
+      this.arcStage3Doll.visible = isSkillDemo;
     } else if (this.mode === 'sop') {
       // Progressive 7-Step SOP assembly!
       // Step 2 & 3 reveal the back-center cardboard stock-saver box; from Step 4+ outer plushies seal it completely out of sight!
@@ -2445,62 +2456,42 @@
 
     var prizePos = this.heroRestPos.clone();
     var prizeRot = new THREE.Euler(0, -0.28, 0);
+    var isSkillDemo = (this.techVoltMode === 'skill');
 
-    if (norm < 0.16) {
-      // Pre-drop swing buildup
-      stage = 1;
-      var u = norm / 0.16;
-      var osc = Math.sin(u * Math.PI * 3.0);
-      st.gx = 0.14 + osc * 0.035;
-      st.gz = 0.14;
-      st.cordLen = 0.05;
-      st.swingZ = -osc * 0.34;
-      st.swingX = 0;
-      st.open = 0.85;
-      joyTilt = osc * 0.42;
-    } else if (norm < 0.36) {
-      // Stage 1: Descending while swinging BACK toward the front-left chute (-X)
-      stage = 1;
-      var u1 = (norm - 0.16) / 0.20;
-      var e1 = smoothstep(u1);
-      st.gx = 0.14;
-      st.gz = 0.14;
-      st.cordLen = lerp(0.05, 0.185, e1);
-      // Negative rotation.z moves claw tips toward -X (front-left drop chute)
-      st.swingZ = lerp(-0.34, -0.44, Math.sin(u1 * Math.PI));
-      st.swingX = lerp(0.02, 0.08, Math.sin(u1 * Math.PI));
-      st.open = 0.92;
-      btnPress = u1 < 0.25 ? 1 : 0;
-    } else if (norm < 0.52) {
-      // Stage 2: Swinging FORWARD (+X) right into hero plush & grabbing!
-      stage = 2;
-      var u2 = (norm - 0.36) / 0.16;
-      st.gx = 0.14;
-      st.gz = 0.14;
-      st.cordLen = lerp(0.185, 0.228, smoothstep(clamp(u2 * 1.4, 0, 1)));
-      st.swingZ = lerp(-0.32, 0.10, smoothstep(clamp(u2 * 1.25, 0, 1)));
-      st.swingX = lerp(0.05, 0.0, u2);
-      // Prongs snap shut in second half of Stage 2
-      st.open = u2 < 0.45 ? 0.92 : lerp(0.92, 0.18, smoothstep((u2 - 0.45) / 0.55));
-      btnPress = (u2 >= 0.42 && u2 <= 0.65) ? 1 : 0;
-      // Subtle plush lift tension as prongs grip
-      if (u2 > 0.55) {
-        prizePos.y = this.heroRestPos.y + (u2 - 0.55) * 0.025;
-      }
-    } else if (norm < 0.90) {
-      // Stage 3: Lift & Return (Figure Toss vs Doll/BigDoll Carry)
-      stage = 3;
-      var u3 = (norm - 0.52) / 0.38;
-
-      if (this.techVoltMode === 'figure') {
-        // FIGURE MODE: Taiwan Catcher lifts to top (0..0.42) then ALWAYS tosses AWAY from the chute (+X, -Z inward!)
-        if (u3 < 0.42) {
-          var ul = u3 / 0.42;
+    if (!isSkillDemo) {
+      // =====================================================================
+      // DEMO 1: KHÔNG LẮC CÀNG (NO SWING SKILL)
+      // Drops straight down -> grabs straight -> lifts to peak -> ALWAYS tossed BACKWARD AWAY from chute (+X, -Z)!
+      // =====================================================================
+      if (norm < 0.32) {
+        stage = 1;
+        var d1 = smoothstep(norm / 0.32);
+        st.gx = 0.14;
+        st.gz = 0.14;
+        st.cordLen = lerp(0.05, 0.228, d1);
+        st.swingZ = 0;
+        st.swingX = 0;
+        st.open = 0.88;
+        btnPress = norm < 0.10 ? 1 : 0;
+      } else if (norm < 0.50) {
+        stage = 2;
+        var d2 = (norm - 0.32) / 0.18;
+        st.gx = 0.14;
+        st.gz = 0.14;
+        st.cordLen = 0.228;
+        st.swingZ = 0;
+        st.swingX = 0;
+        st.open = lerp(0.88, 0.18, smoothstep(clamp(d2 * 1.4, 0, 1)));
+      } else if (norm < 0.90) {
+        stage = 3;
+        var d3 = (norm - 0.50) / 0.40;
+        if (d3 < 0.42) {
+          var ul = d3 / 0.42;
           st.gx = lerp(0.14, 0.16, smoothstep(ul));
           st.gz = lerp(0.14, 0.11, smoothstep(ul));
           st.cordLen = lerp(0.228, 0.045, smoothstep(ul));
-          // Positive swingZ kicks claw tips toward +X (OPPOSITE to the front-left chute!)
-          st.swingZ = lerp(0.10, 0.36, smoothstep(ul));
+          // Pull Power snaps backward (+X, AWAY from the front-left drop chute!)
+          st.swingZ = lerp(0.0, 0.36, smoothstep(ul));
           st.swingX = lerp(0, -0.09, ul);
           st.open = 0.18;
           this._updateClawVisuals();
@@ -2508,8 +2499,7 @@
           prizePos.y -= 0.068;
           prizeRot.z = st.swingZ * 0.8;
         } else {
-          // Released at peak — flung AWAY from the drop chute (inward into back-right pile!)
-          var uf = clamp((u3 - 0.42) / 0.44, 0, 1);
+          var uf = clamp((d3 - 0.42) / 0.46, 0, 1);
           st.gx = lerp(0.16, -0.14, smoothstep(uf));
           st.gz = lerp(0.11, 0.22, smoothstep(uf));
           st.cordLen = 0.045;
@@ -2517,6 +2507,7 @@
           st.swingX = 0;
           st.open = lerp(0.18, 0.90, clamp(uf * 3.0, 0, 1));
 
+          // Always flung OPPOSITE to the drop chute (inward to back-right!)
           var pStart = new THREE.Vector3(0.20, 1.30, 0.10);
           var pEnd = new THREE.Vector3(0.35, 1.15, -0.10);
           prizePos.lerpVectors(pStart, pEnd, uf);
@@ -2524,56 +2515,109 @@
           prizeRot.set(-uf * 1.8, -0.3 + uf * 1.2, uf * 2.8);
         }
       } else {
-        // DOLL / BIGDOLL MODE (Top -> Low V): Lift, carry all the way over chute, then open & drop!
-        if (u3 < 0.34) {
-          var ul2 = u3 / 0.34;
-          st.gx = 0.14;
-          st.gz = 0.14;
-          st.cordLen = lerp(0.228, 0.045, smoothstep(ul2));
-          st.swingZ = lerp(0.10, -0.05, smoothstep(ul2));
-          st.swingX = 0;
-          st.open = 0.18;
-          this._updateClawVisuals();
-          this.getClawTipWorldPos(prizePos);
-          prizePos.y -= 0.068;
-        } else if (u3 < 0.72) {
-          var uc = (u3 - 0.34) / 0.38;
-          st.gx = lerp(0.14, -0.26, smoothstep(uc));
-          st.gz = lerp(0.14, 0.25, smoothstep(uc));
-          st.cordLen = 0.045;
-          st.swingZ = Math.sin(uc * Math.PI) * 0.11;
-          st.swingX = 0;
+        stage = 3;
+        var d4 = (norm - 0.90) / 0.10;
+        st.gx = lerp(st.gx, 0.14, d4 * 0.25);
+        st.gz = lerp(st.gz, 0.14, d4 * 0.25);
+        st.cordLen = 0.05;
+        st.swingZ = 0;
+        st.swingX = 0;
+        st.open = 0.85;
+        prizePos.set(0.35, 1.15, -0.10);
+      }
+    } else {
+      // =====================================================================
+      // DEMO 2: CÓ KỸ NĂNG LẮC CÀNG & BẤU (WITH SWING & HOOK SKILL)
+      // Stage 1: Swing-back toward chute while descending ->
+      // Stage 2: Advance forward & hook/pinch (bấu) plush at angle ->
+      // Stage 3: Pull & flip plush TOWARD and INTO the drop chute! (WIN!)
+      // =====================================================================
+      if (norm < 0.16) {
+        stage = 1;
+        var u = norm / 0.16;
+        var osc = Math.sin(u * Math.PI * 3.0);
+        st.gx = 0.14 + osc * 0.035;
+        st.gz = 0.14;
+        st.cordLen = 0.05;
+        st.swingZ = -osc * 0.34;
+        st.swingX = 0;
+        st.open = 0.85;
+        joyTilt = osc * 0.42;
+      } else if (norm < 0.36) {
+        // Stage 1: Descending while swinging BACK toward the front-left chute (-X)
+        stage = 1;
+        var u1 = (norm - 0.16) / 0.20;
+        var e1 = smoothstep(u1);
+        st.gx = 0.14;
+        st.gz = 0.14;
+        st.cordLen = lerp(0.05, 0.185, e1);
+        st.swingZ = lerp(-0.34, -0.44, Math.sin(u1 * Math.PI));
+        st.swingX = lerp(0.02, 0.08, Math.sin(u1 * Math.PI));
+        st.open = 0.92;
+        btnPress = u1 < 0.25 ? 1 : 0;
+      } else if (norm < 0.52) {
+        // Stage 2: Swinging FORWARD (+X) & hooking/pinching (bấu) plush cleanly!
+        stage = 2;
+        var u2 = (norm - 0.36) / 0.16;
+        st.gx = 0.14;
+        st.gz = 0.14;
+        st.cordLen = lerp(0.185, 0.228, smoothstep(clamp(u2 * 1.4, 0, 1)));
+        st.swingZ = lerp(-0.32, 0.12, smoothstep(clamp(u2 * 1.25, 0, 1)));
+        st.swingX = lerp(0.05, 0.0, u2);
+        st.open = u2 < 0.45 ? 0.92 : lerp(0.92, 0.18, smoothstep((u2 - 0.45) / 0.55));
+        btnPress = (u2 >= 0.42 && u2 <= 0.65) ? 1 : 0;
+        if (u2 > 0.55) {
+          prizePos.y = this.heroRestPos.y + (u2 - 0.55) * 0.03;
+          prizeRot.z = -(u2 - 0.55) * 0.4;
+        }
+      } else if (norm < 0.90) {
+        // Stage 3: Hook/swing momentum pulls & drags plush cleanly TOWARD and INTO the front-left chute!
+        stage = 3;
+        var u3 = (norm - 0.52) / 0.38;
+        if (u3 < 0.44) {
+          var ul2 = u3 / 0.44;
+          st.gx = lerp(0.14, -0.04, smoothstep(ul2));
+          st.gz = lerp(0.14, 0.20, smoothstep(ul2));
+          st.cordLen = lerp(0.228, 0.11, smoothstep(ul2));
+          // Angled hook swing carries plush toward the drop chute (-X)
+          st.swingZ = lerp(0.12, -0.28, smoothstep(ul2));
+          st.swingX = lerp(0, 0.06, ul2);
           st.open = 0.20;
           this._updateClawVisuals();
           this.getClawTipWorldPos(prizePos);
           prizePos.y -= 0.068;
-          prizeRot.z = st.swingZ * 0.6;
+          prizeRot.z = st.swingZ * 0.9;
         } else {
-          var ud = clamp((u3 - 0.72) / 0.24, 0, 1);
-          st.gx = -0.26;
-          st.gz = 0.25;
-          st.cordLen = 0.045;
-          st.swingZ = 0;
+          var up = clamp((u3 - 0.44) / 0.50, 0, 1);
+          st.gx = lerp(-0.04, -0.24, smoothstep(up));
+          st.gz = lerp(0.20, 0.25, smoothstep(up));
+          st.cordLen = lerp(0.11, 0.045, smoothstep(up));
+          st.swingZ = lerp(-0.28, 0.0, smoothstep(up));
           st.swingX = 0;
-          st.open = lerp(0.20, 0.92, clamp(ud * 2.8, 0, 1));
-          prizePos.set(-0.26, lerp(1.26, 0.58, ud * ud), 0.25);
-          prizeRot.set(ud * 0.6, -0.28, 0);
-          if (ud > 0.72 && ud < 0.80 && this.sparkleActive <= 0) {
+          st.open = lerp(0.20, 0.90, clamp(up * 2.4, 0, 1));
+
+          // Pulled smoothly over acrylic barrier right into purple chute (-0.26, 0.58, 0.25)!
+          var sStart = new THREE.Vector3(-0.02, 1.24, 0.20);
+          var sEnd = new THREE.Vector3(-0.26, 0.58, 0.25);
+          prizePos.lerpVectors(sStart, sEnd, up);
+          prizePos.y += Math.sin(up * Math.PI) * 0.18;
+          prizeRot.set(up * 1.4, -0.28, -up * 2.4);
+
+          if (up > 0.68 && up < 0.78 && this.sparkleActive <= 0) {
             this._triggerWinSparkles();
           }
         }
+      } else {
+        stage = 3;
+        var u4 = (norm - 0.90) / 0.10;
+        st.gx = lerp(st.gx, 0.14, u4 * 0.25);
+        st.gz = lerp(st.gz, 0.14, u4 * 0.25);
+        st.cordLen = 0.05;
+        st.swingZ = 0;
+        st.swingX = 0;
+        st.open = 0.85;
+        prizePos.set(-0.26, 0.58, 0.25);
       }
-    } else {
-      // Brief pause & return gantry gently to start
-      stage = 3;
-      var u4 = (norm - 0.90) / 0.10;
-      st.gx = lerp(st.gx, 0.14, u4 * 0.25);
-      st.gz = lerp(st.gz, 0.14, u4 * 0.25);
-      st.cordLen = 0.05;
-      st.swingZ = 0;
-      st.swingX = 0;
-      st.open = 0.85;
-      prizePos.set(this.techVoltMode === 'figure' ? 0.35 : -0.26, this.techVoltMode === 'figure' ? 1.15 : 0.58, this.techVoltMode === 'figure' ? -0.10 : 0.25);
     }
 
     // Joystick & arcade button feedback
@@ -2585,9 +2629,10 @@
     this.activePrizeAnchor.rotation.copy(prizeRot);
 
     // Highlight active stage trajectory tube
+    this.arcNoSkillDrop.children.forEach(function (m) { m.material.opacity = stage <= 2 ? 0.92 : 0.30; });
     this.arcStage1.children.forEach(function (m) { m.material.opacity = stage === 1 ? 0.95 : 0.28; });
     this.arcStage2.children.forEach(function (m) { m.material.opacity = stage === 2 ? 0.95 : 0.28; });
-    var active3 = this.techVoltMode === 'figure' ? this.arcStage3Figure : this.arcStage3Doll;
+    var active3 = isSkillDemo ? this.arcStage3Doll : this.arcStage3Figure;
     active3.children.forEach(function (m) { m.material.opacity = stage === 3 ? 0.95 : 0.30; });
 
     if (this.callbacks.onTechTick) {
@@ -2781,8 +2826,8 @@
       case 'stage1': v.set(-0.04, 1.37, 0.22); break;
       case 'stage2': v.set(0.20, 1.24, 0.16); break;
       case 'stage3':
-        if (this.techVoltMode === 'figure') v.set(0.28, 1.58, 0.02);
-        else v.set(-0.10, 1.58, 0.22);
+        if (this.techVoltMode === 'skill') v.set(-0.08, 1.44, 0.22);
+        else v.set(0.28, 1.58, 0.02);
         break;
       case 'chute':  v.set(-0.26, 0.92, 0.28); break;
       case 'claw':   this.getClawTipWorldPos(v); v.y += 0.16; return v;
@@ -2902,6 +2947,7 @@
   CatcherScene.prototype.setTechSpeed = function (spd) { this.techSpeed = spd; };
   CatcherScene.prototype.setTechVoltMode = function (mode) {
     this.techVoltMode = mode;
+    this.techTime = 0;
     this._syncSceneVisibility();
   };
   CatcherScene.prototype.jumpTechStage = function (stageNum) {

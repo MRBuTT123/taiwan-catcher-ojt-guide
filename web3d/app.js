@@ -86,15 +86,15 @@
       vi: 'Tốc độ càng (Down Speed / Mục D) phải được cài khớp đúng nhịp 2 giai đoạn này để khách cảm nhận được kỹ năng lắc, thay vì chỉ chờ lượt trúng đảm bảo.',
       en: 'Claw speed (Down Speed / Section D) must be calibrated to match this 2-stage rhythm so customers feel skill and fun rather than waiting for guaranteed grabs.'
     },
-    c3FigHead: { vi: 'B1: FIGURE MODE (MẶC ĐỊNH)', en: 'B1: FIGURE MODE (DEFAULT)' },
-    c3FigBody: {
-      vi: 'Khi càng kéo thú lên đến đỉnh, Taiwan Catcher luôn kích hoạt lực giật (BB/BC) để ném/hất đồ vật về phía ngược lại so với lỗ rơi (vào trong máy).',
-      en: 'Once the claw reaches the top, Taiwan Catcher triggers Pull Power (BB/BC) to toss the prize backward — away from the drop chute (inward into the cabinet).'
+    c3NoSkillHead: { vi: 'KHÔNG LẮC CÀNG (THẢ THẲNG)', en: 'NO SWING SKILL (STRAIGHT DROP)' },
+    c3NoSkillBody: {
+      vi: 'Thả càng thẳng xuống gắp bình thường: khi càng lên đến đỉnh, Taiwan Catcher luôn ném ngược thú về phía đối diện lỗ rơi (hất vào trong máy).',
+      en: 'Dropping straight without swinging: once the claw reaches the top, Taiwan Catcher always tosses the prize backward — away from the chute (inward).'
     },
-    c3DollHead: { vi: 'B1: DOLL / BIGDOLL MODE', en: 'B1: DOLL / BIGDOLL MODE' },
-    c3DollBody: {
-      vi: 'Càng tiếp tục giữ và kéo thú về tận miệng lỗ. Lưu ý: Muốn càng không ném ở đỉnh, bắt buộc chỉnh thêm Low Volt Method: Top → Low V.',
-      en: 'The claw continues holding and pulls the prize all the way back to the chute. Note: To disable top-tossing, also set Low Volt Method: Top → Low V.'
+    c3SkillHead: { vi: 'CÓ KỸ NĂNG LẮC & BẤU', en: 'WITH SWING & HOOK SKILL' },
+    c3SkillBody: {
+      vi: 'Lắc càng đu về phía lỗ khi hạ xuống rồi canh nhịp tiến tới bấu (grab) đúng điểm tựa — tạo lực kéo/lật được plush về phía lỗ rơi để chiến thắng bằng kỹ năng.',
+      en: 'Swing back toward the chute on descent, then time the angled hook-grab on advance — dragging and flipping the plush toward the drop chute by skill.'
     },
 
     // Chapter 04
@@ -147,28 +147,32 @@
     stab2: { vi: 'SOP 7 Bước', en: '7-Step SOP', bi: 'SOP 7 Bước' },
     stab3: { vi: 'Thử Setting', en: 'Lab', bi: 'Setting Lab' },
 
-    r1Title: { vi: 'Quan sát Kỹ thuật 2 Giai đoạn', en: 'Watch 2-Stage Swing Mechanics' },
+    r1Title: { vi: 'So sánh 2 Demo: Không lắc vs Có kỹ năng', en: '2 Demos: No Swing vs. Swing & Hook' },
     r1Desc: {
-      vi: 'Kéo chuột xoay 360° quanh tủ máy để xem càng hạ xuống đu về lỗ (1), tiến tới kẹp (2), rồi cách B1 xử lý ở đỉnh: Figure luôn ném ngược về phía đối diện lỗ, còn Doll kéo về lỗ (3).',
-      en: 'Drag to orbit 360° and observe swing-back descent (1), forward grab (2), and top behavior (3): Figure always tosses away from the chute, while Doll carries to the chute.'
+      vi: 'Chuyển giữa 2 demo bên dưới để thấy rõ sự khác biệt: thả thẳng không lắc sẽ luôn bị ném ngược lỗ, còn có kỹ năng lắc & bấu sẽ kéo được plush về lỗ.',
+      en: 'Switch between both demos below: a straight drop without swinging always gets tossed away from the chute, while swinging & hooking pulls the plush into the chute.'
     },
-    r1ModeLabel: { vi: 'So sánh chế độ B1 (Volt Mode)', en: 'Compare B1 Volt Mode' },
-    t1NoteFigure: {
-      vi: 'Figure: Khi càng lên đỉnh sẽ giật lực BB/BC ném thú về phía ngược lại so với lỗ rơi (vào trong máy).',
-      en: 'Figure: At the top, snaps via BB/BC to toss the prize backward — away from the chute (inward).'
+    r1ModeLabel: { vi: 'Chọn Demo so sánh', en: 'Select Demo Comparison' },
+    demoNoSkill: { vi: 'Không lắc càng', en: 'No Swing Skill' },
+    demoSkill: { vi: 'Có kỹ năng bấu', en: 'With Swing & Hook' },
+    t1NoteNoSkill: {
+      vi: 'Không lắc càng: Thả thẳng xuống gắp → khi càng lên đỉnh máy LUÔN ném ngược thú về phía đối diện lỗ rơi (vào trong máy).',
+      en: 'No Swing: Straight vertical drop → at the top, the machine ALWAYS tosses the plush backward away from the chute.'
     },
-    t1NoteDoll: {
-      vi: 'Doll / BigDoll (+ Top → Low V): Không ném ngược ở đỉnh — giữ chắc và kéo thẳng về miệng lỗ.',
-      en: 'Doll / BigDoll (+ Top → Low V): Skips backward toss — holds steady and carries over the chute.'
+    t1NoteSkill: {
+      vi: 'Có kỹ năng lắc & bấu: Lắc càng đu về lỗ khi hạ xuống rồi bấu (grab) đúng nhịp tiến tới → kéo được plush về phía lỗ rơi!',
+      en: 'With Swing & Hook: Swing toward chute on descent, then hook-grab on forward swing → drags/pulls the plush right into the chute!'
     },
     r1Playback: { vi: 'Điều khiển mô phỏng', en: 'Simulation Playback' },
     btnPause: { vi: 'Tạm dừng', en: 'Pause' },
     btnPlay: { vi: 'Tiếp tục', en: 'Play' },
     r1Jump: { vi: 'Chọn giai đoạn', en: 'Jump to Stage' },
-    sl1: { vi: 'Lui về (Swing-Back về phía lỗ)', en: 'Swing-Back descending toward chute' },
-    sl2: { vi: 'Tiến tới & Kẹp (Grab)', en: 'Advance forward & Grab' },
-    sl3Fig: { vi: 'Lên đỉnh & Ném ngược so với lỗ (Figure)', en: 'Peak & Toss Away From Chute (Figure)' },
-    sl3Doll: { vi: 'Nhấc lên & Kéo thẳng về lỗ (Doll)', en: 'Lift & Carry Over Chute (Doll)' },
+    sl1NoSkill: { vi: 'Thả càng thẳng xuống (Không lắc)', en: 'Drop claw straight down (No swing)' },
+    sl2NoSkill: { vi: 'Kẹp thẳng & Nhấc lên đỉnh', en: 'Straight grab & lift to peak' },
+    sl3NoSkill: { vi: 'Luôn bị ném ngược lại so với lỗ!', en: 'Always tossed away from the chute!' },
+    sl1Skill: { vi: 'Lắc càng đu về phía lỗ (Lui về)', en: 'Swing back toward chute on descent' },
+    sl2Skill: { vi: 'Tiến tới & Bấu (Hook / Grab)', en: 'Advance forward & Hook-Grab' },
+    sl3Skill: { vi: 'Kéo được plush về phía lỗ rơi!', en: 'Pulls plush right into the chute!' },
 
     r2Kicker: { vi: 'LẮP RÁP 7 BƯỚC SOP', en: '7-STEP SOP BUILDER' },
     sopSleeveTitle: { vi: 'Thử đổi Mút bọc đầu càng JS', en: 'Switch JS Claw Tip Sleeves' },
@@ -401,7 +405,7 @@
     userLabelsOn: false,
     techPlaying: true,
     techSpeed: 1.0,
-    techVoltMode: 'figure',
+    techVoltMode: 'noskill', // 'noskill' | 'skill'
     techStage: 1,
 
     sopStep: 1,
@@ -478,6 +482,8 @@
     techPlayLabel: document.getElementById('techPlayLabel'),
     techTimelineFill: document.getElementById('techTimelineFill'),
     techStageList: document.getElementById('techStageList'),
+    stage1ShortLabel: document.getElementById('stage1ShortLabel'),
+    stage2ShortLabel: document.getElementById('stage2ShortLabel'),
     stage3ShortLabel: document.getElementById('stage3ShortLabel'),
 
     // Mode 2
@@ -509,8 +515,7 @@
     valBM: document.getElementById('valBM'),
     sliderBC: document.getElementById('sliderBC'),
     valBBBC: document.getElementById('valBBBC'),
-    labVerdict: document.getElementById('labVerdict'),
-    btnLabTestDrop: document.getElementById('btnLabTestDrop')
+    labVerdict: document.getElementById('labVerdict')
   };
 
   // --------------------------------------------------------------------------
@@ -651,12 +656,6 @@
           updateTechStageUI();
           updateStudioCaptionAndPins();
         }
-      },
-      onLabTestComplete: function (outcome) {
-        state.labTesting = false;
-        el.btnLabTestDrop.disabled = false;
-        el.btnLabTestDrop.textContent = t('btnTestDrop');
-        showOutcomeToast(outcome);
       }
     });
 
@@ -724,10 +723,13 @@
   function updateTechModeUI() {
     var btns = el.t1VoltToggle.querySelectorAll('.seg-opt');
     for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle('active', btns[i].getAttribute('data-volt') === state.techVoltMode);
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-demo') === state.techVoltMode);
     }
-    el.t1ModeNote.textContent = state.techVoltMode === 'figure' ? t('t1NoteFigure') : t('t1NoteDoll');
-    el.stage3ShortLabel.textContent = state.techVoltMode === 'figure' ? t('sl3Fig') : t('sl3Doll');
+    var isSkill = (state.techVoltMode === 'skill');
+    el.t1ModeNote.textContent = isSkill ? t('t1NoteSkill') : t('t1NoteNoSkill');
+    el.stage1ShortLabel.textContent = isSkill ? t('sl1Skill') : t('sl1NoSkill');
+    el.stage2ShortLabel.textContent = isSkill ? t('sl2Skill') : t('sl2NoSkill');
+    el.stage3ShortLabel.textContent = isSkill ? t('sl3Skill') : t('sl3NoSkill');
     el.techPlayLabel.textContent = state.techPlaying ? t('btnPause') : t('btnPlay');
     el.btnSlowMo.classList.toggle('active', state.techSpeed < 1.0);
   }
@@ -909,22 +911,27 @@
     var pins = [];
 
     if (state.studioMode === 'technique') {
-      var capMap = {
-        1: pair('Giai đoạn 1: Lui về (Swing-Back về phía lỗ)', 'Stage 1: Swing-Back descending toward chute'),
-        2: pair('Giai đoạn 2: Tiến tới & Bấm Kẹp (Grab)', 'Stage 2: Advance forward & Grab'),
-        3: state.techVoltMode === 'figure'
-          ? pair('Giai đoạn 3 (Figure): Lên đỉnh & Ném ngược so với lỗ rơi!', 'Stage 3 (Figure): Peak & Toss Away From Chute!')
-          : pair('Giai đoạn 3 (Doll): Giữ kéo thẳng về tận lỗ rơi (Top → Low V)!', 'Stage 3 (Doll): Carry smoothly over chute (Top → Low V)!')
-      };
+      var isSkill = (state.techVoltMode === 'skill');
+      var capMap = isSkill
+        ? {
+            1: pair('Demo Có kỹ năng (1/3): Lắc càng đu về phía lỗ rơi', 'Skill Demo (1/3): Swing back toward chute on descent'),
+            2: pair('Demo Có kỹ năng (2/3): Tiến tới & Bấu (Hook/Grab) vào thú', 'Skill Demo (2/3): Advance forward & Hook-Grab plush'),
+            3: pair('Demo Có kỹ năng (3/3): Kéo được plush về phía lỗ rơi!', 'Skill Demo (3/3): Pulls plush smoothly into the chute!')
+          }
+        : {
+            1: pair('Demo Không lắc càng (1/3): Thả càng thẳng xuống', 'No-Swing Demo (1/3): Straight vertical drop'),
+            2: pair('Demo Không lắc càng (2/3): Kẹp thẳng & nhấc lên đỉnh', 'No-Swing Demo (2/3): Straight grab & lift to peak'),
+            3: pair('Demo Không lắc càng (3/3): Luôn bị ném ngược lại so với lỗ!', 'No-Swing Demo (3/3): Always tossed away from the chute!')
+          };
       el.hudStatusText.textContent = capMap[state.techStage] || capMap[1];
 
-      pins.push({ id: 'p1', anchor: 'stage1', style: '', dimmed: state.techStage !== 1, text: pair('① Lui về', '① Swing-Back') });
-      pins.push({ id: 'p2', anchor: 'stage2', style: '', dimmed: state.techStage !== 2, text: pair('② Grab', '② Grab') });
-      pins.push({
-        id: 'p3', anchor: 'stage3', style: state.techVoltMode === 'figure' ? '' : 'pin-emerald',
-        dimmed: state.techStage !== 3,
-        text: state.techVoltMode === 'figure' ? pair('③ Ném ngược lỗ', '③ Toss Away') : pair('③ Kéo về lỗ', '③ Carry')
-      });
+      if (isSkill) {
+        pins.push({ id: 'p1', anchor: 'stage1', style: '', dimmed: state.techStage !== 1, text: pair('① Lắc về lỗ', '① Swing-Back') });
+        pins.push({ id: 'p2', anchor: 'stage2', style: '', dimmed: state.techStage !== 2, text: pair('② Bấu (Grab)', '② Hook-Grab') });
+        pins.push({ id: 'p3', anchor: 'stage3', style: 'pin-emerald', dimmed: state.techStage !== 3, text: pair('③ Kéo về lỗ!', '③ Pull to Chute!') });
+      } else {
+        pins.push({ id: 'p3', anchor: 'stage3', style: 'pin-red', dimmed: false, text: pair('Không lắc → Ném ngược lỗ', 'No Swing → Tossed Away') });
+      }
     } else if (state.studioMode === 'sop') {
       var st = SOP_STEPS[state.sopStep - 1];
       el.hudStatusText.textContent = pair('SOP Bước ' + st.step + '/7: ' + st.titleVi, 'SOP Step ' + st.step + '/7: ' + st.titleEn);
@@ -1053,13 +1060,16 @@
       syncLabelsVisibility();
     });
 
-    // Mode 1: Technique
+    // Mode 1: 2-Demo Comparison (No Swing vs With Swing & Hook)
     el.t1VoltToggle.addEventListener('click', function (e) {
       var b = e.target.closest('.seg-opt');
       if (!b) return;
-      state.techVoltMode = b.getAttribute('data-volt');
+      state.techVoltMode = b.getAttribute('data-demo');
+      state.techStage = 1;
+      state.techPlaying = true;
       if (sceneApp) sceneApp.setTechVoltMode(state.techVoltMode);
       updateTechModeUI();
+      updateTechStageUI();
       updateStudioCaptionAndPins();
     });
 
@@ -1190,17 +1200,6 @@
       state.labBC = parseFloat(el.sliderBC.value);
       pushLabParams();
       updateLabUI();
-    });
-
-    el.btnLabTestDrop.addEventListener('click', function () {
-      if (state.labTesting || !sceneApp) return;
-      state.labTesting = true;
-      el.hudResultBanner.classList.add('hidden');
-      el.btnLabTestDrop.disabled = true;
-      el.btnLabTestDrop.textContent = t('btnTesting');
-      setCamActive('default');
-      sceneApp.setCameraPreset('default', false);
-      sceneApp.triggerLabTestDrop();
     });
   }
 

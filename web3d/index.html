@@ -255,15 +255,15 @@
 
           <div class="two-subcols compare-block">
             <div>
-              <h3 class="sub-rule-head accent" data-i18n="c3FigHead">B1: FIGURE MODE (MẶC ĐỊNH)</h3>
-              <p class="body-copy" data-i18n="c3FigBody">
-                Khi càng kéo thú lên đến đỉnh, máy sẽ kích hoạt lực giật (BB/BC) và mở càng để <strong>ném/hất thú</strong> bay qua vách chắn vào lỗ.
+              <h3 class="sub-rule-head accent" data-i18n="c3NoSkillHead">KHÔNG LẮC CÀNG (THẢ THẲNG)</h3>
+              <p class="body-copy" data-i18n="c3NoSkillBody">
+                Thả càng thẳng xuống gắp bình thường: khi càng lên đến đỉnh, Taiwan Catcher <strong>luôn ném ngược thú về phía đối diện lỗ rơi</strong> (hất vào trong máy).
               </p>
             </div>
             <div>
-              <h3 class="sub-rule-head" data-i18n="c3DollHead">B1: DOLL / BIGDOLL MODE</h3>
-              <p class="body-copy" data-i18n="c3DollBody">
-                Càng tiếp tục giữ và kéo thú về tận miệng lỗ. <strong>Lưu ý:</strong> Muốn càng không ném ở đỉnh, phải chỉnh thêm <strong>Low Volt Method: Top → Low V</strong>.
+              <h3 class="sub-rule-head" data-i18n="c3SkillHead">CÓ KỸ NĂNG LẮC &amp; BẤU</h3>
+              <p class="body-copy" data-i18n="c3SkillBody">
+                Lắc càng đu về phía lỗ khi hạ xuống rồi canh nhịp tiến tới <strong>bấu (grab)</strong> đúng điểm tựa — tạo lực kéo/lật được plush về phía lỗ rơi để chiến thắng bằng kỹ năng.
               </p>
             </div>
           </div>
@@ -441,18 +441,18 @@
             </button>
           </nav>
 
-          <!-- MODE 1: 2-STAGE SWING (Only 3 focused controls) -->
+          <!-- MODE 1: 2 DEMOS (No Swing Skill vs With Swing & Hook Skill) -->
           <div class="rail-pane active" id="pane-technique">
-            <h3 class="rail-title" data-i18n="r1Title">Quan sát Kỹ thuật 2 Giai đoạn</h3>
+            <h3 class="rail-title" data-i18n="r1Title">So sánh 2 Demo: Không lắc vs Có kỹ năng</h3>
             <p class="rail-desc" data-i18n="r1Desc">
-              Xoay tự do 360° quanh tủ máy để xem càng hạ xuống đu về lỗ (1), tiến tới kẹp (2), rồi nhấc lên ném/kéo về lỗ (3).
+              Chuyển giữa 2 demo bên dưới để thấy rõ sự khác biệt: thả thẳng không lắc sẽ luôn bị ném ngược lỗ, còn có kỹ năng lắc &amp; bấu sẽ kéo được plush về lỗ.
             </p>
 
             <div class="rail-block">
-              <div class="rail-label" data-i18n="r1ModeLabel">So sánh chế độ B1 (Volt Mode)</div>
+              <div class="rail-label" data-i18n="r1ModeLabel">Chọn Demo so sánh</div>
               <div class="clean-seg" id="t1VoltToggle">
-                <button class="seg-opt active" data-volt="figure" type="button">Figure (Ném ngược)</button>
-                <button class="seg-opt" data-volt="doll" type="button">Doll (Kéo về lỗ)</button>
+                <button class="seg-opt active" data-demo="noskill" type="button" data-i18n="demoNoSkill">Không lắc càng</button>
+                <button class="seg-opt" data-demo="skill" type="button" data-i18n="demoSkill">Có kỹ năng bấu</button>
               </div>
               <p class="rail-micro" id="t1ModeNote"></p>
             </div>
@@ -472,19 +472,19 @@
             </div>
 
             <div class="rail-block">
-              <div class="rail-label" data-i18n="r1Jump">Nhảy nhanh giai đoạn</div>
+              <div class="rail-label" data-i18n="r1Jump">Chọn giai đoạn</div>
               <div class="stage-lines" id="techStageList">
                 <button class="stage-line active" data-stage="1" type="button">
                   <span class="sl-num">01</span>
-                  <span data-i18n="sl1">Lui về (Swing-Back về phía lỗ)</span>
+                  <span id="stage1ShortLabel">Thả càng thẳng xuống (Không lắc)</span>
                 </button>
                 <button class="stage-line" data-stage="2" type="button">
                   <span class="sl-num">02</span>
-                  <span data-i18n="sl2">Tiến tới &amp; Kẹp (Grab)</span>
+                  <span id="stage2ShortLabel">Kẹp thẳng &amp; Nhấc lên đỉnh</span>
                 </button>
                 <button class="stage-line" data-stage="3" type="button">
                   <span class="sl-num">03</span>
-                  <span id="stage3ShortLabel">Nhấc lên &amp; Ném qua vách mica</span>
+                  <span id="stage3ShortLabel">Luôn bị ném ngược lại so với lỗ!</span>
                 </button>
               </div>
             </div>
@@ -607,14 +607,10 @@
               </div>
             </div>
 
-            <!-- Single calm verdict line (no noisy dashboard gauges!) -->
+            <!-- Single calm verdict line (live 3D visual feedback — no Test Drop button!) -->
             <div class="lab-verdict-clean" id="labVerdict">
-              Cấu hình cân bằng: Đạt đủ 3 mục tiêu cốt lõi.
+              Cấu hình cân bằng: Càng nhấc chắc &amp; ném ngược vừa phải về phía đối diện lỗ.
             </div>
-
-            <button class="btn-editorial-primary full-w" id="btnLabTestDrop" type="button" data-i18n="btnTestDrop">
-              ▶ Chạy thử 1 lượt (Test Drop)
-            </button>
           </div>
         </aside>
       </div>
