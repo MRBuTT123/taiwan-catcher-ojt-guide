@@ -1,0 +1,1443 @@
+/* ==========================================================================
+   KingKong Arcade — Taiwan Catcher OJT Playbook
+   Editorial Design Inspired by Omsom Brand Guide (Warm Tofu Cream, Bold Type,
+   Generous Whitespace, Zero Gridlines) + Calm Interactive 3D Studio
+   ========================================================================== */
+
+:root {
+  --cream: #f6f2e2;
+  --cream-soft: #faf7ec;
+  --cream-deep: #ece6d2;
+  --yellow: #f6e233;
+  --vermilion: #e63b1e;
+  --vermilion-dark: #c72e14;
+  --ink: #1e1a16;
+  --ink-soft: #544b42;
+  --ink-muted: #84786b;
+  --emerald: #0f766e;
+  --rule: rgba(30, 26, 22, 0.14);
+  --rule-strong: #e63b1e;
+
+  --header-h: 52px;
+  --footer-h: 48px;
+
+  --font-display: 'Bahnschrift', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   OMSOM-STYLE 4-COLUMN WHISPER-QUIET RUNNING HEADER
+   ========================================================================== */
+.running-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr auto;
+  align-items: center;
+  gap: 16px;
+  background: rgba(246, 242, 226, 0.94);
+  border-bottom: 1px solid var(--rule);
+  z-index: 40;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+body.on-cover .running-header {
+  background: var(--yellow);
+  border-bottom-color: rgba(230, 59, 30, 0.18);
+}
+
+.rh-brand,
+.rh-guide {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rh-brand:hover,
+.rh-guide:hover {
+  opacity: 0.72;
+}
+
+.rh-section {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rh-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: flex-end;
+}
+
+.rh-page {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--vermilion);
+  min-width: 24px;
+  text-align: right;
+}
+
+.lang-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.lang-opt {
+  background: none;
+  border: none;
+  padding: 2px 5px;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.lang-opt:hover {
+  color: var(--vermilion);
+}
+
+.lang-opt.active {
+  color: var(--vermilion);
+  border-bottom-color: var(--vermilion);
+}
+
+.lang-sep {
+  color: rgba(30, 26, 22, 0.25);
+  user-select: none;
+}
+
+/* ==========================================================================
+   DECK STAGE & CHAPTER TRANSITIONS
+   ========================================================================== */
+.deck-stage {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: var(--footer-h);
+  overflow: hidden;
+}
+
+body.on-cover .deck-stage {
+  bottom: 0;
+}
+
+.chapter {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow-y: auto;
+  background: var(--cream);
+  animation: fadeSlideIn 0.28s ease;
+}
+
+.chapter.active {
+  display: block;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   CHAPTER 00: COVER (Omsom p.01 Bold Energy — KingKong Yellow + Arcade Red)
+   ========================================================================== */
+.chapter-cover {
+  background: var(--yellow);
+  overflow: hidden;
+}
+
+.cover-inner {
+  height: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 36px 40px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cover-kicker {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+
+.cover-wordmark {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(72px, 12.2vw, 174px);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  color: var(--vermilion);
+  text-transform: uppercase;
+  user-select: none;
+  margin: 10px 0;
+}
+
+.cover-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: 20px;
+  border-top: 1.5px solid rgba(230, 59, 30, 0.25);
+}
+
+.cover-lead {
+  max-width: 560px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cover-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   EDITORIAL BUTTONS (Clean, Zero Neon, Zero Gloss)
+   ========================================================================== */
+.btn-editorial-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border: 1.5px solid var(--vermilion);
+  border-radius: 999px;
+  background: var(--vermilion);
+  color: var(--cream-soft);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn-editorial-primary:hover {
+  background: var(--vermilion-dark);
+  border-color: var(--vermilion-dark);
+}
+
+.btn-editorial-primary:active {
+  transform: scale(0.985);
+}
+
+.btn-editorial-primary.full-w {
+  width: 100%;
+}
+
+.btn-editorial-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+}
+
+.btn-editorial-ghost:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.text-toggle-btn {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  border-bottom: 1.5px solid var(--vermilion);
+  cursor: pointer;
+}
+
+.text-toggle-btn:hover {
+  opacity: 0.72;
+}
+
+/* ==========================================================================
+   OMSOM ASYMMETRIC EDITORIAL SPREADS (Chapters 01–06)
+   ========================================================================== */
+.editorial-spread {
+  max-width: 1320px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 46px 40px 44px;
+  display: grid;
+  grid-template-columns: 0.84fr 1.16fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.big-headline {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  margin-bottom: 24px;
+}
+
+.lead-copy {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 30px;
+  max-width: 620px;
+}
+
+.body-copy {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.body-copy strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sub-rule-head {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 7px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.sub-rule-head.accent {
+  color: var(--vermilion);
+  border-bottom-color: var(--vermilion);
+}
+
+.two-subcols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+/* ==========================================================================
+   CHAPTER 01: CONTENTS (Omsom p.02)
+   ========================================================================== */
+.contents-spread {
+  align-items: stretch;
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.contents-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 20px;
+  padding-bottom: 12px;
+}
+
+.stamp-seal {
+  width: 144px;
+  height: 144px;
+  transition: transform 0.6s ease;
+}
+
+.stamp-seal:hover {
+  transform: rotate(12deg);
+}
+
+.contents-hint {
+  max-width: 340px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.contents-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+}
+
+.toc-heading {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  margin-bottom: 14px;
+}
+
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toc-link {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 7px 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  transition: color 0.16s ease, padding-left 0.16s ease, border-color 0.16s ease;
+}
+
+.toc-link:hover {
+  color: var(--vermilion);
+  padding-left: 8px;
+  border-bottom-color: rgba(230, 59, 30, 0.28);
+}
+
+.toc-link-accent {
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+.toc-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--vermilion);
+  min-width: 30px;
+}
+
+/* ==========================================================================
+   CHAPTER 02: PHILOSOPHY & PRINCIPLES (Omsom p.32)
+   ========================================================================== */
+.editorial-photo {
+  margin-top: 10px;
+}
+
+.editorial-photo img {
+  display: block;
+  width: 100%;
+  max-height: 310px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.editorial-photo figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.principle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.principle-item {
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.principle-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  margin-bottom: 6px;
+}
+
+.principle-body {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   CHAPTER 03: 2-STAGE SWING DIAGRAM & COMPARE
+   ========================================================================== */
+.diagram-clean {
+  margin-top: 16px;
+  padding: 20px 18px 14px;
+  background: var(--cream-soft);
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+}
+
+.diagram-caption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.note-callout-clean {
+  margin: 26px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--vermilion);
+  background: rgba(246, 226, 51, 0.24);
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.compare-block {
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   CHAPTER 04: SETTINGS EDITORIAL TABLE (Clean Hairline Rows, Zero Grid Box)
+   ========================================================================== */
+.meta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 8px;
+}
+
+.inline-highlight {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2.5px solid var(--vermilion);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.table-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.table-header-row .sub-rule-head {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.clean-table-wrap {
+  border-top: 1.5px solid var(--vermilion);
+  max-height: calc(100vh - 230px);
+  overflow-y: auto;
+}
+
+.editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.editorial-table th {
+  text-align: left;
+  padding: 9px 8px 8px 0;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  background: var(--cream);
+}
+
+.editorial-table td {
+  padding: 9px 10px 9px 0;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.editorial-table tr.is-key td:first-child {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--vermilion);
+}
+
+.editorial-table tr.is-key td:nth-child(2) {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.editorial-table td.col-def {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   CHAPTER 05: 7-STEP SOP & REAL PHOTOS
+   ========================================================================== */
+.photo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.photo-pair .editorial-photo {
+  margin-top: 0;
+}
+
+.photo-pair .editorial-photo img {
+  height: 195px;
+}
+
+.sop-clean-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sop-clean-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sop-clean-item:last-child {
+  border-bottom: none;
+}
+
+.sop-clean-num {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--vermilion);
+  line-height: 1.3;
+}
+
+.sop-clean-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.sop-clean-desc {
+  font-size: 13.3px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   CHAPTER 06: CALIBRATION & DO / AVOID (Omsom p.41)
+   ========================================================================== */
+.calib-clean-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.calib-clean-item {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.calib-clean-item:last-child {
+  border-bottom: none;
+}
+
+.calib-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--vermilion);
+}
+
+.calib-title {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.calib-desc {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.do-avoid-grid {
+  margin-bottom: 34px;
+}
+
+.editorial-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.editorial-bullets li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.8px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.editorial-bullets li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--vermilion);
+  font-weight: 800;
+}
+
+.editorial-bullets.avoid-list li::before {
+  content: '×';
+  color: var(--ink);
+}
+
+.enter-3d-banner {
+  padding: 24px 26px;
+  background: var(--yellow);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.banner-eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  margin-bottom: 3px;
+}
+
+.banner-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   CHAPTER 07: CALM WARM-CREAM INTERACTIVE 3D STUDIO (LESS LOẠN!)
+   ========================================================================== */
+.chapter-studio {
+  overflow: hidden;
+  background: #f5f0df;
+}
+
+.studio-layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.studio-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: #f5f0df;
+  overflow: hidden;
+}
+
+#three-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+}
+
+#three-canvas:active {
+  cursor: grabbing;
+}
+
+/* Single Quiet Caption Top-Left */
+.studio-caption-top {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(250, 247, 236, 0.88);
+  border: 1px solid var(--rule);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  pointer-events: none;
+  z-index: 14;
+}
+
+.caption-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+.studio-toast {
+  position: absolute;
+  top: 56px;
+  left: 24px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  z-index: 15;
+  max-width: 460px;
+}
+
+.studio-toast.win {
+  background: #0f766e;
+  color: #f6f2e2;
+}
+.studio-toast.warn {
+  background: #b45309;
+  color: #fffbeb;
+}
+.studio-toast.fail {
+  background: var(--vermilion);
+  color: #fff;
+}
+
+/* Minimalist Quiet Camera Strip (NO heavy dark bar!) */
+.studio-cam-strip {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(250, 247, 236, 0.92);
+  border: 1px solid rgba(30, 26, 22, 0.14);
+  box-shadow: 0 4px 16px rgba(30, 26, 22, 0.08);
+  z-index: 16;
+  white-space: nowrap;
+}
+
+.scam-btn {
+  background: none;
+  border: none;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.scam-btn:hover {
+  color: var(--ink);
+  background: rgba(30, 26, 22, 0.06);
+}
+
+.scam-btn.active {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.scam-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--rule);
+  margin: 0 3px;
+}
+
+/* Clean Light-Mode Projected 3D Callouts (Minimal, only shown when needed) */
+.callout-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 12;
+}
+
+.pin-callout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(-9999px, -9999px, 0);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(250, 247, 236, 0.94);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(30, 26, 22, 0.14);
+  transition: opacity 0.15s ease;
+}
+
+.pin-callout .pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  flex-shrink: 0;
+}
+
+.pin-callout.pin-emerald {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+.pin-callout.pin-emerald .pin-dot { background: var(--emerald); }
+
+.pin-callout.pin-red {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #fff;
+}
+.pin-callout.pin-red .pin-dot { background: #fff; }
+
+.pin-callout.pin-abc {
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 900;
+  background: var(--vermilion);
+  color: var(--cream-soft);
+  border: 2px solid var(--cream-soft);
+  box-shadow: 0 4px 14px rgba(230, 59, 30, 0.42);
+}
+.pin-callout.pin-abc .pin-dot { display: none; }
+.pin-callout.dimmed { opacity: 0.35; }
+
+/* Right Calm Paper Control Rail */
+.studio-rail {
+  width: 356px;
+  flex-shrink: 0;
+  height: 100%;
+  background: var(--cream-soft);
+  border-left: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 18px 22px 22px;
+}
+
+.studio-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+.stab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 6px 2px 8px;
+  margin-bottom: -11px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  text-align: center;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.stab-btn:hover {
+  color: var(--ink);
+}
+
+.stab-btn.active {
+  color: var(--vermilion);
+  border-bottom-color: var(--vermilion);
+}
+
+.rail-pane {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rail-pane.active {
+  display: flex;
+}
+
+.rail-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.rail-desc {
+  font-size: 13.3px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.rail-tip {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 2px solid var(--vermilion);
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.48;
+}
+
+.rail-block {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rail-label {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.rail-val {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--vermilion);
+}
+
+.rail-micro {
+  font-size: 12.3px;
+  color: var(--ink-soft);
+  line-height: 1.48;
+}
+
+.rail-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Clean Segmented Toggle */
+.clean-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--cream-deep);
+}
+
+.seg-opt {
+  padding: 7px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.seg-opt.active {
+  background: var(--ink);
+  color: var(--cream-soft);
+}
+
+.mini-pills {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.mini-pill {
+  padding: 3px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mini-pill.active,
+.mini-pill:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+.clean-progress {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--cream-deep);
+  overflow: hidden;
+}
+
+.clean-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--vermilion);
+}
+
+/* Stage Quick Lines */
+.stage-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stage-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border: none;
+  border-left: 2.5px solid transparent;
+  background: transparent;
+  text-align: left;
+  font-size: 12.8px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-radius: 0 6px 6px 0;
+}
+
+.stage-line:hover {
+  background: rgba(30, 26, 22, 0.04);
+  color: var(--ink);
+}
+
+.stage-line.active {
+  border-left-color: var(--vermilion);
+  background: rgba(230, 59, 30, 0.07);
+  color: var(--ink);
+}
+
+.sl-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--vermilion);
+}
+
+/* SOP Step Dots */
+.step-dots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.sdot {
+  height: 30px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.sdot.done {
+  background: var(--cream-deep);
+  color: var(--ink);
+}
+
+.sdot.active {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--cream-soft);
+}
+
+.sop-step-tag {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--vermilion);
+  margin-bottom: 4px;
+}
+
+.rail-step-nav {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.rail-step-nav button {
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+/* Clean Range Sliders */
+.lab-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.sl-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.clean-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(30, 26, 22, 0.16);
+  outline: none;
+  cursor: pointer;
+}
+
+.clean-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  border: 2px solid var(--cream-soft);
+  box-shadow: 0 2px 6px rgba(30, 26, 22, 0.25);
+  cursor: pointer;
+}
+
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.lab-verdict-clean {
+  padding: 10px 12px;
+  border-left: 3px solid var(--emerald);
+  background: rgba(15, 118, 110, 0.08);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.lab-verdict-clean.warn {
+  border-left-color: #b45309;
+  background: rgba(217, 119, 6, 0.10);
+}
+
+.lab-verdict-clean.danger {
+  border-left-color: var(--vermilion);
+  background: rgba(230, 59, 30, 0.10);
+  color: var(--vermilion-dark);
+}
+
+/* ==========================================================================
+   QUIET FOOTER CHAPTER NAVIGATION
+   ========================================================================== */
+.deck-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--footer-h);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--cream);
+  border-top: 1px solid var(--rule);
+  z-index: 35;
+}
+
+body.on-cover .deck-footer {
+  display: none;
+}
+
+.foot-nav {
+  background: none;
+  border: none;
+  padding: 6px 0;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.foot-nav:hover:not(:disabled) {
+  color: var(--vermilion);
+}
+
+.foot-nav:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.foot-nav-next {
+  color: var(--vermilion);
+}
+
+.foot-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fdot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(30, 26, 22, 0.3);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.18s ease;
+}
+
+.fdot.active {
+  width: 24px;
+  border-radius: 99px;
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+/* ==========================================================================
+   RESPONSIVE POLISH
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .editorial-spread {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 32px 28px;
+  }
+  .studio-rail {
+    width: 310px;
+  }
+}

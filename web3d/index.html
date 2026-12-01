@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KingKong Arcade — Taiwan Catcher OJT Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       QUIET OMSOM-STYLE 4-COLUMN RUNNING EDITORIAL HEADER
+       ======================================================================== -->
+  <header class="running-header" id="runningHeader">
+    <button class="rh-brand" id="btnGoCover" type="button">KINGKONG ARCADE</button>
+    <button class="rh-guide" id="btnGoContents" type="button" data-i18n="hdrGuide">TÀI LIỆU ĐÀO TẠO OJT</button>
+    <div class="rh-section" id="hdrSectionName">MỤC LỤC</div>
+    <div class="rh-right">
+      <span class="rh-page" id="hdrPageNum">00</span>
+      <div class="lang-inline" id="langSwitch" role="group" aria-label="Language">
+        <button class="lang-opt active" data-lang="vi" type="button">VI</button>
+        <span class="lang-sep">·</span>
+        <button class="lang-opt" data-lang="en" type="button">EN</button>
+        <span class="lang-sep">·</span>
+        <button class="lang-opt" data-lang="bi" type="button">VI+EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CHAPTER DECK STAGE (One calm, focused chapter at a time)
+       ======================================================================== -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- ======================================================================
+         CHAPTER 00: COVER (Full-bleed KingKong Yellow + Giant Arcade Red Type)
+         ====================================================================== -->
+    <section class="chapter chapter-cover active" data-chapter="0" id="chap-0">
+      <div class="cover-inner">
+        <div class="cover-kicker" data-i18n="coverKicker">HƯỚNG DẪN ĐÀO TẠO THỰC TẾ (OJT) • VẬN HÀNH MÁY GẮP THÚ</div>
+        <h1 class="cover-wordmark">
+          <span>TAIWAN</span>
+          <span>CATCHER</span>
+        </h1>
+        <div class="cover-footer">
+          <p class="cover-lead" data-i18n="coverLead">
+            Hiểu bản chất kỹ năng trước — Thực hành mô hình 3D sau. Hướng dẫn gọn gàng dành cho nhân sự vận hành máy gắp thú KingKong Arcade.
+          </p>
+          <div class="cover-actions">
+            <button class="btn-editorial-primary" id="btnStartTheory" type="button" data-i18n="btnStartTheory">
+              Bắt đầu học Lý thuyết →
+            </button>
+            <button class="btn-editorial-ghost" id="btnJump3DCover" type="button" data-i18n="btnJump3D">
+              Mở thẳng Thực hành 3D
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 01: CONTENTS (Exact Omsom p.02 Asymmetric Spread + Stamp Seal)
+         ====================================================================== -->
+    <section class="chapter" data-chapter="1" id="chap-1">
+      <div class="editorial-spread contents-spread">
+        <div class="contents-left">
+          <div class="stamp-seal" aria-hidden="true">
+            <svg viewBox="0 0 180 180" width="144" height="144">
+              <circle cx="90" cy="90" r="84" fill="#E63B1E" />
+              <circle cx="90" cy="90" r="56" fill="#F6E233" />
+              <defs>
+                <path id="sealTopArc" d="M 24,90 A 66,66 0 1,1 156,90" />
+                <path id="sealBotArc" d="M 156,90 A 66,66 0 1,1 24,90" />
+              </defs>
+              <text fill="#F6F2E2" font-size="13" font-weight="800" letter-spacing="3">
+                <textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">★ KINGKONG ARCADE ★</textPath>
+              </text>
+              <text fill="#F6F2E2" font-size="12" font-weight="800" letter-spacing="2.5">
+                <textPath href="#sealBotArc" startOffset="50%" text-anchor="middle">SKILL OVER LUCK</textPath>
+              </text>
+              <!-- Minimalist Mascot Silhouette with Nón Lá -->
+              <polygon points="90,46 60,72 120,72" fill="#E63B1E" />
+              <circle cx="90" cy="94" r="24" fill="#5A3820" />
+              <circle cx="65" cy="92" r="7" fill="#5A3820" />
+              <circle cx="115" cy="92" r="7" fill="#5A3820" />
+              <circle cx="81" cy="90" r="4" fill="#F6E233" />
+              <circle cx="99" cy="90" r="4" fill="#F6E233" />
+              <path d="M 78 103 Q 90 112 102 103" stroke="#F6F2E2" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+          <p class="contents-hint" data-i18n="tocHint">
+            Đi lần lượt từ 02 đến 06 để nắm chắc tư duy & thông số, sau đó trải nghiệm mô hình 3D ở mục 07.
+          </p>
+        </div>
+
+        <div class="contents-right">
+          <div class="toc-group">
+            <h2 class="toc-heading" data-i18n="tocPart1">PHẦN I — LÝ THUYẾT CỐT LÕI</h2>
+            <ol class="toc-list">
+              <li>
+                <button class="toc-link" data-goto="2" type="button">
+                  <span class="toc-num">02.</span>
+                  <span class="toc-label" data-i18n="tocItem2">Tư duy Kỹ năng & 3 Mục tiêu Cốt lõi</span>
+                </button>
+              </li>
+              <li>
+                <button class="toc-link" data-goto="3" type="button">
+                  <span class="toc-num">03.</span>
+                  <span class="toc-label" data-i18n="tocItem3">Kỹ thuật Lắc càng 2 Giai đoạn</span>
+                </button>
+              </li>
+              <li>
+                <button class="toc-link" data-goto="4" type="button">
+                  <span class="toc-num">04.</span>
+                  <span class="toc-label" data-i18n="tocItem4">Thông số Bo mạch (A / B1–BM / D)</span>
+                </button>
+              </li>
+              <li>
+                <button class="toc-link" data-goto="5" type="button">
+                  <span class="toc-num">05.</span>
+                  <span class="toc-label" data-i18n="tocItem5">SOP Trưng bày Thú bông 7 Bước</span>
+                </button>
+              </li>
+              <li>
+                <button class="toc-link" data-goto="6" type="button">
+                  <span class="toc-num">06.</span>
+                  <span class="toc-label" data-i18n="tocItem6">Quy trình Cài đặt & Nguyên tắc Cấm kỵ</span>
+                </button>
+              </li>
+            </ol>
+          </div>
+
+          <div class="toc-group">
+            <h2 class="toc-heading" data-i18n="tocPart2">PHẦN II — THỰC HÀNH TRỰC QUAN</h2>
+            <ol class="toc-list">
+              <li>
+                <button class="toc-link toc-link-accent" data-goto="7" type="button">
+                  <span class="toc-num">07.</span>
+                  <span class="toc-label" data-i18n="tocItem7">Phòng Thực hành 3D Tương tác (Swing • SOP • Lab)</span>
+                </button>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 02: PHILOSOPHY & 3 KEY OBJECTIVES (Omsom p.26 + p.32 Layout)
+         ====================================================================== -->
+    <section class="chapter" data-chapter="2" id="chap-2">
+      <div class="editorial-spread">
+        <div class="col-left">
+          <h2 class="big-headline" data-i18n="c2Headline">KỸ NĂNG THAY MAY RỦI</h2>
+          <figure class="editorial-photo">
+            <img src="assets/cabinet_real.jpg" alt="KingKong Arcade Taiwan Catcher Cabinet" />
+            <figcaption data-i18n="c2PhotoCap">Máy Taiwan Catcher tại KingKong Arcade — Lỗ rơi góc trước-trái & vách chắn mica.</figcaption>
+          </figure>
+        </div>
+
+        <div class="col-right">
+          <p class="lead-copy" data-i18n="c2Intro">
+            Bản chất của Taiwan Catcher là tạo ra trải nghiệm chơi vui bằng kỹ năng lắc càng thực thụ — phá bỏ suy nghĩ máy gắp thú chỉ là may rủi hay chỉ ngồi chờ lượt trúng đảm bảo (guaranteed grab).
+          </p>
+
+          <div class="principle-list">
+            <article class="principle-item">
+              <h3 class="principle-title" data-i18n="c2P1Title">01 — TRƯNG BÀY HẤP DẪN (ATTRACTIVE DISPLAY)</h3>
+              <p class="principle-body" data-i18n="c2P1Body">
+                Thú bông và quà trưng bày phải trông đầy đặn, gọn gàng, hướng mặt về người chơi để tạo sức hút ngay từ cái nhìn đầu tiên.
+              </p>
+            </article>
+
+            <article class="principle-item">
+              <h3 class="principle-title" data-i18n="c2P2Title">02 — ĐỘ KHÓ CÂN BẰNG (BALANCED DIFFICULTY)</h3>
+              <p class="principle-body" data-i18n="c2P2Body">
+                Máy cần đủ thử thách để giữ biên lợi nhuận, nhưng luôn cho phép người chơi có kỹ năng chinh phục được giải thưởng một cách công bằng.
+              </p>
+            </article>
+
+            <article class="principle-item">
+              <h3 class="principle-title" data-i18n="c2P3Title">03 — TRẢI NGHIỆM MƯỢT MÀ (SMOOTH GAMEPLAY)</h3>
+              <p class="principle-body" data-i18n="c2P3Body">
+                Lực kẹp, tốc độ di chuyển càng và nhịp thời gian phải phối hợp ăn khớp để mỗi lượt chơi đều cho cảm giác điều khiển thật tay và thú vị.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 03: 2-STAGE SWING MECHANICS (Omsom p.28 + p.36 Comparison)
+         ====================================================================== -->
+    <section class="chapter" data-chapter="3" id="chap-3">
+      <div class="editorial-spread">
+        <div class="col-left">
+          <h2 class="big-headline" data-i18n="c3Headline">HAI GIAI ĐOẠN. MỘT NHỊP LẮC.</h2>
+
+          <!-- Clean minimalist vector diagram (zero clutter!) -->
+          <div class="diagram-clean">
+            <svg viewBox="0 0 420 220" width="100%" aria-label="2-Stage Swing Diagram">
+              <!-- Chute zone left -->
+              <rect x="24" y="138" width="96" height="62" rx="4" fill="#EFE7D2" stroke="#1E1A16" stroke-width="1.5" stroke-dasharray="4 4" />
+              <text x="72" y="174" text-anchor="middle" fill="#6E6358" font-size="11" font-weight="700">LỖ RƠI / CHUTE</text>
+              <!-- Barrier -->
+              <line x1="120" y1="120" x2="120" y2="200" stroke="#E63B1E" stroke-width="3" />
+              <!-- Playfield & Plush -->
+              <line x1="120" y1="200" x2="396" y2="200" stroke="#1E1A16" stroke-width="1.5" />
+              <ellipse cx="290" cy="176" rx="44" ry="22" fill="#F6E233" stroke="#1E1A16" stroke-width="1.5" />
+              <text x="290" y="180" text-anchor="middle" fill="#1E1A16" font-size="11" font-weight="800">PLUSH</text>
+              <!-- Gantry top -->
+              <line x1="24" y1="22" x2="396" y2="22" stroke="#1E1A16" stroke-width="2" />
+              <rect x="255" y="14" width="44" height="16" rx="3" fill="#1E1A16" />
+              <!-- Stage 1 Arc: Swing back toward chute -->
+              <path d="M 277 32 Q 210 82 182 132" fill="none" stroke="#E63B1E" stroke-width="2.5" stroke-dasharray="6 4" />
+              <circle cx="182" cy="132" r="11" fill="#E63B1E" />
+              <text x="182" y="136" text-anchor="middle" fill="#F6F2E2" font-size="11" font-weight="800">1</text>
+              <!-- Stage 2 Arc: Advance forward to grab -->
+              <path d="M 194 138 Q 236 154 274 152" fill="none" stroke="#1E1A16" stroke-width="2.5" />
+              <circle cx="274" cy="152" r="11" fill="#1E1A16" />
+              <text x="274" y="156" text-anchor="middle" fill="#F6F2E2" font-size="11" font-weight="800">2</text>
+              <!-- Stage 3 Arc: Lift & Toss over barrier -->
+              <path d="M 284 140 Q 250 48 160 56 Q 100 62 74 128" fill="none" stroke="#E63B1E" stroke-width="2.8" />
+              <polygon points="74,132 67,118 82,120" fill="#E63B1E" />
+              <circle cx="170" cy="56" r="11" fill="#F6E233" stroke="#1E1A16" stroke-width="1.5" />
+              <text x="170" y="60" text-anchor="middle" fill="#1E1A16" font-size="11" font-weight="800">3</text>
+            </svg>
+            <div class="diagram-caption" data-i18n="c3DiagramCap">
+              ① Hạ càng đu về phía lỗ → ② Tiến tới bấm kẹp (Grab) → ③ Nhấc lên & hất qua vách chắn vào lỗ.
+            </div>
+          </div>
+        </div>
+
+        <div class="col-right">
+          <div class="two-subcols">
+            <div>
+              <h3 class="sub-rule-head" data-i18n="c3S1Head">STAGE 1 — LUI VỀ (SWING)</h3>
+              <p class="body-copy" data-i18n="c3S1Body">
+                Lắc càng tạo đà trước khi thả. Khi càng bắt đầu hạ xuống, càng phải đu/văng ngược về phía miệng lỗ rơi (góc trước-trái).
+              </p>
+            </div>
+            <div>
+              <h3 class="sub-rule-head" data-i18n="c3S2Head">STAGE 2 — GRAB (TIẾN TỚI)</h3>
+              <p class="body-copy" data-i18n="c3S2Body">
+                Canh đúng nhịp khi càng tiến về phía trước để bấm kẹp trúng thân thú, tạo đà cho càng nhấc lên và ném thú về lỗ.
+              </p>
+            </div>
+          </div>
+
+          <p class="note-callout-clean" data-i18n="c3SpeedRule">
+            Tốc độ càng (Down Speed / Mục D) phải được cài khớp đúng nhịp 2 giai đoạn này để khách cảm nhận được kỹ năng lắc, thay vì chỉ chờ lượt trúng đảm bảo.
+          </p>
+
+          <div class="two-subcols compare-block">
+            <div>
+              <h3 class="sub-rule-head accent" data-i18n="c3FigHead">B1: FIGURE MODE (MẶC ĐỊNH)</h3>
+              <p class="body-copy" data-i18n="c3FigBody">
+                Khi càng kéo thú lên đến đỉnh, máy sẽ kích hoạt lực giật (BB/BC) và mở càng để <strong>ném/hất thú</strong> bay qua vách chắn vào lỗ.
+              </p>
+            </div>
+            <div>
+              <h3 class="sub-rule-head" data-i18n="c3DollHead">B1: DOLL / BIGDOLL MODE</h3>
+              <p class="body-copy" data-i18n="c3DollBody">
+                Càng tiếp tục giữ và kéo thú về tận miệng lỗ. <strong>Lưu ý:</strong> Muốn càng không ném ở đỉnh, phải chỉnh thêm <strong>Low Volt Method: Top → Low V</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 04: MACHINE SETTINGS SIMPLIFIED (A / B1–BM / D)
+         ====================================================================== -->
+    <section class="chapter" data-chapter="4" id="chap-4">
+      <div class="editorial-spread">
+        <div class="col-left">
+          <h2 class="big-headline" data-i18n="c4Headline">THÔNG SỐ BO MẠCH</h2>
+
+          <div class="meta-stack">
+            <div>
+              <h3 class="sub-rule-head accent">A — GENERAL SETTINGS</h3>
+              <p class="body-copy" data-i18n="c4SecA">
+                Chỉnh xu/lượt (Token/Play), thời gian chơi (Play Time), nhạc & âm lượng. Có thể bật <strong>Wholesaler (X xu → X+1 lượt)</strong> để khuyến khích khách chơi liên tiếp.
+              </p>
+              <p class="inline-highlight" data-i18n="c4Naoya">
+                Trao đổi với anh Naoya: Hầu hết các máy snack có thể thiết lập mức <strong>5</strong> (cùng Mid-V1 = 40.0).
+              </p>
+            </div>
+
+            <div>
+              <h3 class="sub-rule-head">D — MOTOR SPEED &amp; SELF-DIAGNOSIS</h3>
+              <p class="body-copy" data-i18n="c4SecD">
+                Chỉnh độc lập tốc độ <strong>6 chiều</strong> (Trái/Phải, Tiến/Lùi, Lên/Xuống). Tích hợp chế độ <strong>Self-Diagnosis</strong> giúp tự kiểm tra lỗi máy và cụm càng.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-right">
+          <div class="table-header-row">
+            <h3 class="sub-rule-head accent" data-i18n="c4TableHead">B — ADVANCED SETTINGS (THÔNG SỐ TRỌNG YẾU)</h3>
+            <button class="text-toggle-btn" id="btnToggleAllParams" type="button" data-i18n="btnShowAll21">
+              + Xem đủ 21 mã B1–BM
+            </button>
+          </div>
+
+          <div class="clean-table-wrap">
+            <table class="editorial-table" id="theorySettingsTable">
+              <thead>
+                <tr>
+                  <th style="width:52px">Code</th>
+                  <th style="width:126px">Parameter</th>
+                  <th style="width:128px">Default</th>
+                  <th data-i18n="thFunction">Chức năng &amp; Lưu ý vận hành</th>
+                </tr>
+              </thead>
+              <tbody id="theorySettingsBody">
+                <!-- Populated cleanly by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 05: 7-STEP PLUSH DISPLAY SOP (+ Real Machine Hardware Photos)
+         ====================================================================== -->
+    <section class="chapter" data-chapter="5" id="chap-5">
+      <div class="editorial-spread">
+        <div class="col-left">
+          <h2 class="big-headline" data-i18n="c5Headline">7 BƯỚC TRƯNG BÀY THÚ BÔNG</h2>
+          <p class="body-copy" data-i18n="c5Intro">
+            Quy trình SOP chuẩn từ nhà cung cấp giúp tủ máy vừa nhìn đầy đặn hấp dẫn, vừa kiểm soát chính xác độ khó cho từng mã hàng.
+          </p>
+
+          <div class="photo-pair">
+            <figure class="editorial-photo">
+              <img src="assets/claw_black_real.jpg" alt="JS Claw Black Rubber Sleeves" />
+              <figcaption data-i18n="c5Cap1">Càng JS + Mút đen (Thú bông)</figcaption>
+            </figure>
+            <figure class="editorial-photo">
+              <img src="assets/claw_white_snack_real.jpg" alt="JS Claw White Rubber Sleeves & Box Filler" />
+              <figcaption data-i18n="c5Cap2">Mút trắng &amp; Box độn (Snack)</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="col-right">
+          <ol class="sop-clean-list" id="theorySopList">
+            <!-- Populated cleanly by app.js -->
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 06: CALIBRATION SEQUENCE & DO / AVOID (Omsom p.36 + p.41)
+         ====================================================================== -->
+    <section class="chapter" data-chapter="6" id="chap-6">
+      <div class="editorial-spread">
+        <div class="col-left">
+          <h2 class="big-headline" data-i18n="c6Headline">QUY TRÌNH CÀI ĐẶT &amp; TEST PLAY</h2>
+          <ol class="calib-clean-list" id="theoryCalibList">
+            <!-- Populated cleanly by app.js -->
+          </ol>
+        </div>
+
+        <div class="col-right">
+          <div class="two-subcols do-avoid-grid">
+            <div>
+              <h3 class="sub-rule-head accent" data-i18n="c6DoHead">NÊN LÀM (DO)</h3>
+              <ul class="editorial-bullets" id="theoryDoList"></ul>
+            </div>
+            <div>
+              <h3 class="sub-rule-head" data-i18n="c6AvoidHead">CẤM KỴ (AVOID)</h3>
+              <ul class="editorial-bullets avoid-list" id="theoryAvoidList"></ul>
+            </div>
+          </div>
+
+          <div class="enter-3d-banner">
+            <div>
+              <div class="banner-eyebrow" data-i18n="c6NextEyebrow">PHẦN II • THỰC HÀNH TRỰC QUAN</div>
+              <div class="banner-title" data-i18n="c6NextTitle">Sẵn sàng áp dụng lý thuyết vào Mô hình 3D?</div>
+            </div>
+            <button class="btn-editorial-primary" id="btnEnterStudio" type="button" data-i18n="btnEnter3D">
+              Vào Phòng Thực hành 3D →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 07: CALM, UNCLUTTERED INTERACTIVE 3D STUDIO
+         ====================================================================== -->
+    <section class="chapter chapter-studio" data-chapter="7" id="chap-7">
+      <div class="studio-layout">
+
+        <!-- Left: Clean Warm-Cream 3D Gallery Stage (NO gridlines, NO clutter!) -->
+        <div class="studio-viewport">
+          <canvas id="three-canvas"></canvas>
+          <div id="callout-layer" class="callout-layer"></div>
+
+          <!-- Single quiet status caption top-left -->
+          <div class="studio-caption-top" id="studioTopCaption">
+            <span class="caption-dot"></span>
+            <span id="hudStatusText">Giai đoạn 1: Lui về (Swing-Back)</span>
+          </div>
+
+          <!-- Contextual outcome toast (only appears right after running Lab Test Drop) -->
+          <div class="studio-toast hidden" id="hudResultBanner"></div>
+
+          <!-- Minimalist quiet camera strip bottom-center -->
+          <div class="studio-cam-strip" role="toolbar" aria-label="Camera views">
+            <button class="scam-btn active" data-cam="default" type="button" data-i18n="camDefault">3/4</button>
+            <button class="scam-btn" data-cam="side" type="button" data-i18n="camSide">Hông</button>
+            <button class="scam-btn" data-cam="top" type="button" data-i18n="camTop">Từ trên</button>
+            <button class="scam-btn" data-cam="claw" type="button" data-i18n="camClaw">Cận cảnh JS</button>
+            <span class="scam-sep"></span>
+            <button class="scam-btn" id="btnToggleGlass" type="button" data-i18n="toggleGlassHide">Ẩn kính</button>
+            <button class="scam-btn" id="btnToggleLabels" type="button" data-i18n="toggleLabels">Nhãn 3D</button>
+          </div>
+        </div>
+
+        <!-- Right: Calm Paper-Cream Editorial Control Rail (Contextual ONLY!) -->
+        <aside class="studio-rail">
+          <!-- Clean 3-Mode Underline Tabs -->
+          <nav class="studio-tabs" role="tablist">
+            <button class="stab-btn active" data-mode="technique" type="button">
+              <span>01</span> <span data-i18n="stab1">Lắc càng</span>
+            </button>
+            <button class="stab-btn" data-mode="sop" type="button">
+              <span>02</span> <span data-i18n="stab2">SOP 7 Bước</span>
+            </button>
+            <button class="stab-btn" data-mode="lab" type="button">
+              <span>03</span> <span data-i18n="stab3">Thử Setting</span>
+            </button>
+          </nav>
+
+          <!-- MODE 1: 2-STAGE SWING (Only 3 focused controls) -->
+          <div class="rail-pane active" id="pane-technique">
+            <h3 class="rail-title" data-i18n="r1Title">Quan sát Kỹ thuật 2 Giai đoạn</h3>
+            <p class="rail-desc" data-i18n="r1Desc">
+              Xoay tự do 360° quanh tủ máy để xem càng hạ xuống đu về lỗ (1), tiến tới kẹp (2), rồi nhấc lên ném/kéo về lỗ (3).
+            </p>
+
+            <div class="rail-block">
+              <div class="rail-label" data-i18n="r1ModeLabel">So sánh chế độ B1 (Volt Mode)</div>
+              <div class="clean-seg" id="t1VoltToggle">
+                <button class="seg-opt active" data-volt="figure" type="button">Figure (Ném đỉnh)</button>
+                <button class="seg-opt" data-volt="doll" type="button">Doll (Kéo về lỗ)</button>
+              </div>
+              <p class="rail-micro" id="t1ModeNote"></p>
+            </div>
+
+            <div class="rail-block">
+              <div class="rail-row-between">
+                <span class="rail-label" data-i18n="r1Playback">Mô phỏng</span>
+                <div class="mini-pills">
+                  <button class="mini-pill" id="btnSlowMo" type="button">0.5× Slow</button>
+                  <button class="mini-pill" id="btnTechReplay" type="button">↻</button>
+                </div>
+              </div>
+              <button class="btn-editorial-primary full-w" id="btnTechPlayPause" type="button">
+                <span id="techPlayLabel">Tạm dừng</span>
+              </button>
+              <div class="clean-progress"><div class="clean-progress-fill" id="techTimelineFill"></div></div>
+            </div>
+
+            <div class="rail-block">
+              <div class="rail-label" data-i18n="r1Jump">Nhảy nhanh giai đoạn</div>
+              <div class="stage-lines" id="techStageList">
+                <button class="stage-line active" data-stage="1" type="button">
+                  <span class="sl-num">01</span>
+                  <span data-i18n="sl1">Lui về (Swing-Back về phía lỗ)</span>
+                </button>
+                <button class="stage-line" data-stage="2" type="button">
+                  <span class="sl-num">02</span>
+                  <span data-i18n="sl2">Tiến tới &amp; Kẹp (Grab)</span>
+                </button>
+                <button class="stage-line" data-stage="3" type="button">
+                  <span class="sl-num">03</span>
+                  <span id="stage3ShortLabel">Nhấc lên &amp; Ném qua vách mica</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 2: 7-STEP SOP (Shows ONLY the 1 control relevant to current step!) -->
+          <div class="rail-pane" id="pane-sop">
+            <div class="rail-row-between">
+              <span class="rail-label" data-i18n="r2Kicker">LẮP RÁP 7 BƯỚC SOP</span>
+              <button class="text-toggle-btn" id="btnSopTour" type="button">▶ Auto Tour</button>
+            </div>
+
+            <div class="step-dots" id="sopStepGrid">
+              <button class="sdot active" data-step="1" type="button">1</button>
+              <button class="sdot" data-step="2" type="button">2</button>
+              <button class="sdot" data-step="3" type="button">3</button>
+              <button class="sdot" data-step="4" type="button">4</button>
+              <button class="sdot" data-step="5" type="button">5</button>
+              <button class="sdot" data-step="6" type="button">6</button>
+              <button class="sdot" data-step="7" type="button">7</button>
+            </div>
+
+            <div class="sop-focus-block">
+              <div class="sop-step-tag" id="sopStepBadge">BƯỚC 1 / 7</div>
+              <h3 class="rail-title" id="sopCardTitle"></h3>
+              <p class="rail-desc" id="sopCardDesc"></p>
+              <p class="rail-tip" id="sopCardTip"></p>
+            </div>
+
+            <!-- Contextual Control 1: ONLY visible on Step 1 -->
+            <div class="rail-block" id="ctxStep1Control">
+              <div class="rail-label" data-i18n="sopSleeveTitle">Thử đổi Mút bọc càng JS</div>
+              <div class="clean-seg" id="sleeveToggle">
+                <button class="seg-opt active" data-sleeve="black" type="button" data-i18n="sleeveBlack">Mút đen (Thú bông)</button>
+                <button class="seg-opt" data-sleeve="white" type="button" data-i18n="sleeveWhite">Mút trắng (Snack)</button>
+              </div>
+            </div>
+
+            <!-- Contextual Control 5: ONLY visible on Step 5 -->
+            <div class="rail-block hidden" id="ctxStep5Control">
+              <div class="rail-row-between">
+                <span class="rail-label" data-i18n="sopGapTitle">Khoảng trống gần lỗ</span>
+                <span class="rail-val" id="gapValBadge">Cân bằng ★</span>
+              </div>
+              <input type="range" id="sliderGap" class="clean-range" min="0" max="100" value="42" />
+              <div class="range-ends">
+                <span data-i18n="gapSmall">Nhỏ = Dễ</span>
+                <span data-i18n="gapLarge">Lớn = Khó</span>
+              </div>
+            </div>
+
+            <!-- Contextual Control 6: ONLY visible on Step 6 -->
+            <div class="rail-block hidden" id="ctxStep6Control">
+              <div class="rail-row-between">
+                <span class="rail-label" data-i18n="sopBarrierTitle">Chiều cao vách mica</span>
+                <span class="rail-val" id="barrierValBadge">0.50× ★</span>
+              </div>
+              <input type="range" id="sliderBarrier" class="clean-range" min="30" max="85" value="50" />
+              <div class="range-ends">
+                <span data-i18n="barLow">Thấp</span>
+                <span data-i18n="barIdeal">1/2 Thú ★</span>
+                <span data-i18n="barHigh">Quá cao</span>
+              </div>
+            </div>
+
+            <div class="rail-step-nav">
+              <button class="btn-editorial-ghost" id="btnSopPrev" type="button" data-i18n="btnPrev">← Trước</button>
+              <button class="btn-editorial-primary" id="btnSopNext" type="button" data-i18n="btnNext">Tiếp theo →</button>
+            </div>
+          </div>
+
+          <!-- MODE 3: LIVE SETTINGS LAB (Clean, quiet, focused) -->
+          <div class="rail-pane" id="pane-lab">
+            <div class="rail-row-between">
+              <span class="rail-label" data-i18n="labPresetTitle">Loại hàng hóa</span>
+              <button class="text-toggle-btn" id="btnLabReset" type="button" data-i18n="btnReset">Mặc định</button>
+            </div>
+
+            <div class="clean-seg" id="labPresetToggle">
+              <button class="seg-opt active" data-preset="plush" type="button" data-i18n="presetPlush">Thú bông (Plush)</button>
+              <button class="seg-opt" data-preset="snack" type="button" data-i18n="presetSnack">Snack (Naoya: 5)</button>
+            </div>
+
+            <div class="lab-sliders">
+              <div class="sl-item">
+                <div class="rail-row-between">
+                  <span class="rail-label">B1 · Volt Mode</span>
+                  <div class="mini-pills" id="labVoltToggle">
+                    <button class="mini-pill active" data-volt="figure" type="button">Figure</button>
+                    <button class="mini-pill" data-volt="doll" type="button">Doll</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sl-item">
+                <div class="rail-row-between">
+                  <span class="rail-label" data-i18n="paramGrip">B2/B3 · Lực kẹp</span>
+                  <span class="rail-val" id="valGrip">30V / 50V</span>
+                </div>
+                <input type="range" id="sliderGrip" class="clean-range" min="10" max="50" value="30" />
+              </div>
+
+              <div class="sl-item">
+                <div class="rail-row-between">
+                  <span class="rail-label" data-i18n="paramBK">BK · Down Time (Swing)</span>
+                  <span class="rail-val" id="valBK">5 / 10</span>
+                </div>
+                <input type="range" id="sliderBK" class="clean-range" min="1" max="10" value="5" />
+              </div>
+
+              <div class="sl-item">
+                <div class="rail-row-between">
+                  <span class="rail-label" data-i18n="paramBM">BM · Drop Depth</span>
+                  <span class="rail-val" id="valBM">68%</span>
+                </div>
+                <input type="range" id="sliderBM" class="clean-range" min="30" max="100" value="68" />
+              </div>
+
+              <div class="sl-item">
+                <div class="rail-row-between">
+                  <span class="rail-label" data-i18n="paramBBBC">BB/BC · Lực ném</span>
+                  <span class="rail-val" id="valBBBC">BC 2.5</span>
+                </div>
+                <input type="range" id="sliderBC" class="clean-range" min="0" max="5" step="0.5" value="2.5" />
+              </div>
+            </div>
+
+            <!-- Single calm verdict line (no noisy dashboard gauges!) -->
+            <div class="lab-verdict-clean" id="labVerdict">
+              Cấu hình cân bằng: Đạt đủ 3 mục tiêu cốt lõi.
+            </div>
+
+            <button class="btn-editorial-primary full-w" id="btnLabTestDrop" type="button" data-i18n="btnTestDrop">
+              ▶ Chạy thử 1 lượt (Test Drop)
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       QUIET EDITORIAL FOOTER NAVIGATION (Hidden on Cover, ultra-thin on Theory & 3D)
+       ======================================================================== -->
+  <footer class="deck-footer" id="deckFooter">
+    <button class="foot-nav" id="btnPrevChap" type="button" data-i18n="footPrev">← Chương trước</button>
+    <div class="foot-dots" id="footDots" aria-label="Chapter progress"></div>
+    <button class="foot-nav foot-nav-next" id="btnNextChap" type="button" data-i18n="footNext">Chương tiếp theo →</button>
+  </footer>
+
+  <!-- Offline Three.js r128 UMD -->
+  <script src="libs/three.min.js"></script>
+  <script src="libs/OrbitControls.js"></script>
+  <script src="scene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
