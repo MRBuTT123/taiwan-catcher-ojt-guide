@@ -89,7 +89,7 @@
             </svg>
           </div>
           <p class="contents-hint" data-i18n="tocHint">
-            Đi lần lượt từ mục 01 đến 05 để nắm chắc tư duy &amp; thông số, sau đó trải nghiệm mô hình 3D ở mục 06.
+            Đi lần lượt từ mục 01 đến 06 để nắm chắc tư duy, thông số Setting &amp; trưng bày 5 loại hàng, sau đó thực hành 3D ở mục 07.
           </p>
         </div>
 
@@ -112,7 +112,7 @@
               <li>
                 <button class="toc-link" data-goto="4" type="button">
                   <span class="toc-num">03.</span>
-                  <span class="toc-label" data-i18n="tocItem4">Thông số Bo mạch (A / B1–BM / D)</span>
+                  <span class="toc-label" data-i18n="tocItem4">Thông số Setting (A / B1–BM / D)</span>
                 </button>
               </li>
               <li>
@@ -124,6 +124,12 @@
               <li>
                 <button class="toc-link" data-goto="6" type="button">
                   <span class="toc-num">05.</span>
+                  <span class="toc-label" data-i18n="tocItemGoods">Trưng bày Theo Loại Hàng (Thú bông · Snack · Nước · Hộp · Túi lớn)</span>
+                </button>
+              </li>
+              <li>
+                <button class="toc-link" data-goto="7" type="button">
+                  <span class="toc-num">06.</span>
                   <span class="toc-label" data-i18n="tocItem6">Quy trình Cài đặt &amp; Nguyên tắc Cấm kỵ</span>
                 </button>
               </li>
@@ -134,9 +140,9 @@
             <h2 class="toc-heading" data-i18n="tocPart2">PHẦN II — THỰC HÀNH TRỰC QUAN</h2>
             <ol class="toc-list">
               <li>
-                <button class="toc-link toc-link-accent" data-goto="7" type="button">
-                  <span class="toc-num">06.</span>
-                  <span class="toc-label" data-i18n="tocItem7">Phòng Thực hành 3D Tương tác (Swing • SOP • Lab)</span>
+                <button class="toc-link toc-link-accent" data-goto="8" type="button">
+                  <span class="toc-num">07.</span>
+                  <span class="toc-label" data-i18n="tocItem7">Phòng Thực hành 3D Tương tác (Lắc càng • Trưng bày • Setting)</span>
                 </button>
               </li>
             </ol>
@@ -197,38 +203,74 @@
         <div class="col-left">
           <h2 class="big-headline" data-i18n="c3Headline">HAI GIAI ĐOẠN. MỘT NHỊP LẮC.</h2>
 
-          <!-- Clean minimalist vector diagram (zero clutter!) -->
+          <!-- Clean 2-Panel Stacked Comparison SVG (No-Swing vs. Swing & Hook Skill) -->
           <div class="diagram-clean">
-            <svg viewBox="0 0 420 220" width="100%" aria-label="2-Stage Swing Diagram">
-              <!-- Chute zone left -->
-              <rect x="24" y="138" width="96" height="62" rx="4" fill="#EFE7D2" stroke="#1E1A16" stroke-width="1.5" stroke-dasharray="4 4" />
-              <text x="72" y="174" text-anchor="middle" fill="#6E6358" font-size="11" font-weight="700">LỖ RƠI / CHUTE</text>
-              <!-- Barrier -->
-              <line x1="120" y1="120" x2="120" y2="200" stroke="#E63B1E" stroke-width="3" />
-              <!-- Playfield & Plush -->
-              <line x1="120" y1="200" x2="396" y2="200" stroke="#1E1A16" stroke-width="1.5" />
-              <ellipse cx="246" cy="176" rx="40" ry="22" fill="#F6E233" stroke="#1E1A16" stroke-width="1.5" />
-              <text x="246" y="180" text-anchor="middle" fill="#1E1A16" font-size="11" font-weight="800">PLUSH</text>
-              <!-- Gantry top -->
-              <line x1="24" y1="22" x2="396" y2="22" stroke="#1E1A16" stroke-width="2" />
-              <rect x="224" y="14" width="44" height="16" rx="3" fill="#1E1A16" />
-              <!-- Stage 1 Arc: Swing back toward chute -->
-              <path d="M 244 32 Q 186 84 162 132" fill="none" stroke="#1E1A16" stroke-width="2.2" stroke-dasharray="6 4" />
-              <circle cx="162" cy="132" r="11" fill="#1E1A16" />
-              <text x="162" y="136" text-anchor="middle" fill="#F6F2E2" font-size="11" font-weight="800">1</text>
-              <!-- Stage 2 Arc: Advance forward to grab -->
-              <path d="M 174 138 Q 210 156 244 152" fill="none" stroke="#0284C7" stroke-width="2.5" />
-              <circle cx="244" cy="152" r="11" fill="#0284C7" />
-              <text x="244" y="156" text-anchor="middle" fill="#F6F2E2" font-size="11" font-weight="800">2</text>
-              <!-- Stage 3 Arc: Taiwan Catcher Figure Mode ALWAYS tosses AWAY from chute (inward to right!) -->
-              <path d="M 248 140 Q 250 56 306 58 Q 354 60 374 128" fill="none" stroke="#E63B1E" stroke-width="2.8" />
-              <polygon points="376,134 366,121 381,119" fill="#E63B1E" />
-              <circle cx="312" cy="58" r="11" fill="#F6E233" stroke="#1E1A16" stroke-width="1.5" />
-              <text x="312" y="62" text-anchor="middle" fill="#1E1A16" font-size="11" font-weight="800">3</text>
-              <text x="342" y="42" text-anchor="middle" fill="#E63B1E" font-size="10" font-weight="800">NÉM NGƯỢC LỖ →</text>
+            <svg viewBox="0 0 440 318" width="100%" aria-label="2-Stage Swing vs No-Swing Comparison Diagram">
+              <!-- ===== TOP PANEL A: NO SWING SKILL (STRAIGHT DROP -> ALWAYS TOSSES AWAY) ===== -->
+              <rect x="6" y="4" width="428" height="146" rx="6" fill="#F6F2E2" stroke="rgba(30,26,22,0.12)" stroke-width="1" />
+              <text x="18" y="21" fill="#E63B1E" font-size="10.5" font-weight="800" letter-spacing="0.6" data-i18n="svgPanelATitle">A · KHÔNG LẮC CÀNG — THẢ THẲNG</text>
+
+              <!-- Gantry rail & carriage -->
+              <line x1="18" y1="34" x2="422" y2="34" stroke="#1E1A16" stroke-width="1.6" />
+              <rect x="210" y="27" width="40" height="14" rx="3" fill="#1E1A16" />
+
+              <!-- Chute + Red Barrier + Playfield -->
+              <rect x="18" y="96" width="88" height="44" rx="4" fill="#ECE6D2" stroke="#1E1A16" stroke-width="1.3" stroke-dasharray="4 3" />
+              <text x="62" y="122" text-anchor="middle" fill="#6E6358" font-size="9.5" font-weight="700">LỖ RƠI / CHUTE</text>
+              <line x1="106" y1="82" x2="106" y2="140" stroke="#E63B1E" stroke-width="3" />
+              <line x1="106" y1="140" x2="422" y2="140" stroke="#1E1A16" stroke-width="1.4" />
+
+              <!-- Target Plush -->
+              <ellipse cx="230" cy="121" rx="34" ry="18" fill="#F6E233" stroke="#1E1A16" stroke-width="1.4" />
+              <text x="230" y="125" text-anchor="middle" fill="#1E1A16" font-size="10" font-weight="800">PLUSH</text>
+
+              <!-- Straight vertical drop down onto plush -->
+              <line x1="230" y1="43" x2="230" y2="96" stroke="#544B42" stroke-width="2" stroke-dasharray="5 4" />
+              <polygon points="230,101 225,92 235,92" fill="#544B42" />
+              <text x="186" y="74" text-anchor="middle" fill="#544B42" font-size="9.5" font-weight="700" data-i18n="svgStraightDrop">Thả thẳng</text>
+
+              <!-- Straight lift & backward toss RIGHT (away from chute!) -->
+              <path d="M 238 103 Q 246 46 312 49 Q 368 52 384 112" fill="none" stroke="#E63B1E" stroke-width="2.6" />
+              <polygon points="386,118 377,106 391,104" fill="#E63B1E" />
+              <text x="334" y="42" text-anchor="middle" fill="#E63B1E" font-size="10" font-weight="800" data-i18n="svgTossAway">NÉM NGƯỢC LỖ →</text>
+
+              <!-- ===== BOTTOM PANEL B: WITH SWING & HOOK SKILL (PULLS OVER BARRIER INTO CHUTE!) ===== -->
+              <rect x="6" y="164" width="428" height="148" rx="6" fill="#F6F2E2" stroke="rgba(15,118,110,0.28)" stroke-width="1.2" />
+              <text x="18" y="182" fill="#0F766E" font-size="10.5" font-weight="800" letter-spacing="0.6" data-i18n="svgPanelBTitle">B · CÓ KỸ NĂNG LẮC &amp; BẤU</text>
+
+              <!-- Gantry rail & carriage -->
+              <line x1="18" y1="196" x2="422" y2="196" stroke="#1E1A16" stroke-width="1.6" />
+              <rect x="210" y="189" width="40" height="14" rx="3" fill="#1E1A16" />
+
+              <!-- Chute + Red Barrier + Playfield -->
+              <rect x="18" y="258" width="88" height="44" rx="4" fill="#E2F1EE" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="4 3" />
+              <text x="62" y="284" text-anchor="middle" fill="#0F766E" font-size="9.5" font-weight="800">LỖ RƠI / CHUTE</text>
+              <line x1="106" y1="244" x2="106" y2="302" stroke="#E63B1E" stroke-width="3" />
+              <line x1="106" y1="302" x2="422" y2="302" stroke="#1E1A16" stroke-width="1.4" />
+
+              <!-- Target Plush -->
+              <ellipse cx="230" cy="283" rx="34" ry="18" fill="#F6E233" stroke="#1E1A16" stroke-width="1.4" />
+              <text x="230" y="287" text-anchor="middle" fill="#1E1A16" font-size="10" font-weight="800">PLUSH</text>
+
+              <!-- Stage 1: Black dashed pendulum swing back toward left chute -->
+              <path d="M 226 205 Q 178 228 158 256" fill="none" stroke="#1E1A16" stroke-width="2" stroke-dasharray="5 3" />
+              <circle cx="158" cy="256" r="10" fill="#1E1A16" />
+              <text x="158" y="260" text-anchor="middle" fill="#F6F2E2" font-size="10" font-weight="800">1</text>
+
+              <!-- Stage 2: Blue forward hook-grab onto plush -->
+              <path d="M 169 262 Q 198 274 226 266" fill="none" stroke="#0284C7" stroke-width="2.4" />
+              <circle cx="230" cy="265" r="10" fill="#0284C7" />
+              <text x="230" y="269" text-anchor="middle" fill="#F6F2E2" font-size="10" font-weight="800">2</text>
+
+              <!-- Stage 3: Emerald-teal curved arrow pulling LEFT over barrier into chute! -->
+              <path d="M 222 256 Q 158 206 94 222 Q 66 230 62 254" fill="none" stroke="#0F766E" stroke-width="2.8" />
+              <polygon points="62,262 56,249 69,250" fill="#0F766E" />
+              <circle cx="122" cy="218" r="10" fill="#0F766E" />
+              <text x="122" y="222" text-anchor="middle" fill="#F6F2E2" font-size="10" font-weight="800">3</text>
+              <text x="114" y="206" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="800" data-i18n="svgPullChute">← KÉO VỀ PHÍA LỖ</text>
             </svg>
             <div class="diagram-caption" data-i18n="c3DiagramCap">
-              ① Hạ càng đu về phía lỗ → ② Tiến tới bấm kẹp (Grab) → ③ Chế độ Figure ném ngược về phía đối diện lỗ rơi (vào trong máy).
+              So sánh trực tiếp: (A) Thả thẳng không lắc luôn bị máy ném ngược về bên phải (vào trong máy) — (B) Lắc ① đu về lỗ rồi ② tiến tới bấu đúng nhịp để ③ kéo thú qua vách chắn rơi vào lỗ.
             </div>
           </div>
         </div>
@@ -277,7 +319,7 @@
     <section class="chapter" data-chapter="4" id="chap-4">
       <div class="editorial-spread">
         <div class="col-left">
-          <h2 class="big-headline" data-i18n="c4Headline">THÔNG SỐ BO MẠCH</h2>
+          <h2 class="big-headline" data-i18n="c4Headline">THÔNG SỐ SETTING</h2>
 
           <div class="meta-stack">
             <div>
@@ -358,9 +400,52 @@
     </section>
 
     <!-- ======================================================================
-         CHAPTER 06: CALIBRATION SEQUENCE & DO / AVOID (Omsom p.36 + p.41)
+         CHAPTER 05 (idx 6): DEMO TRƯNG BÀY 5 LOẠI HÀNG + LIGHTBOX GALLERY
          ====================================================================== -->
-    <section class="chapter" data-chapter="6" id="chap-6">
+    <section class="chapter" data-chapter="6" id="chap-goods">
+      <div class="editorial-spread goods-spread">
+        <div class="col-left">
+          <h2 class="big-headline" data-i18n="cGoodsHeadline">TRƯNG BÀY 5 LOẠI HÀNG</h2>
+          <p class="body-copy goods-intro" data-i18n="cGoodsIntro">
+            Quy tắc nền tảng giống phần Thú bông — chỉ bổ sung lưu ý đặc thù theo từng loại hàng để tối ưu độ bắt mắt và khả năng gắp thực tế.
+          </p>
+
+          <nav class="goods-cat-list" id="goodsCatList" aria-label="5 Goods Categories">
+            <!-- Populated cleanly by app.js -->
+          </nav>
+        </div>
+
+        <div class="col-right">
+          <div class="goods-rule-card" id="goodsRuleCard">
+            <div class="goods-rule-top">
+              <div>
+                <div class="goods-rule-eyebrow" id="goodsRuleEyebrow">QUY TẮC NỀN GIỐNG THÚ BÔNG</div>
+                <h3 class="goods-rule-title" id="goodsRuleTitle"></h3>
+              </div>
+              <button class="btn-editorial-primary btn-sm" id="btnGoodsView3D" type="button" data-i18n="btnGoodsView3D">
+                Xem mô hình 3D loại hàng này →
+              </button>
+            </div>
+            <p class="goods-rule-desc" id="goodsRuleDesc"></p>
+            <p class="goods-rule-tip" id="goodsRuleTip"></p>
+          </div>
+
+          <div class="goods-gallery-head">
+            <span class="rail-label" id="goodsGalleryLabel" data-i18n="goodsGalleryHint">ẢNH DEMO THỰC TẾ TẠI CỬA HÀNG (BẤM ĐỂ PHÓNG TO)</span>
+            <span class="goods-photo-count" id="goodsPhotoCount"></span>
+          </div>
+
+          <div class="goods-photo-grid" id="goodsPhotoGrid">
+            <!-- Populated cleanly by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 06 (idx 7): CALIBRATION SEQUENCE & DO / AVOID (Omsom p.36 + p.41)
+         ====================================================================== -->
+    <section class="chapter" data-chapter="7" id="chap-6">
       <div class="editorial-spread">
         <div class="col-left">
           <h2 class="big-headline" data-i18n="c6Headline">QUY TRÌNH CÀI ĐẶT &amp; TEST PLAY</h2>
@@ -395,9 +480,9 @@
     </section>
 
     <!-- ======================================================================
-         CHAPTER 07: CALM, UNCLUTTERED INTERACTIVE 3D STUDIO
+         CHAPTER 07 (idx 8): CALM, UNCLUTTERED INTERACTIVE 3D STUDIO
          ====================================================================== -->
-    <section class="chapter chapter-studio" data-chapter="7" id="chap-7">
+    <section class="chapter chapter-studio" data-chapter="8" id="chap-7">
       <div class="studio-layout">
 
         <!-- Left: Clean Warm-Cream 3D Gallery Stage (NO gridlines, NO clutter!) -->
@@ -434,7 +519,7 @@
               <span>01</span> <span data-i18n="stab1">Lắc càng</span>
             </button>
             <button class="stab-btn" data-mode="sop" type="button">
-              <span>02</span> <span data-i18n="stab2">SOP 7 Bước</span>
+              <span>02</span> <span data-i18n="stab2">Trưng bày</span>
             </button>
             <button class="stab-btn" data-mode="lab" type="button">
               <span>03</span> <span data-i18n="stab3">Thử Setting</span>
@@ -490,69 +575,107 @@
             </div>
           </div>
 
-          <!-- MODE 2: 7-STEP SOP (Shows ONLY the 1 control relevant to current step!) -->
+          <!-- MODE 2: INTERACTIVE 3D DISPLAY FOR ALL 5 GOODS TYPES -->
           <div class="rail-pane" id="pane-sop">
-            <div class="rail-row-between">
-              <span class="rail-label" data-i18n="r2Kicker">LẮP RÁP 7 BƯỚC SOP</span>
-              <button class="text-toggle-btn" id="btnSopTour" type="button">▶ Auto Tour</button>
+            <!-- Compact 5-Pill Goods Category Selector -->
+            <div class="goods-pill-bar" id="sopGoodsBar" role="tablist" aria-label="Goods display type">
+              <button class="gpill active" data-goods="plush" type="button" data-i18n="gPlushShort">Thú bông</button>
+              <button class="gpill" data-goods="snack" type="button" data-i18n="gSnackShort">Snack</button>
+              <button class="gpill" data-goods="drink" type="button" data-i18n="gDrinkShort">Nước</button>
+              <button class="gpill" data-goods="box" type="button" data-i18n="gBoxShort">Hộp</button>
+              <button class="gpill" data-goods="bigbag" type="button" data-i18n="gBigBagShort">Túi lớn</button>
             </div>
 
-            <div class="step-dots" id="sopStepGrid">
-              <button class="sdot active" data-step="1" type="button">1</button>
-              <button class="sdot" data-step="2" type="button">2</button>
-              <button class="sdot" data-step="3" type="button">3</button>
-              <button class="sdot" data-step="4" type="button">4</button>
-              <button class="sdot" data-step="5" type="button">5</button>
-              <button class="sdot" data-step="6" type="button">6</button>
-              <button class="sdot" data-step="7" type="button">7</button>
-            </div>
-
-            <div class="sop-focus-block">
-              <div class="sop-step-tag" id="sopStepBadge">BƯỚC 1 / 7</div>
-              <h3 class="rail-title" id="sopCardTitle"></h3>
-              <p class="rail-desc" id="sopCardDesc"></p>
-              <p class="rail-tip" id="sopCardTip"></p>
-            </div>
-
-            <!-- Contextual Control 1: ONLY visible on Step 1 -->
-            <div class="rail-block" id="ctxStep1Control">
-              <div class="rail-label" data-i18n="sopSleeveTitle">Thử đổi Mút bọc càng JS</div>
-              <div class="clean-seg" id="sleeveToggle">
-                <button class="seg-opt active" data-sleeve="black" type="button" data-i18n="sleeveBlack">Mút đen (Thú bông)</button>
-                <button class="seg-opt" data-sleeve="white" type="button" data-i18n="sleeveWhite">Mút trắng (Snack)</button>
-              </div>
-            </div>
-
-            <!-- Contextual Control 5: ONLY visible on Step 5 -->
-            <div class="rail-block hidden" id="ctxStep5Control">
+            <!-- PLUSH 7-STEP SOP WRAPPER (All existing 7-step controls preserved!) -->
+            <div class="sop-subwrap" id="sopPlushWrap">
               <div class="rail-row-between">
-                <span class="rail-label" data-i18n="sopGapTitle">Khoảng trống gần lỗ</span>
-                <span class="rail-val" id="gapValBadge">Cân bằng ★</span>
+                <span class="rail-label" data-i18n="r2Kicker">LẮP RÁP 7 BƯỚC SOP</span>
+                <button class="text-toggle-btn" id="btnSopTour" type="button">▶ Auto Tour</button>
               </div>
-              <input type="range" id="sliderGap" class="clean-range" min="0" max="100" value="42" />
-              <div class="range-ends">
-                <span data-i18n="gapSmall">Nhỏ = Dễ</span>
-                <span data-i18n="gapLarge">Lớn = Khó</span>
+
+              <div class="step-dots" id="sopStepGrid">
+                <button class="sdot active" data-step="1" type="button">1</button>
+                <button class="sdot" data-step="2" type="button">2</button>
+                <button class="sdot" data-step="3" type="button">3</button>
+                <button class="sdot" data-step="4" type="button">4</button>
+                <button class="sdot" data-step="5" type="button">5</button>
+                <button class="sdot" data-step="6" type="button">6</button>
+                <button class="sdot" data-step="7" type="button">7</button>
+              </div>
+
+              <div class="sop-focus-block">
+                <div class="sop-step-tag" id="sopStepBadge">BƯỚC 1 / 7</div>
+                <h3 class="rail-title" id="sopCardTitle"></h3>
+                <p class="rail-desc" id="sopCardDesc"></p>
+                <p class="rail-tip" id="sopCardTip"></p>
+              </div>
+
+              <!-- Contextual Control 1: ONLY visible on Step 1 -->
+              <div class="rail-block" id="ctxStep1Control">
+                <div class="rail-label" data-i18n="sopSleeveTitle">Thử đổi Mút bọc càng JS</div>
+                <div class="clean-seg" id="sleeveToggle">
+                  <button class="seg-opt active" data-sleeve="black" type="button" data-i18n="sleeveBlack">Mút đen (Thú bông)</button>
+                  <button class="seg-opt" data-sleeve="white" type="button" data-i18n="sleeveWhite">Mút trắng (Snack)</button>
+                </div>
+              </div>
+
+              <!-- Contextual Control 5: ONLY visible on Step 5 -->
+              <div class="rail-block hidden" id="ctxStep5Control">
+                <div class="rail-row-between">
+                  <span class="rail-label" data-i18n="sopGapTitle">Khoảng trống gần lỗ</span>
+                  <span class="rail-val" id="gapValBadge">Cân bằng ★</span>
+                </div>
+                <input type="range" id="sliderGap" class="clean-range" min="0" max="100" value="42" />
+                <div class="range-ends">
+                  <span data-i18n="gapSmall">Nhỏ = Dễ</span>
+                  <span data-i18n="gapLarge">Lớn = Khó</span>
+                </div>
+              </div>
+
+              <!-- Contextual Control 6: ONLY visible on Step 6 -->
+              <div class="rail-block hidden" id="ctxStep6Control">
+                <div class="rail-row-between">
+                  <span class="rail-label" data-i18n="sopBarrierTitle">Chiều cao vách mica</span>
+                  <span class="rail-val" id="barrierValBadge">0.50× ★</span>
+                </div>
+                <input type="range" id="sliderBarrier" class="clean-range" min="30" max="85" value="50" />
+                <div class="range-ends">
+                  <span data-i18n="barLow">Thấp</span>
+                  <span data-i18n="barIdeal">1/2 Thú ★</span>
+                  <span data-i18n="barHigh">Quá cao</span>
+                </div>
+              </div>
+
+              <div class="rail-step-nav">
+                <button class="btn-editorial-ghost" id="btnSopPrev" type="button" data-i18n="btnPrev">← Trước</button>
+                <button class="btn-editorial-primary" id="btnSopNext" type="button" data-i18n="btnNext">Tiếp theo →</button>
+              </div>
+
+              <!-- Compact real store Plush reference thumbs -->
+              <div class="rail-block">
+                <div class="rail-label" data-i18n="studioDemoPhotosLabel">Ảnh mẫu thực tế (Bấm phóng to)</div>
+                <div class="studio-thumb-strip" id="sopPlushThumbs"></div>
               </div>
             </div>
 
-            <!-- Contextual Control 6: ONLY visible on Step 6 -->
-            <div class="rail-block hidden" id="ctxStep6Control">
-              <div class="rail-row-between">
-                <span class="rail-label" data-i18n="sopBarrierTitle">Chiều cao vách mica</span>
-                <span class="rail-val" id="barrierValBadge">0.50× ★</span>
+            <!-- OTHER 4 GOODS TYPES WRAPPER (Snack, Drink, Box, Big Bag — clean & focused!) -->
+            <div class="sop-subwrap hidden" id="sopOtherGoodsWrap">
+              <div class="sop-focus-block">
+                <div class="sop-step-tag" id="sopGoodsTag">SNACK • LƯU Ý RIÊNG</div>
+                <h3 class="rail-title" id="sopGoodsTitle"></h3>
+                <p class="rail-desc" id="sopGoodsDesc"></p>
+                <p class="rail-tip" id="sopGoodsTip"></p>
               </div>
-              <input type="range" id="sliderBarrier" class="clean-range" min="30" max="85" value="50" />
-              <div class="range-ends">
-                <span data-i18n="barLow">Thấp</span>
-                <span data-i18n="barIdeal">1/2 Thú ★</span>
-                <span data-i18n="barHigh">Quá cao</span>
-              </div>
-            </div>
 
-            <div class="rail-step-nav">
-              <button class="btn-editorial-ghost" id="btnSopPrev" type="button" data-i18n="btnPrev">← Trước</button>
-              <button class="btn-editorial-primary" id="btnSopNext" type="button" data-i18n="btnNext">Tiếp theo →</button>
+              <div class="rail-block">
+                <div class="rail-label" data-i18n="studioDemoPhotosLabel">Ảnh mẫu thực tế (Bấm phóng to)</div>
+                <div class="studio-thumb-strip" id="sopGoodsThumbs"></div>
+              </div>
+
+              <div class="rail-step-nav">
+                <button class="btn-editorial-ghost" id="btnGoodsPrev" type="button" data-i18n="btnPrevCat">← Loại trước</button>
+                <button class="btn-editorial-primary" id="btnGoodsNext" type="button" data-i18n="btnNextCat">Loại tiếp →</button>
+              </div>
             </div>
           </div>
 
@@ -626,6 +749,22 @@
     <div class="foot-dots" id="footDots" aria-label="Chapter progress"></div>
     <button class="foot-nav foot-nav-next" id="btnNextChap" type="button" data-i18n="footNext">Chương tiếp theo →</button>
   </footer>
+
+  <!-- ========================================================================
+       FULLSCREEN PHOTO LIGHTBOX (Real Store Demos — Chapter 05 & Studio Tab 02)
+       ======================================================================== -->
+  <div class="photo-lightbox hidden" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo Zoom Lightbox">
+    <button class="lb-close" id="btnLbClose" type="button" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="btnLbPrev" type="button" aria-label="Previous photo">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImage" src="" alt="" />
+      <figcaption class="lb-meta">
+        <span class="lb-caption" id="lbCaption"></span>
+        <span class="lb-counter" id="lbCounter">1 / 5</span>
+      </figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="btnLbNext" type="button" aria-label="Next photo">›</button>
+  </div>
 
   <!-- Offline Three.js r128 UMD -->
   <script src="libs/three.min.js"></script>

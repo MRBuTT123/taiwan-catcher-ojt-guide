@@ -28,17 +28,18 @@
 
     // Contents
     tocHint: {
-      vi: 'Đi lần lượt từ mục 01 đến 05 để nắm chắc tư duy, thông số & quy trình trưng bày, sau đó thực hành trực quan trên máy 3D tại mục 06.',
-      en: 'Walk through sections 01–05 to understand philosophy, board settings, and display SOP — then explore the live 3D machine in section 06.'
+      vi: 'Đi lần lượt từ mục 01 đến 06 để nắm chắc tư duy, thông số Setting & trưng bày 5 loại hàng, sau đó thực hành trực quan trên máy 3D tại mục 07.',
+      en: 'Walk through sections 01–06 to understand philosophy, machine settings, and display demos for 5 product types — then explore the live 3D machine in section 07.'
     },
     tocPart1: { vi: 'PHẦN I — LÝ THUYẾT CỐT LÕI', en: 'PART I — THEORY GUIDE' },
     tocPart2: { vi: 'PHẦN II — THỰC HÀNH TRỰC QUAN', en: 'PART II — INTERACTIVE 3D' },
     tocItem2: { vi: 'Tư duy Kỹ năng & 3 Mục tiêu Cốt lõi', en: 'Philosophy & 3 Key Objectives' },
     tocItem3: { vi: 'Kỹ thuật Lắc càng 2 Giai đoạn', en: '2-Stage Swing Mechanics' },
-    tocItem4: { vi: 'Thông số Bo mạch (A / B1–BM / D)', en: 'Machine Settings (A / B1–BM / D)' },
+    tocItem4: { vi: 'Thông số Setting (A / B1–BM / D)', en: 'Machine Settings (A / B1–BM / D)' },
     tocItem5: { vi: 'SOP Trưng bày Thú bông 7 Bước', en: '7-Step Plush Display SOP' },
+    tocItemGoods: { vi: 'Trưng bày Theo Loại Hàng (Thú bông · Snack · Nước · Hộp · Túi lớn)', en: 'Display by Product Type (Plush · Snack · Drinks · Boxes · Big Bags)' },
     tocItem6: { vi: 'Quy trình Cài đặt & Nguyên tắc Cấm kỵ', en: 'Calibration & Do / Avoid Rules' },
-    tocItem7: { vi: 'Phòng Thực hành 3D Tương tác (Swing • SOP • Lab)', en: 'Interactive 3D Practice Studio (Swing • SOP • Lab)' },
+    tocItem7: { vi: 'Phòng Thực hành 3D Tương tác (Lắc càng • Trưng bày • Setting)', en: 'Interactive 3D Practice Studio (Swing • Display • Settings)' },
 
     // Chapter 02
     c2Headline: { vi: 'KỸ NĂNG THAY MAY RỦI', en: 'SKILL OVER LUCK' },
@@ -68,19 +69,24 @@
 
     // Chapter 03
     c3Headline: { vi: 'HAI GIAI ĐOẠN. MỘT NHỊP LẮC.', en: 'TWO STAGES. ONE RHYTHM.' },
+    svgPanelATitle: { vi: 'A · KHÔNG LẮC CÀNG — THẢ THẲNG', en: 'A · NO SWING — STRAIGHT DROP', bi: 'A · KHÔNG LẮC / NO SWING' },
+    svgStraightDrop: { vi: 'Thả thẳng', en: 'Straight drop', bi: 'Thả thẳng' },
+    svgTossAway: { vi: 'NÉM NGƯỢC LỖ →', en: 'TOSSED AWAY →', bi: 'NÉM NGƯỢC LỖ →' },
+    svgPanelBTitle: { vi: 'B · CÓ KỸ NĂNG LẮC & BẤU', en: 'B · WITH SWING & HOOK SKILL', bi: 'B · CÓ KỸ NĂNG / SKILL' },
+    svgPullChute: { vi: '← KÉO VỀ PHÍA LỖ', en: '← PULL TO CHUTE', bi: '← KÉO VỀ LỖ' },
     c3DiagramCap: {
-      vi: '① Hạ càng đu về phía lỗ → ② Tiến tới bấm kẹp (Grab) → ③ Chế độ Figure luôn ném ngược về phía đối diện lỗ rơi (vào trong máy).',
-      en: '① Swing back toward chute while descending → ② Advance forward & Grab → ③ Figure mode always tosses backward away from the chute (inward).'
+      vi: 'So sánh trực tiếp: (A) Thả thẳng không lắc luôn bị máy ném ngược về bên phải (vào trong máy) — (B) Lắc ① đu về lỗ rồi ② tiến tới bấu đúng nhịp để ③ kéo thú qua vách chắn rơi vào lỗ.',
+      en: 'Direct comparison: (A) A straight drop without swinging always gets tossed right (away from the chute) — (B) Swing ① toward the chute, then ② hook-grab on the forward swing to ③ pull the plush over the barrier into the chute.'
     },
     c3S1Head: { vi: 'STAGE 1 — LUI VỀ (SWING)', en: 'STAGE 1 — SWING-BACK' },
     c3S1Body: {
       vi: 'Lắc càng tạo đà trước khi thả. Khi càng bắt đầu hạ xuống, càng phải đu/văng ngược về phía miệng lỗ rơi (góc trước-trái).',
       en: 'Swing the claw before dropping so that as it descends, it swings backward toward the front-left drop chute.'
     },
-    c3S2Head: { vi: 'STAGE 2 — GRAB (TIẾN TỚI)', en: 'STAGE 2 — ADVANCE & GRAB' },
+    c3S2Head: { vi: 'STAGE 2 — GRAB (TIẾN TỚI & BẤU)', en: 'STAGE 2 — ADVANCE & HOOK-GRAB' },
     c3S2Body: {
-      vi: 'Canh đúng nhịp khi càng tiến về phía trước để bấm kẹp trúng thân thú, tạo đà cho càng nhấc lên và kéo/bật thú hiệu quả.',
-      en: 'Time the grab as the claw swings forward into the prize, capturing momentum for the upward lift.'
+      vi: 'Canh đúng nhịp khi càng tiến về phía trước để bấm bấu (grab) trúng điểm tựa của thú, tận dụng đà lắc để kéo và lật thú qua vách chắn rơi vào lỗ.',
+      en: 'Time the hook-grab as the claw swings forward into the prize, using swing momentum to pull and flip the plush over the barrier into the chute.'
     },
     c3SpeedRule: {
       vi: 'Tốc độ càng (Down Speed / Mục D) phải được cài khớp đúng nhịp 2 giai đoạn này để khách cảm nhận được kỹ năng lắc, thay vì chỉ chờ lượt trúng đảm bảo.',
@@ -98,7 +104,7 @@
     },
 
     // Chapter 04
-    c4Headline: { vi: 'THÔNG SỐ BO MẠCH', en: 'MACHINE SETTINGS' },
+    c4Headline: { vi: 'THÔNG SỐ SETTING', en: 'MACHINE SETTINGS' },
     c4SecA: {
       vi: 'Chỉnh số xu/lượt (Token/Play), thời gian chơi (Play Time), nhạc & âm lượng. Có thể bật Wholesaler (X xu → X+1 lượt) để khuyến khích khách chơi liên tiếp trên cùng 1 máy.',
       en: 'Configure Token/Play, Play Time, Music & Volume. Enable Wholesaler (X tokens → X+1 plays) to encourage repeated plays on the same machine.'
@@ -126,6 +132,18 @@
     c5Cap1: { vi: 'Càng JS + Mút đen (Thú bông)', en: 'JS Claw + Black Sleeves (Plush)' },
     c5Cap2: { vi: 'Mút trắng & Box độn (Snack)', en: 'White Sleeves & Filler Box (Snacks)' },
 
+    // Chapter 05 (NEW): 5 Goods Categories Display Demos
+    cGoodsHeadline: { vi: 'TRƯNG BÀY 5 LOẠI HÀNG', en: '5 PRODUCT DISPLAY DEMOS' },
+    cGoodsIntro: {
+      vi: 'Quy tắc nền tảng giống phần Thú bông — chỉ bổ sung lưu ý đặc thù theo từng loại hàng để tối ưu độ bắt mắt và khả năng gắp thực tế.',
+      en: 'Core display fundamentals stay the same as Plush — simply apply each product category’s specific rule below.'
+    },
+    btnGoodsView3D: { vi: 'Xem mô hình 3D loại hàng này →', en: 'Open in 3D Studio →', bi: 'Xem mô hình 3D →' },
+    goodsGalleryHint: {
+      vi: 'ẢNH DEMO THỰC TẾ TẠI CỬA HÀNG (BẤM ĐỂ PHÓNG TO)',
+      en: 'ACTUAL STORE DEMO PHOTOS (CLICK TO ZOOM)'
+    },
+
     // Chapter 06
     c6Headline: { vi: 'QUY TRÌNH CÀI ĐẶT & TEST PLAY', en: 'CALIBRATION & TEST PLAY' },
     c6DoHead: { vi: 'NÊN LÀM (DO)', en: 'DO (BEST PRACTICES)' },
@@ -144,8 +162,16 @@
     toggleLabels: { vi: 'Nhãn 3D', en: '3D Labels', bi: 'Nhãn 3D' },
 
     stab1: { vi: 'Lắc càng', en: 'Swing', bi: 'Lắc càng' },
-    stab2: { vi: 'SOP 7 Bước', en: '7-Step SOP', bi: 'SOP 7 Bước' },
+    stab2: { vi: 'Trưng bày', en: 'Display', bi: 'Trưng bày' },
     stab3: { vi: 'Thử Setting', en: 'Lab', bi: 'Setting Lab' },
+    gPlushShort: { vi: 'Thú bông', en: 'Plush', bi: 'Plush' },
+    gSnackShort: { vi: 'Snack', en: 'Snack', bi: 'Snack' },
+    gDrinkShort: { vi: 'Nước', en: 'Drinks', bi: 'Nước' },
+    gBoxShort: { vi: 'Hộp', en: 'Boxes', bi: 'Hộp' },
+    gBigBagShort: { vi: 'Túi lớn', en: 'Big Bag', bi: 'Túi lớn' },
+    studioDemoPhotosLabel: { vi: 'Ảnh mẫu thực tế (Bấm phóng to)', en: 'Real Store Photos (Click to Zoom)' },
+    btnPrevCat: { vi: '← Loại trước', en: '← Prev Type' },
+    btnNextCat: { vi: 'Loại tiếp →', en: 'Next Type →' },
 
     r1Title: { vi: 'So sánh 2 Demo: Không lắc vs Có kỹ năng', en: '2 Demos: No Swing vs. Swing & Hook' },
     r1Desc: {
@@ -205,14 +231,15 @@
     footBackTheory: { vi: '← Xem lại Lý thuyết', en: '← Back to Theory', bi: '← Lý thuyết / Theory' }
   };
 
-  // Chapter Running Header Names
+  // Chapter Running Header Names (Indices 0..8)
   var CHAPTER_NAMES = [
     { vi: 'TRANG BÌA', en: 'COVER' },
     { vi: 'MỤC LỤC', en: 'CONTENTS' },
     { vi: 'TƯ DUY & 3 MỤC TIÊU', en: 'PHILOSOPHY & OBJECTIVES' },
     { vi: 'KỸ THUẬT 2 GIAI ĐOẠN', en: '2-STAGE MECHANICS' },
-    { vi: 'THÔNG SỐ BO MẠCH', en: 'MACHINE SETTINGS' },
+    { vi: 'THÔNG SỐ SETTING', en: 'MACHINE SETTINGS' },
     { vi: 'SOP TRƯNG BÀY 7 BƯỚC', en: '7-STEP DISPLAY SOP' },
+    { vi: 'TRƯNG BÀY 5 LOẠI HÀNG', en: '5 PRODUCT DISPLAY DEMOS' },
     { vi: 'CÀI ĐẶT & DO / AVOID', en: 'CALIBRATION & RULES' },
     { vi: 'PHÒNG THỰC HÀNH 3D', en: '3D PRACTICE STUDIO' }
   ];
@@ -338,10 +365,181 @@
       titleEn: 'Slope Display Toward the Machine Corner',
       descVi: 'Hoàn thiện mặt trưng bày tạo độ dốc cao dần về phía góc sau máy, giúp tổng thể tủ nhìn đầy đặn và giàu chiều sâu.',
       descEn: 'Shape the upper display so it slopes up toward the back corner, giving the machine a full, abundant presence.',
-      tipVi: 'Xong 7 bước trưng bày! Chuyển sang tab 03 (Thử Setting) để tinh chỉnh bo mạch.',
-      tipEn: 'All 7 steps complete! Switch to tab 03 (Lab) to calibrate board parameters.'
+      tipVi: 'Xong 7 bước trưng bày! Chuyển sang tab 03 (Thử Setting) để tinh chỉnh thông số Setting.',
+      tipEn: 'All 7 steps complete! Switch to tab 03 (Lab) to calibrate machine settings.'
     }
   ];
+
+  // 5 Product Categories — Shared Rules + Product-Specific Notes + All 15 Real Store Photos
+  var GOODS_CATEGORIES = [
+    {
+      id: 'plush',
+      num: '01',
+      cam: 'default',
+      nameVi: 'Thú bông',
+      nameEn: 'Plush Toys',
+      eyebrowVi: 'NỀN TẢNG CHUẨN • SOP 7 BƯỚC',
+      eyebrowEn: 'FOUNDATION STANDARD • 7-STEP SOP',
+      titleVi: 'Thú bông (Plush) — Quy chuẩn gốc 7 bước',
+      titleEn: 'Plush Toys — Full 7-Step Foundation SOP',
+      descVi: 'Áp dụng trọn bộ SOP 7 bước: lót lớp nền mặt ngửa (BASE LAYER) sát lỗ, xoay mặt thú hướng về người chơi, chừa vùng trống + giữ 3 điểm A/B/C, vách chắn mica cao 1/2 thân thú và tạo độ dốc đầy về góc sau-phải.',
+      descEn: 'Apply the full 7-step SOP: tightly packed face-up BASE LAYER beside the chute, perimeter faces turned toward players, toss gap + 3 anchor points A/B/C, 1/2-plush acrylic barrier, and abundant corner slope.',
+      tipVi: 'Thiết lập gợi ý: Mút đen JS • Strong-V = 30.0 • Mid-V1 = 50.0 • Không chỉnh BM chạm lớp nền trang trí.',
+      tipEn: 'Suggested setup: Black JS tip sleeves • Strong-V = 30.0 • Mid-V1 = 50.0 • Never let BM reach the decorative base layer.',
+      photos: [
+        {
+          src: 'assets/demos/plush_kawaii.jpg',
+          capVi: 'Thú bông kawaii — Lót nền BASE LAYER sát lỗ, mặt thú hướng ra kính trước & dốc cao về góc phải.',
+          capEn: 'Kawaii plush — Base layer beside chute (do not claw), faces turned outward & sloped upward toward back-right.'
+        },
+        {
+          src: 'assets/demos/plush_bears.jpg',
+          capVi: 'Gấu bông Teddy — Lớp viền hướng mặt rõ nét, tạo khối đầy đặn và chiều sâu tự nhiên.',
+          capEn: 'Teddy bears — Crisp outward-facing perimeter creating an abundant, deep display mound.'
+        }
+      ]
+    },
+    {
+      id: 'snack',
+      num: '02',
+      cam: 'default',
+      nameVi: 'Snack',
+      nameEn: 'Snacks',
+      eyebrowVi: 'QUY TẮC NỀN GIỐNG THÚ BÔNG • LƯU Ý RIÊNG',
+      eyebrowEn: 'SAME BASE RULES AS PLUSH • SPECIAL RULE',
+      titleVi: 'Snack — Có thể tung hết vào máy',
+      titleEn: 'Snacks — Toss & Pile Freely into Cabinet',
+      descVi: 'Quy tắc nền giống Thú bông. Lưu ý riêng: Có thể tung hết vào máy — đổ/tung rải tự nhiên thành núi đầy dốc về góc sau-phải thay vì phải xếp thẳng từng gói, tạo khe góc đa chiều giúp càng dễ bấu mép gói.',
+      descEn: 'Same base fundamentals as Plush. Special note: You can toss bags freely into the cabinet — building an organic, abundant mound sloping toward the back-right corner so prongs easily catch pouch edges.',
+      tipVi: 'Thiết lập gợi ý (theo anh Naoya): Dùng đầu mút trắng JS • Mid-V1 = 40.0 • Đa số máy snack cài Wholesaler mức 5.',
+      tipEn: 'Suggested setup (Naoya note): White JS tip sleeves • Mid-V1 = 40.0 • Most snack machines use Wholesaler = 5.',
+      photos: [
+        {
+          src: 'assets/demos/snack_calbee.jpg',
+          capVi: 'Calbee Potato Chips — Tung rải đầy tự nhiên, dốc cao dần về góc sau-phải rất bắt mắt.',
+          capEn: 'Calbee Potato Chips — Freely tossed mound rising generously toward the back-right corner.'
+        },
+        {
+          src: 'assets/demos/snack_shrimp.jpg',
+          capVi: 'Bánh phồng tôm gói bóng — Tung tơi tự nhiên tạo nhiều góc bám cho càng JS.',
+          capEn: 'Foil shrimp crackers — Loose natural toss creating multiple grab angles for the claw.'
+        },
+        {
+          src: 'assets/demos/snack_beef.jpg',
+          capVi: 'Snack bò gói đỏ — Nền viền gọn bên dưới, tầng chơi phía trên tung đầy tạo núi.',
+          capEn: 'Beef crunchie packs — Neat facing base below with an abundant freely-tossed upper mound.'
+        },
+        {
+          src: 'assets/demos/snack_wise.jpg',
+          capVi: 'Wise Cottage Fries — Tung đầy phủ kín khoang máy, độ dốc đẹp về góc sau.',
+          capEn: 'Wise Cottage Fries — Generous tossed pile filling the showcase cleanly.'
+        },
+        {
+          src: 'assets/demos/snack_cupnoodle.jpg',
+          capVi: 'Mì ly Stir — Tầng chơi đổ nghiêng tự nhiên trên lớp ly nền xếp phẳng để càng dễ móc mép.',
+          capEn: 'Cup noodles — Naturally tumbled upper play layer over flat stacked base cups.'
+        }
+      ]
+    },
+    {
+      id: 'drink',
+      num: '03',
+      cam: 'drinkSide',
+      nameVi: 'Nước & Lon',
+      nameEn: 'Drinks & Tubes',
+      eyebrowVi: 'QUY TẮC NỀN GIỐNG THÚ BÔNG • LƯU Ý RIÊNG',
+      eyebrowEn: 'SAME BASE RULES AS PLUSH • SPECIAL RULE',
+      titleVi: 'Nước & Lon trụ — Để nằm xuống & Chặn phía sau',
+      titleEn: 'Drinks & Tubes — Lay Horizontal & Add Rear Stopper',
+      descVi: 'Quy tắc nền giống Thú bông. Lưu ý riêng: Cần để nằm xuống (nắp chai/lon hướng về mặt kính) & bắt buộc chặn ở phía sau bằng hàng đứng hoặc tấm chặn để chai/lon không bị bay, lăn hay văng lung tung khi càng gắp hoặc ném ngược.',
+      descEn: 'Same base fundamentals as Plush. Special note: Always lay bottles/tubes horizontally (caps facing front) AND install a rear stopper/blocking row behind them so heavy cylinders cannot roll or fly back.',
+      tipVi: 'Kiểm tra kỹ độ chắc của hàng chặn sau — chai nước nặng nếu lăn ngược vào góc sâu sẽ khiến khách mất nhịp chơi.',
+      tipEn: 'Verify the rear stopper holds firmly — heavy bottles rolling backward spoil playability and look messy.',
+      photos: [
+        {
+          src: 'assets/demos/drink_tea.jpg',
+          capVi: 'Trà Nhật đóng chai PET — Xếp nằm ngang nắp hướng ra trước, có lớp chặn kín phía sau.',
+          capEn: 'Japanese tea PET bottles — Laid horizontally cap-forward with full rear blocking support.'
+        },
+        {
+          src: 'assets/demos/drink_soda.jpg',
+          capVi: 'Nước ngọt Sprite / A&W — Để nằm ngang toàn bộ tầng chơi, giữ ổn định không lăn văng.',
+          capEn: 'Soda PET bottles — All playable bottles laid flat horizontally to prevent erratic rolling.'
+        },
+        {
+          src: 'assets/demos/drink_tube.jpg',
+          capVi: 'Lon snack trụ Mister Potato — Xếp nằm ngang phía trước & dựng hàng lon đứng chặn chắc ở phía sau.',
+          capEn: 'Mister Potato tubes — Horizontal play rows in front backed by upright blocking tubes at the rear.'
+        }
+      ]
+    },
+    {
+      id: 'box',
+      num: '04',
+      cam: 'goodsDetail',
+      nameVi: 'Hộp',
+      nameEn: 'Boxed Prizes',
+      eyebrowVi: 'QUY TẮC NỀN GIỐNG THÚ BÔNG • LƯU Ý RIÊNG',
+      eyebrowEn: 'SAME BASE RULES AS PLUSH • SPECIAL RULE',
+      titleVi: 'Hộp (Box) — Make sure càng có thể bám được',
+      titleEn: 'Boxed Prizes — Make Sure the Claw Can Grip Edges',
+      descVi: 'Quy tắc nền giống Thú bông. Lưu ý riêng: Make sure càng có thể bám được — lớp nền và tường sau xếp phẳng ngay ngắn, nhưng tầng hộp chơi phía trên PHẢI đặt nghiêng/đan chéo chừa khe hở để 3 chấu càng JS có điểm bấu chắc vào cạnh hộp.',
+      descEn: 'Same base fundamentals as Plush. Special note: Make sure the claw can physically grip — stack the base & back wall neat and flat, but angle/crisscross playable top boxes with deliberate gaps so all 3 JS prongs hook box edges cleanly.',
+      tipVi: 'Hộp xếp quá phẳng & khít nhau sẽ làm càng trượt trơn! Luôn test hạ càng thực tế kiểm tra độ bám cạnh hộp.',
+      tipEn: 'Boxes packed flat & flush cause immediate slipping! Always test-drop to confirm prongs hook box edges reliably.',
+      photos: [
+        {
+          src: 'assets/demos/box_cookies.jpg',
+          capVi: 'Hộp bánh quy Caramel — Nền & tường sau xếp phẳng đẹp, tầng trên đặt nghiêng tạo khe cho càng JS bám cạnh.',
+          capEn: 'Cookie boxes — Neat facing wall behind, angled playable boxes in front leaving clean claw-grip gaps.'
+        },
+        {
+          src: 'assets/demos/box_oreo.jpg',
+          capVi: 'Hộp dài Oreo BTS — Xếp đan chéo nghiêng nhiều góc giúp 3 chấu càng JS bấu chắc thân hộp.',
+          capEn: 'Long Oreo boxes — Crisscrossed angled stacking so 3 JS prongs hook box edges firmly.'
+        }
+      ]
+    },
+    {
+      id: 'bigbag',
+      num: '05',
+      cam: 'goodsDetail',
+      nameVi: 'Túi lớn',
+      nameEn: 'Big Bags (Multi-Packs)',
+      eyebrowVi: 'QUY TẮC NỀN GIỐNG THÚ BÔNG • LƯU Ý RIÊNG',
+      eyebrowEn: 'SAME BASE RULES AS PLUSH • SPECIAL RULE',
+      titleVi: 'Túi lớn (Big Bag) — Make sure có thể grab được cả túi',
+      titleEn: 'Big Bags — Make Sure Claw Can Grab the Entire Bag',
+      descVi: 'Quy tắc nền giống Thú bông. Lưu ý riêng: Make sure có thể grab được cả túi — kiểm tra độ mở càng JS và kích thước túi phồng vừa khớp để 3 chấu ôm trọn được toàn bộ gói lớn khi thả càng xuống.',
+      descEn: 'Same base fundamentals as Plush. Special note: Make sure the claw can grab the ENTIRE bag — verify claw opening span, sleeve grip, and BM drop depth so all 3 prongs wrap cleanly around the full multi-pack.',
+      tipVi: 'Mẹo Setting: Nếu túi lớn & nặng dễ tuột khi kéo về, cân nhắc tăng nhẹ BJ (Delay Loose) và dùng đầu mút trắng có độ bám tốt.',
+      tipEn: 'Settings tip: If large heavy multi-packs slip during return, increase BJ (Delay Loose) slightly and check grip voltage.',
+      photos: [
+        {
+          src: 'assets/demos/bigbag_shin_red.jpg',
+          capVi: 'Mì Shin lốc 5 gói lớn — Nền xếp đều mặt trước, túi chơi đặt nghiêng vừa độ mở rộng của càng JS.',
+          capEn: 'Red Shin 5-packs — Facing base stack with angled playable jumbo packs sized for full-claw wrap.'
+        },
+        {
+          src: 'assets/demos/bigbag_shin_mix.jpg',
+          capVi: 'Lốc 5 gói mix vị đỏ/cam/vàng — Xếp phồng thoáng giúp 3 chấu ôm gọn trọn cả túi.',
+          capEn: 'Mixed flavor 5-packs — Airy angled arrangement allowing the claw to grab the whole pack.'
+        },
+        {
+          src: 'assets/demos/bigbag_vs_snack.jpg',
+          capVi: 'So sánh trực quan: Túi lớn lốc 5 xanh (trái, xếp gọn ôm càng) vs Snack nhỏ (phải, tung đầy tự nhiên).',
+          capEn: 'Side-by-side contrast: Big Bag 5-packs (left, structured for full grab) vs. small Snacks (right, freely tossed).'
+        }
+      ]
+    }
+  ];
+
+  function getGoodsById(id) {
+    for (var i = 0; i < GOODS_CATEGORIES.length; i++) {
+      if (GOODS_CATEGORIES[i].id === id) return GOODS_CATEGORIES[i];
+    }
+    return GOODS_CATEGORIES[0];
+  }
 
   // Chapter 06: 5-Step Calibration Sequence + Do / Avoid
   var CALIB_STEPS = [
@@ -391,14 +589,18 @@
   // --------------------------------------------------------------------------
   // Application State
   // --------------------------------------------------------------------------
-  var TOTAL_CHAPTERS = 8; // 0..7
+  var TOTAL_CHAPTERS = 9; // 0..8
 
   var state = {
     chapter: 0,
     lang: 'vi',
     showAllParams: false,
+    goodsChapterCat: 'plush',
 
-    // 3D Studio state (initialized lazily when entering Chapter 07)
+    // Lightbox state
+    lightbox: { open: false, photos: [], idx: 0 },
+
+    // 3D Studio state (initialized lazily when entering Chapter 07 / idx 8)
     studioReady: false,
     studioMode: 'technique',
     glassVisible: true,
@@ -408,6 +610,7 @@
     techVoltMode: 'noskill', // 'noskill' | 'skill'
     techStage: 1,
 
+    sopGoodsType: 'plush',   // 'plush' | 'snack' | 'drink' | 'box' | 'bigbag'
     sopStep: 1,
     sopTourTimer: null,
     rubberSleeve: 'black',
@@ -461,6 +664,24 @@
     theoryDoList: document.getElementById('theoryDoList'),
     theoryAvoidList: document.getElementById('theoryAvoidList'),
 
+    // Chapter 05: 5 Goods Demos + Lightbox
+    goodsCatList: document.getElementById('goodsCatList'),
+    goodsRuleEyebrow: document.getElementById('goodsRuleEyebrow'),
+    goodsRuleTitle: document.getElementById('goodsRuleTitle'),
+    goodsRuleDesc: document.getElementById('goodsRuleDesc'),
+    goodsRuleTip: document.getElementById('goodsRuleTip'),
+    goodsPhotoCount: document.getElementById('goodsPhotoCount'),
+    goodsPhotoGrid: document.getElementById('goodsPhotoGrid'),
+    btnGoodsView3D: document.getElementById('btnGoodsView3D'),
+
+    photoLightbox: document.getElementById('photoLightbox'),
+    lbImage: document.getElementById('lbImage'),
+    lbCaption: document.getElementById('lbCaption'),
+    lbCounter: document.getElementById('lbCounter'),
+    btnLbClose: document.getElementById('btnLbClose'),
+    btnLbPrev: document.getElementById('btnLbPrev'),
+    btnLbNext: document.getElementById('btnLbNext'),
+
     btnPrevChap: document.getElementById('btnPrevChap'),
     btnNextChap: document.getElementById('btnNextChap'),
     footDots: document.getElementById('footDots'),
@@ -486,7 +707,18 @@
     stage2ShortLabel: document.getElementById('stage2ShortLabel'),
     stage3ShortLabel: document.getElementById('stage3ShortLabel'),
 
-    // Mode 2
+    // Mode 2 (5 Goods Display + 7-Step Plush SOP)
+    sopGoodsBar: document.getElementById('sopGoodsBar'),
+    sopPlushWrap: document.getElementById('sopPlushWrap'),
+    sopOtherGoodsWrap: document.getElementById('sopOtherGoodsWrap'),
+    sopPlushThumbs: document.getElementById('sopPlushThumbs'),
+    sopGoodsTag: document.getElementById('sopGoodsTag'),
+    sopGoodsTitle: document.getElementById('sopGoodsTitle'),
+    sopGoodsDesc: document.getElementById('sopGoodsDesc'),
+    sopGoodsTip: document.getElementById('sopGoodsTip'),
+    sopGoodsThumbs: document.getElementById('sopGoodsThumbs'),
+    btnGoodsPrev: document.getElementById('btnGoodsPrev'),
+    btnGoodsNext: document.getElementById('btnGoodsNext'),
     sopStepGrid: document.getElementById('sopStepGrid'),
     btnSopTour: document.getElementById('btnSopTour'),
     sopStepBadge: document.getElementById('sopStepBadge'),
@@ -591,6 +823,85 @@
     el.theoryAvoidList.innerHTML = AVOID_ITEMS.map(function (a) {
       return '<li>' + pair(a.vi, a.en) + '</li>';
     }).join('');
+
+    renderGoodsChapter();
+  }
+
+  // --------------------------------------------------------------------------
+  // Chapter 05: 5 Goods Display Demos + Fullscreen Lightbox
+  // --------------------------------------------------------------------------
+  function renderGoodsChapter() {
+    if (!el.goodsCatList) return;
+    var activeCat = getGoodsById(state.goodsChapterCat);
+
+    // 5-row vertical selector list
+    el.goodsCatList.innerHTML = GOODS_CATEGORIES.map(function (c) {
+      var isAct = c.id === activeCat.id;
+      var cntLabel = pair(c.photos.length + ' ảnh', c.photos.length + ' photos');
+      return (
+        '<button class="goods-cat-btn' + (isAct ? ' active' : '') + '" data-gcat="' + c.id + '" type="button">' +
+          '<span class="goods-cat-num">' + c.num + '</span>' +
+          '<span class="goods-cat-name">' + pair(c.nameVi, c.nameEn) + '</span>' +
+          '<span class="goods-cat-count">' + cntLabel + '</span>' +
+        '</button>'
+      );
+    }).join('');
+
+    // Focused Rule Card for active category
+    el.goodsRuleEyebrow.textContent = pair(activeCat.eyebrowVi, activeCat.eyebrowEn);
+    el.goodsRuleTitle.textContent = pair(activeCat.titleVi, activeCat.titleEn);
+    el.goodsRuleDesc.textContent = pair(activeCat.descVi, activeCat.descEn);
+    el.goodsRuleTip.textContent = pair(activeCat.tipVi, activeCat.tipEn);
+    el.goodsPhotoCount.textContent = pair(activeCat.photos.length + ' ảnh thực tế', activeCat.photos.length + ' store photos');
+
+    // Clean responsive photo grid
+    el.goodsPhotoGrid.className = 'goods-photo-grid' + (activeCat.photos.length <= 2 ? ' cols-2' : '');
+    el.goodsPhotoGrid.innerHTML = activeCat.photos.map(function (ph, idx) {
+      var cap = pair(ph.capVi, ph.capEn);
+      return (
+        '<button class="goods-photo-card" data-pidx="' + idx + '" type="button">' +
+          '<div class="goods-photo-thumb">' +
+            '<img src="' + ph.src + '" alt="' + cap.replace(/"/g, '&quot;') + '" loading="lazy" />' +
+            '<span class="goods-zoom-badge">' + pair('PHÓNG TO', 'ZOOM') + '</span>' +
+          '</div>' +
+          '<div class="goods-photo-cap">' + cap + '</div>' +
+        '</button>'
+      );
+    }).join('');
+  }
+
+  function renderLightboxFrame() {
+    var lb = state.lightbox;
+    if (!lb.open || !lb.photos.length) return;
+    var ph = lb.photos[lb.idx];
+    el.lbImage.src = ph.src;
+    el.lbImage.alt = pair(ph.capVi, ph.capEn);
+    el.lbCaption.textContent = pair(ph.capVi, ph.capEn);
+    el.lbCounter.textContent = (lb.idx + 1) + ' / ' + lb.photos.length;
+    var multi = lb.photos.length > 1;
+    el.btnLbPrev.classList.toggle('hidden', !multi);
+    el.btnLbNext.classList.toggle('hidden', !multi);
+  }
+
+  function openLightbox(photos, idx) {
+    if (!photos || !photos.length) return;
+    state.lightbox.open = true;
+    state.lightbox.photos = photos;
+    state.lightbox.idx = Math.max(0, Math.min(photos.length - 1, idx || 0));
+    renderLightboxFrame();
+    el.photoLightbox.classList.remove('hidden');
+  }
+
+  function closeLightbox() {
+    state.lightbox.open = false;
+    el.photoLightbox.classList.add('hidden');
+  }
+
+  function stepLightbox(delta) {
+    var lb = state.lightbox;
+    if (!lb.open || lb.photos.length <= 1) return;
+    lb.idx = (lb.idx + delta + lb.photos.length) % lb.photos.length;
+    renderLightboxFrame();
   }
 
   // --------------------------------------------------------------------------
@@ -600,7 +911,7 @@
     if (idx < 0) idx = 0;
     if (idx >= TOTAL_CHAPTERS) idx = TOTAL_CHAPTERS - 1;
 
-    if (state.chapter === 7 && idx !== 7) {
+    if (state.chapter === 8 && idx !== 8) {
       stopSopTour();
     }
 
@@ -619,7 +930,7 @@
       dots[d].classList.toggle('active', d === idx);
     }
 
-    // Running Header (Cover = '—', Contents = 'TOC', Real Chapters = 01..06!)
+    // Running Header (Cover = '', Contents = 'TOC', Real Chapters = 01..07!)
     var cname = CHAPTER_NAMES[idx] || CHAPTER_NAMES[0];
     el.hdrSectionName.textContent = pair(cname.vi, cname.en);
     if (idx === 0) el.hdrPageNum.textContent = '';
@@ -628,12 +939,12 @@
 
     // Footer buttons
     el.btnPrevChap.disabled = (idx <= 0);
-    el.btnPrevChap.textContent = idx === 7 ? t('footBackTheory') : t('footPrev');
+    el.btnPrevChap.textContent = idx === 8 ? t('footBackTheory') : t('footPrev');
     el.btnNextChap.disabled = (idx >= TOTAL_CHAPTERS - 1);
     el.btnNextChap.style.visibility = idx >= TOTAL_CHAPTERS - 1 ? 'hidden' : 'visible';
 
-    // Initialize Three.js Studio cleanly when opening Chapter 07
-    if (idx === 7) {
+    // Initialize Three.js Studio cleanly when opening Chapter 07 (index 8)
+    if (idx === 8) {
       ensureStudioInitialized();
     }
   }
@@ -662,6 +973,7 @@
     // Apply initial calm studio defaults
     sceneApp.setMode(state.studioMode);
     sceneApp.setTechVoltMode(state.techVoltMode);
+    sceneApp.setSopGoodsType(state.sopGoodsType);
     sceneApp.setGlassVisible(state.glassVisible);
     syncLabelsVisibility();
     updateTechModeUI();
@@ -672,8 +984,11 @@
 
   function syncLabelsVisibility() {
     if (!sceneApp) return;
-    // Show essential A-B-C / 1/2-Plush pins automatically on SOP Steps 5 & 6; otherwise respect clean toggle!
-    var autoEssential = (state.studioMode === 'sop' && (state.sopStep === 5 || state.sopStep === 6));
+    // Show essential 3D pins automatically on non-plush goods displays & Plush SOP Steps 5/6!
+    var autoEssential = (
+      state.studioMode === 'sop' &&
+      (state.sopGoodsType !== 'plush' || state.sopStep === 5 || state.sopStep === 6)
+    );
     sceneApp.setLabelsVisible(state.userLabelsOn || autoEssential);
     el.btnToggleLabels.classList.toggle('active', state.userLabelsOn);
   }
@@ -695,13 +1010,22 @@
     if (sceneApp) {
       sceneApp.setMode(mode);
       if (mode === 'technique') {
+        sceneApp.setRubberSleeve('black');
         setCamActive('default');
         sceneApp.setCameraPreset('default', false);
       } else if (mode === 'sop') {
-        var st = SOP_STEPS[state.sopStep - 1];
-        setCamActive(st.cam);
-        sceneApp.setCameraPreset(st.cam, false);
-        sceneApp.setSopStep(state.sopStep);
+        sceneApp.setSopGoodsType(state.sopGoodsType);
+        if (state.sopGoodsType === 'plush') {
+          sceneApp.setRubberSleeve(state.rubberSleeve);
+          var st = SOP_STEPS[state.sopStep - 1];
+          setCamActive(st.cam);
+          sceneApp.setCameraPreset(st.cam, false);
+          sceneApp.setSopStep(state.sopStep);
+        } else {
+          var gc = getGoodsById(state.sopGoodsType);
+          setCamActive(gc.cam);
+          sceneApp.setCameraPreset(gc.cam, false);
+        }
       } else if (mode === 'lab') {
         setCamActive('default');
         sceneApp.setCameraPreset('default', false);
@@ -709,6 +1033,7 @@
       }
     }
 
+    updateSopUI();
     syncLabelsVisibility();
     updateStudioCaptionAndPins();
   }
@@ -741,41 +1066,99 @@
     }
   }
 
-  // Tab 2: Contextual-only controls!
-  function updateSopUI() {
-    var st = SOP_STEPS[state.sopStep - 1];
-    el.sopStepBadge.textContent = pair('BƯỚC ' + st.step + ' / 7', 'STEP ' + st.step + ' / 7');
-    el.sopCardTitle.textContent = pair(st.titleVi, st.titleEn);
-    el.sopCardDesc.textContent = pair(st.descVi, st.descEn);
-    el.sopCardTip.textContent = pair(st.tipVi, st.tipEn);
+  // Tab 2: 5-Goods Display Selector + Contextual Plush SOP Controls!
+  function renderStudioThumbs(containerEl, cat) {
+    if (!containerEl || !cat) return;
+    containerEl.className = 'studio-thumb-strip' + (cat.photos.length <= 2 ? ' cols-2' : '');
+    containerEl.innerHTML = cat.photos.map(function (ph, idx) {
+      var cap = pair(ph.capVi, ph.capEn);
+      return (
+        '<button class="studio-thumb" data-gcat="' + cat.id + '" data-pidx="' + idx + '" type="button" title="' + cap.replace(/"/g, '&quot;') + '">' +
+          '<img src="' + ph.src + '" alt="' + cap.replace(/"/g, '&quot;') + '" loading="lazy" />' +
+        '</button>'
+      );
+    }).join('');
+  }
 
-    var dots = el.sopStepGrid.querySelectorAll('.sdot');
-    for (var i = 0; i < dots.length; i++) {
-      var n = parseInt(dots[i].getAttribute('data-step'), 10);
-      dots[i].classList.toggle('active', n === state.sopStep);
-      dots[i].classList.toggle('done', n < state.sopStep);
+  function updateSopUI() {
+    // Sync 5-pill goods bar
+    if (el.sopGoodsBar) {
+      var gpills = el.sopGoodsBar.querySelectorAll('.gpill');
+      for (var p = 0; p < gpills.length; p++) {
+        gpills[p].classList.toggle('active', gpills[p].getAttribute('data-goods') === state.sopGoodsType);
+      }
     }
 
-    // Show ONLY the single control relevant to the active step (anti-clutter!)
-    el.ctxStep1Control.classList.toggle('hidden', state.sopStep !== 1);
-    el.ctxStep5Control.classList.toggle('hidden', state.sopStep !== 5);
-    el.ctxStep6Control.classList.toggle('hidden', state.sopStep !== 6);
+    var isPlush = (state.sopGoodsType === 'plush');
+    if (el.sopPlushWrap) el.sopPlushWrap.classList.toggle('hidden', !isPlush);
+    if (el.sopOtherGoodsWrap) el.sopOtherGoodsWrap.classList.toggle('hidden', isPlush);
 
-    el.btnSopPrev.disabled = (state.sopStep <= 1);
-    el.btnSopNext.textContent = state.sopStep >= 7
-      ? pair('Sang Thử Setting →', 'Go to Lab →')
-      : t('btnNext');
+    if (isPlush) {
+      var st = SOP_STEPS[state.sopStep - 1];
+      el.sopStepBadge.textContent = pair('BƯỚC ' + st.step + ' / 7', 'STEP ' + st.step + ' / 7');
+      el.sopCardTitle.textContent = pair(st.titleVi, st.titleEn);
+      el.sopCardDesc.textContent = pair(st.descVi, st.descEn);
+      el.sopCardTip.textContent = pair(st.tipVi, st.tipEn);
 
-    // Update slider readouts
-    var g = state.chuteGap;
-    el.gapValBadge.textContent = g < 0.25
-      ? pair('Nhỏ (Dễ)', 'Small (Easy)')
-      : (g <= 0.65 ? pair('Cân bằng ★', 'Balanced ★') : pair('Lớn (Khó)', 'Large (Hard)'));
+      var dots = el.sopStepGrid.querySelectorAll('.sdot');
+      for (var i = 0; i < dots.length; i++) {
+        var n = parseInt(dots[i].getAttribute('data-step'), 10);
+        dots[i].classList.toggle('active', n === state.sopStep);
+        dots[i].classList.toggle('done', n < state.sopStep);
+      }
 
-    var r = state.barrierRatio;
-    el.barrierValBadge.textContent = r > 0.68
-      ? r.toFixed(2) + '× ' + pair('Quá cao', 'Too High')
-      : (r >= 0.44 && r <= 0.57 ? r.toFixed(2) + '× (1/2 ★)' : r.toFixed(2) + '×');
+      // Show ONLY the single control relevant to the active step (anti-clutter!)
+      el.ctxStep1Control.classList.toggle('hidden', state.sopStep !== 1);
+      el.ctxStep5Control.classList.toggle('hidden', state.sopStep !== 5);
+      el.ctxStep6Control.classList.toggle('hidden', state.sopStep !== 6);
+
+      el.btnSopPrev.disabled = (state.sopStep <= 1);
+      el.btnSopNext.textContent = state.sopStep >= 7
+        ? pair('Sang Thử Setting →', 'Go to Lab →')
+        : t('btnNext');
+
+      // Update slider readouts
+      var g = state.chuteGap;
+      el.gapValBadge.textContent = g < 0.25
+        ? pair('Nhỏ (Dễ)', 'Small (Easy)')
+        : (g <= 0.65 ? pair('Cân bằng ★', 'Balanced ★') : pair('Lớn (Khó)', 'Large (Hard)'));
+
+      var r = state.barrierRatio;
+      el.barrierValBadge.textContent = r > 0.68
+        ? r.toFixed(2) + '× ' + pair('Quá cao', 'Too High')
+        : (r >= 0.44 && r <= 0.57 ? r.toFixed(2) + '× (1/2 ★)' : r.toFixed(2) + '×');
+
+      renderStudioThumbs(el.sopPlushThumbs, getGoodsById('plush'));
+    } else {
+      var cat = getGoodsById(state.sopGoodsType);
+      el.sopGoodsTag.textContent = pair(cat.num + ' · ' + cat.eyebrowVi, cat.num + ' · ' + cat.eyebrowEn);
+      el.sopGoodsTitle.textContent = pair(cat.titleVi, cat.titleEn);
+      el.sopGoodsDesc.textContent = pair(cat.descVi, cat.descEn);
+      el.sopGoodsTip.textContent = pair(cat.tipVi, cat.tipEn);
+      renderStudioThumbs(el.sopGoodsThumbs, cat);
+    }
+  }
+
+  function setSopGoodsType(goodsId) {
+    stopSopTour();
+    state.sopGoodsType = goodsId || 'plush';
+    updateSopUI();
+    if (sceneApp) {
+      sceneApp.setSopGoodsType(state.sopGoodsType);
+      if (state.sopGoodsType === 'plush') {
+        sceneApp.setRubberSleeve(state.rubberSleeve);
+        var st = SOP_STEPS[state.sopStep - 1];
+        sceneApp.setSopStep(state.sopStep);
+        setCamActive(st.cam);
+        sceneApp.setCameraPreset(st.cam, false);
+      } else {
+        var cat = getGoodsById(state.sopGoodsType);
+        setCamActive(cat.cam);
+        sceneApp.setCameraPreset(cat.cam, false);
+      }
+    }
+    syncLabelsVisibility();
+    updateStudioCaptionAndPins();
   }
 
   function goToSopStep(stepNum) {
@@ -933,22 +1316,52 @@
         pins.push({ id: 'p3', anchor: 'stage3', style: 'pin-red', dimmed: false, text: pair('Không lắc → Ném ngược lỗ', 'No Swing → Tossed Away') });
       }
     } else if (state.studioMode === 'sop') {
-      var st = SOP_STEPS[state.sopStep - 1];
-      el.hudStatusText.textContent = pair('SOP Bước ' + st.step + '/7: ' + st.titleVi, 'SOP Step ' + st.step + '/7: ' + st.titleEn);
+      if (state.sopGoodsType === 'plush') {
+        var st = SOP_STEPS[state.sopStep - 1];
+        el.hudStatusText.textContent = pair('SOP Thú bông — Bước ' + st.step + '/7: ' + st.titleVi, 'Plush SOP — Step ' + st.step + '/7: ' + st.titleEn);
 
-      if (state.sopStep === 5) {
-        pins.push({ id: 'pa', anchor: 'pointA', style: 'pin-abc', text: 'A' });
-        pins.push({ id: 'pb', anchor: 'pointB', style: 'pin-abc', text: 'B' });
-        pins.push({ id: 'pc', anchor: 'pointC', style: 'pin-abc', text: 'C' });
-        pins.push({ id: 'pgap', anchor: 'tossGap', style: 'pin-emerald', text: pair('Vùng trống gần lỗ', 'Toss Gap') });
-      } else if (state.sopStep === 6) {
-        var r = state.barrierRatio;
+        if (state.sopStep === 5) {
+          pins.push({ id: 'pa', anchor: 'pointA', style: 'pin-abc', text: 'A' });
+          pins.push({ id: 'pb', anchor: 'pointB', style: 'pin-abc', text: 'B' });
+          pins.push({ id: 'pc', anchor: 'pointC', style: 'pin-abc', text: 'C' });
+          pins.push({ id: 'pgap', anchor: 'tossGap', style: 'pin-emerald', text: pair('Vùng trống gần lỗ', 'Toss Gap') });
+        } else if (state.sopStep === 6) {
+          var r = state.barrierRatio;
+          pins.push({
+            id: 'pbar', anchor: 'barrierTop',
+            style: r > 0.68 ? 'pin-red' : 'pin-emerald',
+            text: r > 0.68
+              ? pair('Quá cao (' + r.toFixed(2) + '×)', 'Too High (' + r.toFixed(2) + '×)')
+              : pair('Vách mica: ' + r.toFixed(2) + '× thú', 'Barrier: ' + r.toFixed(2) + '× plush')
+          });
+        }
+      } else if (state.sopGoodsType === 'snack') {
+        el.hudStatusText.textContent = pair('Trưng bày Snack: Tung đầy tự nhiên vào máy (Mút trắng • Mid-V1 40)', 'Snack Display: Toss & pile freely (White Sleeves • Mid-V1 40)');
         pins.push({
-          id: 'pbar', anchor: 'barrierTop',
-          style: r > 0.68 ? 'pin-red' : 'pin-emerald',
-          text: r > 0.68
-            ? pair('Quá cao (' + r.toFixed(2) + '×)', 'Too High (' + r.toFixed(2) + '×)')
-            : pair('Vách mica: ' + r.toFixed(2) + '× thú', 'Barrier: ' + r.toFixed(2) + '× plush')
+          id: 'psnack', anchor: 'snackMound', style: 'pin-emerald',
+          text: pair('Tung đầy tự nhiên vào máy • Mút trắng', 'Toss Freely into Mound • White Tips')
+        });
+      } else if (state.sopGoodsType === 'drink') {
+        el.hudStatusText.textContent = pair('Trưng bày Nước & Lon: Để nằm ngang & bắt buộc chặn phía sau', 'Drinks & Tubes: Lay flat horizontally + Rear Stopper required');
+        pins.push({
+          id: 'pdrink1', anchor: 'drinkFlat', style: 'pin-emerald',
+          text: pair('Đặt chai/lon nằm ngang', 'Lay Bottles/Tubes Flat')
+        });
+        pins.push({
+          id: 'pdrink2', anchor: 'drinkStop', style: 'pin-red',
+          text: pair('Chặn phía sau — Tránh bay/lăn', 'Rear Stopper — Prevent Rolling/Flying')
+        });
+      } else if (state.sopGoodsType === 'box') {
+        el.hudStatusText.textContent = pair('Trưng bày Hộp: Xếp nghiêng chừa khe để 3 chấu càng bám chắc', 'Boxed Prizes: Angle top layer so all 3 prongs grip box edges');
+        pins.push({
+          id: 'pbox', anchor: 'boxGrip', style: 'pin-emerald',
+          text: pair('3 chấu bám chắc cạnh/mép hộp', '3 Prongs Hook Box Edges Firmly')
+        });
+      } else if (state.sopGoodsType === 'bigbag') {
+        el.hudStatusText.textContent = pair('Trưng bày Túi lớn: Kiểm tra độ mở càng ôm trọn cả túi lớn', 'Big Bags: Ensure wide claw span grabs the entire multi-pack');
+        pins.push({
+          id: 'pbag', anchor: 'bigBagWrap', style: 'pin-emerald',
+          text: pair('Mở càng rộng — Grab trọn cả túi lớn', 'Wide Claw Span — Grab Entire Bag')
         });
       }
     } else if (state.studioMode === 'lab') {
@@ -977,8 +1390,9 @@
     }
 
     renderTheoryTables();
+    if (state.lightbox.open) renderLightboxFrame();
     el.hdrSectionName.textContent = pair(CHAPTER_NAMES[state.chapter].vi, CHAPTER_NAMES[state.chapter].en);
-    el.btnPrevChap.textContent = state.chapter === 7 ? t('footBackTheory') : t('footPrev');
+    el.btnPrevChap.textContent = state.chapter === 8 ? t('footBackTheory') : t('footPrev');
 
     // Studio dynamic labels
     el.btnToggleGlass.textContent = state.glassVisible ? t('toggleGlassHide') : t('toggleGlassShow');
@@ -1008,8 +1422,45 @@
 
     // Cover & TOC & Transitions
     el.btnStartTheory.addEventListener('click', function () { goToChapter(1); });
-    el.btnJump3DCover.addEventListener('click', function () { goToChapter(7); });
-    el.btnEnterStudio.addEventListener('click', function () { goToChapter(7); });
+    el.btnJump3DCover.addEventListener('click', function () { goToChapter(8); });
+    el.btnEnterStudio.addEventListener('click', function () { goToChapter(8); });
+
+    // Chapter 05: 5 Goods Category Selector + Photo Grid -> Lightbox + Jump to 3D
+    if (el.goodsCatList) {
+      el.goodsCatList.addEventListener('click', function (e) {
+        var b = e.target.closest('.goods-cat-btn');
+        if (!b) return;
+        state.goodsChapterCat = b.getAttribute('data-gcat');
+        renderGoodsChapter();
+      });
+    }
+
+    if (el.goodsPhotoGrid) {
+      el.goodsPhotoGrid.addEventListener('click', function (e) {
+        var card = e.target.closest('.goods-photo-card');
+        if (!card) return;
+        var cat = getGoodsById(state.goodsChapterCat);
+        openLightbox(cat.photos, parseInt(card.getAttribute('data-pidx'), 10));
+      });
+    }
+
+    if (el.btnGoodsView3D) {
+      el.btnGoodsView3D.addEventListener('click', function () {
+        state.sopGoodsType = state.goodsChapterCat;
+        goToChapter(8);
+        setStudioMode('sop');
+      });
+    }
+
+    // Fullscreen Lightbox Controls
+    if (el.btnLbClose) el.btnLbClose.addEventListener('click', closeLightbox);
+    if (el.btnLbPrev) el.btnLbPrev.addEventListener('click', function () { stepLightbox(-1); });
+    if (el.btnLbNext) el.btnLbNext.addEventListener('click', function () { stepLightbox(1); });
+    if (el.photoLightbox) {
+      el.photoLightbox.addEventListener('click', function (e) {
+        if (e.target === el.photoLightbox) closeLightbox();
+      });
+    }
 
     document.querySelectorAll('.toc-link').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1022,11 +1473,17 @@
       renderTheoryTables();
     });
 
-    // Footer Prev / Next + Keyboard arrows
+    // Footer Prev / Next + Keyboard arrows (Lightbox intercepts arrows & Escape cleanly!)
     el.btnPrevChap.addEventListener('click', function () { goToChapter(state.chapter - 1); });
     el.btnNextChap.addEventListener('click', function () { goToChapter(state.chapter + 1); });
 
     window.addEventListener('keydown', function (e) {
+      if (state.lightbox.open) {
+        if (e.key === 'Escape') { closeLightbox(); return; }
+        if (e.key === 'ArrowRight') { stepLightbox(1); return; }
+        if (e.key === 'ArrowLeft') { stepLightbox(-1); return; }
+        return;
+      }
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       if (e.key === 'ArrowRight') goToChapter(state.chapter + 1);
       else if (e.key === 'ArrowLeft') goToChapter(state.chapter - 1);
@@ -1103,7 +1560,35 @@
       updateStudioCaptionAndPins();
     });
 
-    // Mode 2: SOP 7 Steps
+    // Mode 2: 5-Goods Pill Bar + Clickable Store Thumbnails + Prev/Next Type + SOP 7 Steps
+    if (el.sopGoodsBar) {
+      el.sopGoodsBar.addEventListener('click', function (e) {
+        var b = e.target.closest('.gpill');
+        if (!b) return;
+        setSopGoodsType(b.getAttribute('data-goods'));
+      });
+    }
+
+    function onStudioThumbClick(e) {
+      var btn = e.target.closest('.studio-thumb');
+      if (!btn) return;
+      var cat = getGoodsById(btn.getAttribute('data-gcat'));
+      openLightbox(cat.photos, parseInt(btn.getAttribute('data-pidx'), 10));
+    }
+    if (el.sopPlushThumbs) el.sopPlushThumbs.addEventListener('click', onStudioThumbClick);
+    if (el.sopGoodsThumbs) el.sopGoodsThumbs.addEventListener('click', onStudioThumbClick);
+
+    function stepGoodsCategory(delta) {
+      var idx = 0;
+      for (var i = 0; i < GOODS_CATEGORIES.length; i++) {
+        if (GOODS_CATEGORIES[i].id === state.sopGoodsType) { idx = i; break; }
+      }
+      var nextIdx = (idx + delta + GOODS_CATEGORIES.length) % GOODS_CATEGORIES.length;
+      setSopGoodsType(GOODS_CATEGORIES[nextIdx].id);
+    }
+    if (el.btnGoodsPrev) el.btnGoodsPrev.addEventListener('click', function () { stepGoodsCategory(-1); });
+    if (el.btnGoodsNext) el.btnGoodsNext.addEventListener('click', function () { stepGoodsCategory(1); });
+
     el.sopStepGrid.addEventListener('click', function (e) {
       var b = e.target.closest('.sdot');
       if (!b) return;

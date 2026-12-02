@@ -704,6 +704,146 @@
       textures.studioFloor = makeTexture(c, maxAniso);
     })();
 
+    // 10. Drink Bottle & Canister Tube Labels (3 realistic variants echoing drink_tea, drink_soda, drink_tube!)
+    var drinkSpecs = [
+      { bg1: '#1b4d2e', bg2: '#0f2f1c', band: '#f5d76e', title: 'MUGI', sub: 'GREEN TEA', darkText: true },
+      { bg1: '#059669', bg2: '#047857', band: '#fef08a', title: 'SODA', sub: 'LEMON LIME', darkText: true },
+      { bg1: '#d9261c', bg2: '#991b1b', band: '#fbbf24', title: 'CRISPS', sub: 'POTATO TUBE', darkText: true }
+    ];
+    textures.drinks = drinkSpecs.map(function (sp) {
+      var c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      var ctx = c.getContext('2d');
+      var g = ctx.createLinearGradient(0, 0, 256, 256);
+      g.addColorStop(0, sp.bg1);
+      g.addColorStop(1, sp.bg2);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Decorative horizontal highlight bands
+      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      ctx.fillRect(0, 22, 256, 16);
+      ctx.fillRect(0, 218, 256, 14);
+
+      // Bold label badge repeated twice around cylinder
+      [64, 192].forEach(function (cx) {
+        ctx.fillStyle = sp.band;
+        roundedRectPath(ctx, cx - 54, 68, 108, 120, 14);
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1e1a16';
+        ctx.font = '900 28px "Segoe UI", Arial Black, sans-serif';
+        ctx.fillText(sp.title, cx, 120);
+        ctx.font = '800 13px "Segoe UI", sans-serif';
+        ctx.fillStyle = sp.bg2;
+        ctx.fillText(sp.sub, cx, 148);
+        ctx.fillStyle = sp.bg1;
+        ctx.fillRect(cx - 32, 162, 64, 8);
+      });
+      return makeTexture(c, maxAniso);
+    });
+
+    // 11. Prize Box Graphics (3 variants echoing box_cookies, box_oreo, & kawaii box!)
+    var boxSpecs = [
+      { bg1: '#1d4ed8', bg2: '#1e3a8a', panel: '#fef3c7', accent: '#d97706', title: 'CARAMEL', sub: 'SALT COOKIES', cookie: true },
+      { bg1: '#1e40af', bg2: '#0f172a', panel: '#e0f2fe', accent: '#38bdf8', title: 'OREO', sub: 'CHOCO CREME', cookie: true },
+      { bg1: '#be185d', bg2: '#831843', panel: '#fce7f3', accent: '#f472b6', title: 'KAWAII', sub: 'SNACK BOX', cookie: false }
+    ];
+    textures.boxes = boxSpecs.map(function (sp) {
+      var c = document.createElement('canvas');
+      c.width = 320; c.height = 200;
+      var ctx = c.getContext('2d');
+      var g = ctx.createLinearGradient(0, 0, 320, 200);
+      g.addColorStop(0, sp.bg1);
+      g.addColorStop(1, sp.bg2);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 320, 200);
+
+      // Crisp inner border
+      ctx.strokeStyle = sp.accent;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(10, 10, 300, 180);
+
+      // Left illustrated panel
+      ctx.fillStyle = sp.panel;
+      roundedRectPath(ctx, 22, 26, 178, 148, 12);
+      ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = sp.bg2;
+      ctx.font = '900 32px "Segoe UI", Arial Black, sans-serif';
+      ctx.fillText(sp.title, 111, 92);
+      ctx.font = '800 16px "Segoe UI", sans-serif';
+      ctx.fillStyle = sp.accent;
+      ctx.fillText(sp.sub, 111, 126);
+
+      // Right appetizing graphic (cookie or star emblem)
+      ctx.save();
+      ctx.translate(254, 100);
+      if (sp.cookie) {
+        ctx.fillStyle = sp.title === 'OREO' ? '#1e1b18' : '#d4943a';
+        ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = sp.title === 'OREO' ? '#f8fafc' : '#92400e';
+        ctx.lineWidth = 5; ctx.stroke();
+        ctx.fillStyle = sp.title === 'OREO' ? '#f8fafc' : '#fef3c7';
+        ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+      } else {
+        drawStar(ctx, 0, 0, 40, 16, '#fde047');
+      }
+      ctx.restore();
+      return makeTexture(c, maxAniso);
+    });
+
+    // 12. Jumbo Big Bag 5-Pack Graphics (echoing bigbag_shin_red, bigbag_shin_mix, bigbag_vs_snack!)
+    var bigBagSpecs = [
+      { bg1: '#dc2626', bg2: '#991b1b', badge: '#18181b', accent: '#fde047', symbol: '辛', title: 'SPICY RAMEN', sub: '5-PACK JUMBO' },
+      { bg1: '#ea580c', bg2: '#9a3412', badge: '#1c1917', accent: '#fef08a', symbol: '辣', title: 'KIMCHI MIX', sub: '5-PACK JUMBO' },
+      { bg1: '#a7f3d0', bg2: '#6ee7b7', badge: '#dc2626', accent: '#ffffff', symbol: '福', title: 'VERMICELLI', sub: '5-PACK BIG BAG' }
+    ];
+    textures.bigBags = bigBagSpecs.map(function (sp) {
+      var c = document.createElement('canvas');
+      c.width = 320; c.height = 260;
+      var ctx = c.getContext('2d');
+      var g = ctx.createLinearGradient(0, 0, 320, 260);
+      g.addColorStop(0, sp.bg1);
+      g.addColorStop(0.55, sp.bg2);
+      g.addColorStop(1, sp.bg1);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 320, 260);
+
+      // Glossy plastic wrap sheen
+      ctx.fillStyle = 'rgba(255,255,255,0.20)';
+      ctx.beginPath();
+      ctx.moveTo(0, 48); ctx.lineTo(320, 10); ctx.lineTo(320, 62); ctx.lineTo(0, 104);
+      ctx.closePath();
+      ctx.fill();
+
+      // Dramatic centerpiece circle emblem
+      ctx.fillStyle = sp.badge;
+      ctx.beginPath(); ctx.arc(160, 114, 58, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = sp.accent;
+      ctx.lineWidth = 6; ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = sp.accent;
+      ctx.font = '900 66px "Segoe UI", sans-serif';
+      ctx.fillText(sp.symbol, 160, 118);
+
+      // Bottom 5-pack band
+      ctx.fillStyle = 'rgba(24, 20, 18, 0.84)';
+      roundedRectPath(ctx, 26, 186, 268, 54, 10);
+      ctx.fill();
+      ctx.fillStyle = '#fef9c3';
+      ctx.font = '900 22px "Segoe UI", Arial Black, sans-serif';
+      ctx.fillText(sp.title, 160, 206);
+      ctx.fillStyle = '#fde047';
+      ctx.font = '800 13px "Segoe UI", sans-serif';
+      ctx.fillText(sp.sub, 160, 228);
+
+      return makeTexture(c, maxAniso);
+    });
+
     return textures;
   }
 
@@ -865,6 +1005,139 @@
     return g;
   }
 
+  function createDrinkBottle(drinkTextures, variantIndex, scale) {
+    var g = new THREE.Group();
+    scale = scale || 1.0;
+    var v = variantIndex % drinkTextures.length;
+    var labelTex = drinkTextures[v];
+
+    if (v === 2) {
+      // Cylindrical chip/drink canister tube (like Mister Potato in drink_tube.jpg)
+      var tubeBody = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.032, 0.032, 0.205, 18),
+        new THREE.MeshStandardMaterial({ map: labelTex, roughness: 0.36, metalness: 0.14 })
+      );
+      tubeBody.position.y = 0.105;
+      tubeBody.castShadow = true;
+      tubeBody.receiveShadow = true;
+      var tubeLid = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.034, 0.034, 0.016, 18),
+        new THREE.MeshStandardMaterial({ color: 0xfef2f2, roughness: 0.35 })
+      );
+      tubeLid.position.y = 0.212;
+      var tubeBase = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.032, 0.032, 0.008, 18),
+        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.28, metalness: 0.72 })
+      );
+      tubeBase.position.y = 0.004;
+      g.add(tubeBody, tubeLid, tubeBase);
+    } else {
+      // Realistic PET Drink Bottle (Tea or Soda)
+      var liquidColor = v === 0 ? 0x6b3f16 : 0x22c55e;
+      var capColor = v === 0 ? 0xf8fafc : 0x16a34a;
+      var petMat = new THREE.MeshStandardMaterial({
+        color: liquidColor,
+        roughness: 0.18,
+        metalness: 0.08
+      });
+      var labelMat = new THREE.MeshStandardMaterial({
+        map: labelTex,
+        roughness: 0.26,
+        metalness: 0.12
+      });
+      var capMat = new THREE.MeshStandardMaterial({ color: capColor, roughness: 0.42 });
+
+      var body = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.142, 16), petMat);
+      body.position.y = 0.072;
+      body.castShadow = true;
+      body.receiveShadow = true;
+
+      var sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.0322, 0.0322, 0.082, 18, 1, true), labelMat);
+      sleeve.position.y = 0.082;
+
+      var shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.031, 0.044, 16), petMat);
+      shoulder.position.y = 0.165;
+      shoulder.castShadow = true;
+
+      var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.0155, 0.0155, 0.018, 14), capMat);
+      cap.position.y = 0.196;
+
+      g.add(body, sleeve, shoulder, cap);
+    }
+
+    g.scale.setScalar(scale);
+    return g;
+  }
+
+  function createPrizeBox(boxTextures, variantIndex, w, h, d) {
+    var v = variantIndex % boxTextures.length;
+    var faceTex = boxTextures[v];
+    var sideColors = [0x1e3a8a, 0x172554, 0x831843];
+    var faceMat = new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.44, metalness: 0.06 });
+    var sideMat = new THREE.MeshStandardMaterial({ color: sideColors[v], roughness: 0.52, metalness: 0.05 });
+
+    var mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(w || 0.175, h || 0.072, d || 0.105),
+      [sideMat, sideMat, faceMat, sideMat, faceMat, faceMat]
+    );
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+
+  function createBigBagPack(bigBagTextures, variantIndex, scale) {
+    var g = new THREE.Group();
+    scale = scale || 1.0;
+    var v = variantIndex % bigBagTextures.length;
+    var tex = bigBagTextures[v];
+    var baseColors = [0xc81e1e, 0xd9480f, 0x86efac];
+    var sealColors = [0xef4444, 0xf97316, 0x6ee7b7];
+
+    var shellMat = new THREE.MeshStandardMaterial({
+      color: baseColors[v],
+      roughness: 0.28,
+      metalness: 0.22
+    });
+    var artMat = new THREE.MeshStandardMaterial({
+      map: tex,
+      roughness: 0.26,
+      metalness: 0.18
+    });
+    var sealMat = new THREE.MeshStandardMaterial({
+      color: sealColors[v],
+      roughness: 0.34,
+      metalness: 0.35
+    });
+
+    // Plump pillow-brick 5-pack shape (matching bigbag_shin_red.jpg & bigbag_vs_snack.jpg!)
+    var packGeo = makeRoundedBoxGeometry(0.184, 0.128, 0.114, 0.028);
+    var pack = new THREE.Mesh(packGeo, shellMat);
+    pack.castShadow = true;
+    pack.receiveShadow = true;
+    g.add(pack);
+
+    // Crisp graphic label plates on front, back & top so artwork stays razor sharp on plump body
+    var frontArt = new THREE.Mesh(new THREE.PlaneGeometry(0.150, 0.100), artMat);
+    frontArt.position.set(0, 0, 0.0585);
+    var backArt = new THREE.Mesh(new THREE.PlaneGeometry(0.150, 0.100), artMat);
+    backArt.rotation.y = Math.PI;
+    backArt.position.set(0, 0, -0.0585);
+    var topArt = new THREE.Mesh(new THREE.PlaneGeometry(0.150, 0.090), artMat);
+    topArt.rotation.x = -Math.PI / 2;
+    topArt.position.set(0, 0.0655, 0);
+    g.add(frontArt, backArt, topArt);
+
+    // Side crimped foil seams
+    [-0.096, 0.096].forEach(function (sx) {
+      var fin = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.108, 0.012), sealMat);
+      fin.position.set(sx, 0, 0);
+      g.add(fin);
+    });
+
+    g.scale.setScalar(scale);
+    return g;
+  }
+
   // --------------------------------------------------------------------------
   // Main 3D Scene Controller
   // --------------------------------------------------------------------------
@@ -888,7 +1161,8 @@
     this.techTime = 0;
     this.techCycleDuration = 7.4;
 
-    // Tab 2 SOP state
+    // Tab 2 SOP state (supports all 5 goods types!)
+    this.sopGoodsType = 'plush'; // 'plush' | 'snack' | 'drink' | 'box' | 'bigbag'
     this.sopStep = 1;
     this.rubberSleeve = 'black'; // 'black' | 'white'
     this.chuteGap = 0.42;        // 0..1
@@ -1933,6 +2207,254 @@
 
     // Apply initial chute gap positions
     this._applyChuteGap();
+
+    // =========================================================================
+    // TAB 02 EXTRA GOODS SHOWCASE GROUPS (Snack · Drink · Box · Big Bag)
+    // =========================================================================
+
+    // --- 1. SNACK ("Tung hết vào máy" — abundant loose mound sloping to back-right!) ---
+    this.goodsSnackGroup = new THREE.Group();
+    var looseSnackSpecs = [
+      // Base layer tossed around L-deck (chute x<-0.07, z>0.05 stays clear!)
+      { x: 0.04, y: 0.99, z: 0.32, rx: -1.10, ry: 0.35, rz: 0.25, v: 0 },
+      { x: 0.19, y: 0.99, z: 0.34, rx: -0.95, ry: -0.25, rz: -0.18, v: 1 },
+      { x: 0.34, y: 1.00, z: 0.32, rx: -0.70, ry: -0.45, rz: 0.22, v: 2 },
+      { x: 0.05, y: 1.00, z: 0.16, rx: -1.25, ry: 0.60, rz: -0.30, v: 3 },
+      { x: 0.21, y: 1.01, z: 0.16, rx: -0.85, ry: -0.15, rz: 0.35, v: 0 },
+      { x: 0.35, y: 1.02, z: 0.14, rx: -0.55, ry: -0.60, rz: -0.22, v: 1 },
+      { x: 0.04, y: 1.01, z: -0.02, rx: -1.05, ry: 0.20, rz: 0.40, v: 2 },
+      { x: 0.21, y: 1.03, z: -0.04, rx: -0.75, ry: -0.35, rz: -0.25, v: 3 },
+      { x: 0.36, y: 1.04, z: -0.04, rx: -0.42, ry: -0.50, rz: 0.15, v: 0 },
+      // Behind chute (z <= -0.04)
+      { x: -0.35, y: 0.99, z: -0.06, rx: -1.15, ry: 0.45, rz: -0.20, v: 1 },
+      { x: -0.18, y: 1.00, z: -0.06, rx: -0.95, ry: -0.30, rz: 0.28, v: 2 },
+      { x: -0.34, y: 1.02, z: -0.22, rx: -0.65, ry: 0.25, rz: 0.18, v: 3 },
+      { x: -0.16, y: 1.03, z: -0.24, rx: -0.58, ry: -0.18, rz: -0.32, v: 0 },
+      { x: 0.04, y: 1.05, z: -0.24, rx: -0.52, ry: 0.15, rz: 0.22, v: 1 },
+      { x: 0.22, y: 1.07, z: -0.24, rx: -0.45, ry: -0.25, rz: -0.15, v: 2 },
+      { x: 0.36, y: 1.08, z: -0.24, rx: -0.35, ry: -0.40, rz: 0.20, v: 3 },
+      { x: -0.28, y: 1.06, z: -0.35, rx: -0.28, ry: 0.15, rz: -0.12, v: 0 },
+      { x: -0.08, y: 1.08, z: -0.36, rx: -0.22, ry: -0.08, rz: 0.14, v: 1 },
+      { x: 0.12, y: 1.11, z: -0.36, rx: -0.20, ry: 0.10, rz: -0.10, v: 2 },
+      { x: 0.31, y: 1.14, z: -0.36, rx: -0.18, ry: -0.30, rz: 0.12, v: 3 },
+      // Tier 2 tossed loosely on top sloping up toward back-right!
+      { x: 0.14, y: 1.11, z: 0.24, rx: -0.92, ry: 0.42, rz: -0.38, v: 2 },
+      { x: 0.30, y: 1.13, z: 0.22, rx: -0.78, ry: -0.55, rz: 0.30, v: 3 },
+      { x: 0.12, y: 1.14, z: 0.04, rx: -0.88, ry: -0.28, rz: 0.45, v: 1 },
+      { x: 0.28, y: 1.17, z: 0.04, rx: -0.64, ry: 0.35, rz: -0.28, v: 0 },
+      { x: -0.22, y: 1.13, z: -0.16, rx: -0.82, ry: 0.50, rz: -0.25, v: 3 },
+      { x: -0.02, y: 1.16, z: -0.15, rx: -0.74, ry: -0.40, rz: 0.32, v: 2 },
+      { x: 0.18, y: 1.21, z: -0.14, rx: -0.58, ry: 0.18, rz: -0.24, v: 1 },
+      { x: 0.34, y: 1.24, z: -0.12, rx: -0.48, ry: -0.45, rz: 0.26, v: 0 },
+      // Tier 3 abundant back-right peak
+      { x: 0.06, y: 1.26, z: -0.28, rx: -0.52, ry: 0.22, rz: -0.30, v: 0 },
+      { x: 0.22, y: 1.31, z: -0.26, rx: -0.45, ry: -0.32, rz: 0.24, v: 3 },
+      { x: 0.34, y: 1.35, z: -0.26, rx: -0.38, ry: -0.52, rz: -0.18, v: 2 },
+      { x: 0.28, y: 1.40, z: -0.33, rx: -0.28, ry: -0.25, rz: 0.20, v: 1 }
+    ];
+    looseSnackSpecs.forEach(function (sp) {
+      var bag = createSnackBag(this.textures.snacks, sp.v, 0.96);
+      bag.position.set(sp.x, sp.y, sp.z);
+      bag.rotation.set(sp.rx, sp.ry, sp.rz);
+      this.goodsSnackGroup.add(bag);
+    }, this);
+    this.goodsSnackGroup.visible = false;
+    this.displayRoot.add(this.goodsSnackGroup);
+
+    // --- 2. DRINKS & TUBES ("Để nằm xuống & Bắt buộc chặn ở phía sau!") ---
+    this.goodsDrinkGroup = new THREE.Group();
+    // Stacked horizontal PET bottles & canister tubes (caps/lids pointing +Z toward player!)
+    var drinkColsRight = [0.02, 0.095, 0.17, 0.245, 0.32, 0.395];
+    // Row 1 (front-right horizontal stack, 3 tiers high)
+    for (var dtier = 0; dtier < 3; dtier++) {
+      var tierY = 1.012 + dtier * 0.064;
+      for (var dc = 0; dc < drinkColsRight.length - (dtier === 2 ? 1 : 0); dc++) {
+        var bx = drinkColsRight[dc] + (dtier % 2) * 0.026;
+        if (bx > 0.41) continue;
+        var bottle = createDrinkBottle(this.textures.drinks, (dc + dtier) % 3, 1.0);
+        bottle.rotation.x = Math.PI / 2; // Laid flat horizontally, cap facing front glass!
+        bottle.position.set(bx, tierY, 0.16);
+        this.goodsDrinkGroup.add(bottle);
+      }
+    }
+    // Row 2 (mid-right horizontal stack directly behind Row 1, resting against rear backstop!)
+    for (var dtier2 = 0; dtier2 < 3; dtier2++) {
+      var tierY2 = 1.012 + dtier2 * 0.064;
+      for (var dc2 = 0; dc2 < drinkColsRight.length; dc2++) {
+        var bx2 = drinkColsRight[dc2];
+        var bottle2 = createDrinkBottle(this.textures.drinks, (dc2 + dtier2 + 1) % 3, 1.0);
+        bottle2.rotation.x = Math.PI / 2;
+        bottle2.position.set(bx2, tierY2, -0.07);
+        this.goodsDrinkGroup.add(bottle2);
+      }
+    }
+    // Horizontal stack behind drop chute (x: -0.40..-0.10, z: -0.18..0.02)
+    var drinkColsLeft = [-0.39, -0.315, -0.24, -0.165, -0.09];
+    for (var ltier = 0; ltier < 2; ltier++) {
+      for (var lc = 0; lc < drinkColsLeft.length; lc++) {
+        var bL = createDrinkBottle(this.textures.drinks, (lc + ltier) % 2, 1.0);
+        bL.rotation.x = Math.PI / 2;
+        bL.position.set(drinkColsLeft[lc] + (ltier % 2) * 0.02, 1.012 + ltier * 0.064, -0.18);
+        this.goodsDrinkGroup.add(bL);
+      }
+    }
+    // Top playable horizontal bottles lying flat across upper surface (slight natural angles, still horizontal!)
+    var topFlatDrinks = [
+      { x: 0.09, y: 1.21, z: 0.22, rx: Math.PI / 2, ry: 0.22, rz: 0.15, v: 0 },
+      { x: 0.24, y: 1.22, z: 0.18, rx: Math.PI / 2, ry: -0.30, rz: -0.12, v: 1 },
+      { x: 0.16, y: 1.22, z: -0.02, rx: Math.PI / 2, ry: 0.38, rz: 0.08, v: 2 },
+      { x: 0.34, y: 1.22, z: 0.02, rx: Math.PI / 2, ry: -0.15, rz: 0.25, v: 0 },
+      { x: -0.24, y: 1.15, z: -0.12, rx: Math.PI / 2, ry: 0.18, rz: -0.10, v: 2 }
+    ];
+    topFlatDrinks.forEach(function (sp) {
+      var bTop = createDrinkBottle(this.textures.drinks, sp.v, 1.0);
+      bTop.position.set(sp.x, sp.y, sp.z);
+      bTop.rotation.set(sp.rx, sp.ry, sp.rz);
+      this.goodsDrinkGroup.add(bTop);
+    }, this);
+    this.goodsDrinkGroup.visible = false;
+    this.displayRoot.add(this.goodsDrinkGroup);
+
+    // Rear Stopper / Backstop Group for Drinks (Clearly visible back-wall retainer + upright blocking row!)
+    this.drinkBackstopGroup = new THREE.Group();
+    var stopperPanelMat = new THREE.MeshStandardMaterial({
+      color: 0xfef3c7,
+      roughness: 0.48,
+      metalness: 0.05
+    });
+    var stopperAccentMat = new THREE.MeshStandardMaterial({
+      color: 0xe63b1e,
+      emissive: 0xe63b1e,
+      emissiveIntensity: 0.35,
+      roughness: 0.25
+    });
+    // Sturdy retainer stopper board blocking rear behind horizontal rows
+    var stopBoard = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.34, 0.036), stopperPanelMat);
+    stopBoard.position.set(0.0, 1.15, -0.34);
+    stopBoard.castShadow = true;
+    stopBoard.receiveShadow = true;
+    var stopTopRail = new THREE.Mesh(new THREE.BoxGeometry(0.87, 0.018, 0.044), stopperAccentMat);
+    stopTopRail.position.set(0.0, 1.325, -0.34);
+    this.drinkBackstopGroup.add(stopBoard, stopTopRail);
+
+    // Upright blocking row of tubes/bottles wedged tightly along the rear stopper (like drink_tube.jpg!)
+    [-0.36, -0.26, -0.16, -0.06, 0.04, 0.14, 0.24, 0.34].forEach(function (ux, idx) {
+      var uCan = createDrinkBottle(this.textures.drinks, idx % 3, 1.02);
+      uCan.position.set(ux, 1.08, -0.285);
+      this.drinkBackstopGroup.add(uCan);
+    }, this);
+    this.drinkBackstopGroup.visible = false;
+    this.displayRoot.add(this.drinkBackstopGroup);
+
+    // --- 3. BOXES ("Make sure càng có thể bám được" — flat base + angled crisscrossed playable boxes!) ---
+    this.goodsBoxGroup = new THREE.Group();
+    // Neat facing base & rear stacked rows (echoing box_cookies.jpg & box_oreo.jpg!)
+    var baseBoxGrid = [
+      // Base facing floor layer on right deck
+      { x: 0.06, y: 1.016, z: 0.35, v: 0 }, { x: 0.26, y: 1.016, z: 0.35, v: 1 },
+      { x: 0.06, y: 1.016, z: 0.21, v: 1 }, { x: 0.26, y: 1.016, z: 0.21, v: 0 },
+      { x: 0.06, y: 1.016, z: 0.07, v: 0 }, { x: 0.26, y: 1.016, z: 0.07, v: 1 },
+      // Rear neat display wall (3 tiers facing front)
+      { x: -0.30, y: 1.016, z: -0.34, v: 0 }, { x: -0.10, y: 1.016, z: -0.34, v: 1 }, { x: 0.10, y: 1.016, z: -0.34, v: 0 }, { x: 0.30, y: 1.016, z: -0.34, v: 1 },
+      { x: -0.30, y: 1.090, z: -0.34, v: 1 }, { x: -0.10, y: 1.090, z: -0.34, v: 0 }, { x: 0.10, y: 1.090, z: -0.34, v: 1 }, { x: 0.30, y: 1.090, z: -0.34, v: 0 },
+      { x: -0.20, y: 1.164, z: -0.34, v: 0 }, { x: 0.02, y: 1.164, z: -0.34, v: 1 }, { x: 0.24, y: 1.164, z: -0.34, v: 0 },
+      { x: -0.08, y: 1.238, z: -0.34, v: 1 }, { x: 0.14, y: 1.238, z: -0.34, v: 0 },
+      // Mid-back filler stack
+      { x: -0.28, y: 1.016, z: -0.16, v: 1 }, { x: -0.08, y: 1.016, z: -0.16, v: 0 }, { x: 0.14, y: 1.016, z: -0.16, v: 1 }, { x: 0.33, y: 1.016, z: -0.16, v: 0 }
+    ];
+    baseBoxGrid.forEach(function (sp) {
+      var bx = createPrizeBox(this.textures.boxes, sp.v, 0.175, 0.070, 0.105);
+      bx.position.set(sp.x, sp.y, sp.z);
+      this.goodsBoxGroup.add(bx);
+    }, this);
+
+    // Angled, crisscrossed playable boxes on top leaving intentional claw-hook gaps!
+    var angledBoxes = [
+      { x: 0.31, y: 1.11, z: 0.28, rx: 0.16, ry: -0.55, rz: 0.24, v: 1 },
+      { x: 0.32, y: 1.13, z: 0.02, rx: -0.18, ry: 0.42, rz: -0.22, v: 0 },
+      { x: 0.18, y: 1.13, z: -0.10, rx: 0.22, ry: 0.65, rz: 0.14, v: 2 },
+      { x: -0.04, y: 1.12, z: -0.12, rx: -0.14, ry: -0.48, rz: 0.26, v: 1 },
+      { x: -0.26, y: 1.11, z: -0.12, rx: 0.18, ry: 0.36, rz: -0.20, v: 0 },
+      { x: 0.30, y: 1.21, z: -0.16, rx: -0.22, ry: -0.32, rz: 0.18, v: 0 },
+      // HERO TARGET BOX directly under the Gold JS Claw (angled cleanly for 3-prong edge grip!)
+      { x: 0.13, y: 1.13, z: 0.14, rx: 0.20, ry: -0.32, rz: 0.24, v: 0 }
+    ];
+    angledBoxes.forEach(function (sp) {
+      var ab = createPrizeBox(this.textures.boxes, sp.v, 0.170, 0.068, 0.104);
+      ab.position.set(sp.x, sp.y, sp.z);
+      ab.rotation.set(sp.rx, sp.ry, sp.rz);
+      this.goodsBoxGroup.add(ab);
+    }, this);
+    this.goodsBoxGroup.visible = false;
+    this.displayRoot.add(this.goodsBoxGroup);
+
+    // Emerald Contact Grip Guide Ring around Hero Box
+    this.boxGripGuideGroup = new THREE.Group();
+    var boxRingMat = new THREE.MeshStandardMaterial({
+      color: 0x0f766e,
+      emissive: 0x10b981,
+      emissiveIntensity: 0.9,
+      transparent: true,
+      opacity: 0.85
+    });
+    var boxRing = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.0045, 10, 42), boxRingMat);
+    boxRing.rotation.x = Math.PI / 2;
+    boxRing.position.set(0.13, 1.135, 0.14);
+    this.boxGripGuideGroup.add(boxRing);
+    this.boxGripGuideGroup.visible = false;
+    this.displayRoot.add(this.boxGripGuideGroup);
+
+    // --- 4. BIG BAGS ("Make sure có thể grab được cả túi" — jumbo 5-pack noodles/snacks!) ---
+    this.goodsBigBagGroup = new THREE.Group();
+    // Neat facing base & rear stacked jumbo 5-packs (echoing bigbag_shin_red.jpg & bigbag_shin_mix.jpg!)
+    var bigBagBase = [
+      // Lower facing row on right deck
+      { x: 0.10, y: 1.044, z: 0.34, ry: 0.04, v: 0 },
+      { x: 0.31, y: 1.044, z: 0.34, ry: -0.06, v: 1 },
+      { x: 0.32, y: 1.044, z: 0.14, ry: -0.12, v: 0 },
+      // Rear stacked wall (2–3 tiers high, facing front glass)
+      { x: -0.32, y: 1.044, z: -0.32, ry: 0.08, v: 0 },
+      { x: -0.11, y: 1.044, z: -0.32, ry: 0.02, v: 2 },
+      { x: 0.11, y: 1.044, z: -0.32, ry: -0.02, v: 0 },
+      { x: 0.32, y: 1.044, z: -0.32, ry: -0.08, v: 1 },
+      { x: -0.30, y: 1.174, z: -0.32, ry: 0.06, v: 1 },
+      { x: -0.09, y: 1.174, z: -0.32, ry: 0.0, v: 0 },
+      { x: 0.12, y: 1.174, z: -0.32, ry: -0.04, v: 2 },
+      { x: 0.32, y: 1.174, z: -0.32, ry: -0.08, v: 0 },
+      { x: 0.02, y: 1.304, z: -0.32, ry: 0.0, v: 0 },
+      { x: 0.24, y: 1.304, z: -0.32, ry: -0.06, v: 1 },
+      // Playable angled packs across mid deck
+      { x: -0.26, y: 1.06, z: -0.12, rx: -0.18, ry: 0.22, rz: 0.08, v: 2 },
+      { x: -0.04, y: 1.08, z: -0.11, rx: -0.15, ry: -0.18, rz: -0.10, v: 1 },
+      { x: 0.22, y: 1.14, z: -0.11, rx: -0.20, ry: -0.28, rz: 0.12, v: 0 },
+      { x: 0.33, y: 1.20, z: 0.04, rx: -0.22, ry: -0.40, rz: -0.12, v: 1 },
+      // HERO JUMBO 5-PACK directly under the wide-opened Gold JS Claw!
+      { x: 0.14, y: 1.125, z: 0.15, rx: -0.10, ry: -0.24, rz: 0.06, v: 0 }
+    ];
+    bigBagBase.forEach(function (sp) {
+      var pack = createBigBagPack(this.textures.bigBags, sp.v, 1.0);
+      pack.position.set(sp.x, sp.y, sp.z);
+      pack.rotation.set(sp.rx || 0, sp.ry || 0, sp.rz || 0);
+      this.goodsBigBagGroup.add(pack);
+    }, this);
+    this.goodsBigBagGroup.visible = false;
+    this.displayRoot.add(this.goodsBigBagGroup);
+
+    // Emerald Full-Span Grab Halo Ring around Hero Big Bag
+    this.bigBagSpanGuideGroup = new THREE.Group();
+    var bagRingMat = new THREE.MeshStandardMaterial({
+      color: 0x0f766e,
+      emissive: 0x10b981,
+      emissiveIntensity: 0.9,
+      transparent: true,
+      opacity: 0.85
+    });
+    var bagRing = new THREE.Mesh(new THREE.TorusGeometry(0.116, 0.005, 10, 44), bagRingMat);
+    bagRing.rotation.x = Math.PI / 2;
+    bagRing.position.set(0.14, 1.135, 0.15);
+    this.bigBagSpanGuideGroup.add(bagRing);
+    this.bigBagSpanGuideGroup.visible = false;
+    this.displayRoot.add(this.bigBagSpanGuideGroup);
   };
 
   CatcherScene.prototype._applyChuteGap = function () {
@@ -2335,11 +2857,21 @@
   // --------------------------------------------------------------------------
   CatcherScene.prototype._syncSceneVisibility = function () {
     var isSnack = (this.mode === 'lab' && this.labPreset === 'snack');
+    var isSopOther = (this.mode === 'sop' && this.sopGoodsType !== 'plush');
 
     // Overlays
     this.techOverlayGroup.visible = (this.mode === 'technique');
-    this.sopOverlayGroup.visible = (this.mode === 'sop');
+    this.sopOverlayGroup.visible = (this.mode === 'sop' && !isSopOther);
     this.labOverlayGroup.visible = (this.mode === 'lab');
+
+    // Always hide extra Tab-02 goods showcases unless actively selected in Tab 02!
+    if (this.goodsSnackGroup) this.goodsSnackGroup.visible = (isSopOther && this.sopGoodsType === 'snack');
+    if (this.goodsDrinkGroup) this.goodsDrinkGroup.visible = (isSopOther && this.sopGoodsType === 'drink');
+    if (this.drinkBackstopGroup) this.drinkBackstopGroup.visible = (isSopOther && this.sopGoodsType === 'drink');
+    if (this.goodsBoxGroup) this.goodsBoxGroup.visible = (isSopOther && this.sopGoodsType === 'box');
+    if (this.boxGripGuideGroup) this.boxGripGuideGroup.visible = (isSopOther && this.sopGoodsType === 'box');
+    if (this.goodsBigBagGroup) this.goodsBigBagGroup.visible = (isSopOther && this.sopGoodsType === 'bigbag');
+    if (this.bigBagSpanGuideGroup) this.bigBagSpanGuideGroup.visible = (isSopOther && this.sopGoodsType === 'bigbag');
 
     if (this.mode === 'technique') {
       // Full plush display + hero prize ready for 2-stage animation (cardboard riser completely hidden inside plush pile!)
@@ -2362,41 +2894,81 @@
       this.arcStage3Figure.visible = !isSkillDemo;
       this.arcStage3Doll.visible = isSkillDemo;
     } else if (this.mode === 'sop') {
-      // Progressive 7-Step SOP assembly!
-      // Step 2 & 3 reveal the back-center cardboard stock-saver box; from Step 4+ outer plushies seal it completely out of sight!
-      var s = this.sopStep;
-      this.defaultDeckGroup.visible = true;
-      this.fillerPlushGroup.visible = (s === 2 || s === 3);
-      this.fillerSnackGroup.visible = false;
-      this.baseLayerGroup.visible = (s >= 3);
-      this.perimeterGroup.visible = (s >= 4);
-      this.chuteEdgeGroup.visible = (s >= 5);
-      this.barrierGroup.visible = (s >= 6);
-      this.cornerSlopeGroup.visible = (s >= 7);
-      this.snackPileGroup.visible = false;
-      this.activePrizeAnchor.visible = false;
+      if (isSopOther) {
+        // Dedicated 3D showcase for Snack / Drink / Box / Big Bag!
+        this.defaultDeckGroup.visible = true;
+        this.fillerPlushGroup.visible = false;
+        this.fillerSnackGroup.visible = false;
+        this.baseLayerGroup.visible = false;
+        this.perimeterGroup.visible = false;
+        this.chuteEdgeGroup.visible = false;
+        this.cornerSlopeGroup.visible = false;
+        this.snackPileGroup.visible = false;
+        this.barrierGroup.visible = true;
+        this.activePrizeAnchor.visible = false;
 
-      this.tossGapHighlight.visible = (s === 5);
-      this.step6RulerGroup.visible = (s === 6);
-      this.slopeArrowGroup.visible = (s === 7);
-
-      // Position claw gracefully depending on SOP step
-      if (s === 1) {
-        this.clawState.gx = 0.04;
-        this.clawState.gz = 0.16;
-        this.clawState.cordLen = 0.14;
+        // Position Gold JS Claw thoughtfully to demonstrate each product's special rule!
         this.clawState.swingX = 0;
         this.clawState.swingZ = 0;
-        this.clawState.open = 0.65;
+        if (this.sopGoodsType === 'snack') {
+          this.clawState.gx = 0.08;
+          this.clawState.gz = 0.14;
+          this.clawState.cordLen = 0.07;
+          this.clawState.open = 0.72;
+        } else if (this.sopGoodsType === 'drink') {
+          this.clawState.gx = 0.12;
+          this.clawState.gz = 0.14;
+          this.clawState.cordLen = 0.07;
+          this.clawState.open = 0.62;
+        } else if (this.sopGoodsType === 'box') {
+          this.clawState.gx = 0.13;
+          this.clawState.gz = 0.14;
+          this.clawState.cordLen = 0.198;
+          this.clawState.open = 0.34;
+        } else if (this.sopGoodsType === 'bigbag') {
+          this.clawState.gx = 0.14;
+          this.clawState.gz = 0.15;
+          this.clawState.cordLen = 0.184;
+          this.clawState.open = 0.72;
+        }
+        this._updateClawVisuals();
       } else {
-        this.clawState.gx = 0.24;
-        this.clawState.gz = -0.18;
-        this.clawState.cordLen = 0.04;
-        this.clawState.swingX = 0;
-        this.clawState.swingZ = 0;
-        this.clawState.open = 0.45;
+        // Progressive 7-Step Plush SOP assembly!
+        // Step 2 & 3 reveal the back-center cardboard stock-saver box; from Step 4+ outer plushies seal it completely out of sight!
+        var s = this.sopStep;
+        this.defaultDeckGroup.visible = true;
+        this.fillerPlushGroup.visible = (s === 2 || s === 3);
+        this.fillerSnackGroup.visible = false;
+        this.baseLayerGroup.visible = (s >= 3);
+        this.perimeterGroup.visible = (s >= 4);
+        this.chuteEdgeGroup.visible = (s >= 5);
+        this.barrierGroup.visible = (s >= 6);
+        this.cornerSlopeGroup.visible = (s >= 7);
+        this.snackPileGroup.visible = false;
+        this.activePrizeAnchor.visible = false;
+
+        this.tossGapHighlight.visible = (s === 5);
+        this.step6RulerGroup.visible = (s === 6);
+        this.slopeArrowGroup.visible = (s === 7);
+
+        // Position claw gracefully depending on SOP step
+        if (s === 1) {
+          this.clawState.gx = 0.04;
+          this.clawState.gz = 0.16;
+          this.clawState.cordLen = 0.14;
+          this.clawState.swingX = 0;
+          this.clawState.swingZ = 0;
+          this.clawState.open = 0.65;
+        } else {
+          this.clawState.gx = 0.24;
+          this.clawState.gz = -0.18;
+          this.clawState.cordLen = 0.04;
+          this.clawState.swingX = 0;
+          this.clawState.swingZ = 0;
+          this.clawState.open = 0.45;
+        }
+        this._updateClawVisuals();
       }
-      this._updateClawVisuals();
     } else if (this.mode === 'lab') {
       this.defaultDeckGroup.visible = !isSnack;
       this.fillerPlushGroup.visible = false;
@@ -2848,6 +3420,12 @@
         if (this.labVoltMode === 'figure') v.set(0.26, 1.56, 0.04);
         else v.set(-0.08, 1.58, 0.20);
         break;
+      // 5 Goods Display Anchors
+      case 'snackMound': v.set(0.18, 1.44, -0.06); break;
+      case 'drinkFlat':  v.set(0.16, 1.24, 0.22); break;
+      case 'drinkStop':  v.set(0.02, 1.38, -0.34); break;
+      case 'boxGrip':    v.set(0.13, 1.27, 0.14); break;
+      case 'bigBagWrap': v.set(0.14, 1.31, 0.15); break;
       default:
         v.set(0, 1.3, 0);
     }
@@ -2892,11 +3470,13 @@
   // Camera Presets & Smooth Lerping
   // --------------------------------------------------------------------------
   var CAMERA_PRESETS = {
-    default: { pos: [1.56, 1.82, 2.16], target: [0.0, 1.18, 0.0] },
-    front:   { pos: [0.0, 1.38, 2.38],  target: [0.0, 1.15, 0.0] },
-    side:    { pos: [2.05, 1.36, 0.32], target: [0.0, 1.24, 0.08] },
-    top:     { pos: [-0.04, 2.48, 0.56], target: [-0.04, 1.02, 0.04] },
-    claw:    { pos: [0.46, 1.62, 0.92], target: [0.06, 1.44, 0.14] }
+    default:     { pos: [1.56, 1.82, 2.16], target: [0.0, 1.18, 0.0] },
+    front:       { pos: [0.0, 1.38, 2.38],  target: [0.0, 1.15, 0.0] },
+    side:        { pos: [2.05, 1.36, 0.32], target: [0.0, 1.24, 0.08] },
+    top:         { pos: [-0.04, 2.48, 0.56], target: [-0.04, 1.02, 0.04] },
+    claw:        { pos: [0.46, 1.62, 0.92], target: [0.06, 1.44, 0.14] },
+    drinkSide:   { pos: [1.44, 1.62, 1.62], target: [0.02, 1.18, -0.08] },
+    goodsDetail: { pos: [0.68, 1.52, 1.08], target: [0.12, 1.21, 0.12] }
   };
 
   CatcherScene.prototype.setCameraPreset = function (name, instant) {
@@ -2960,7 +3540,37 @@
     this.techPlaying = true;
   };
 
-  // Tab 2 SOP Controls
+  // Tab 2 SOP & 5-Goods Display Controls
+  CatcherScene.prototype.setSopGoodsType = function (type) {
+    if (this.popAnim) {
+      this.popAnim.group.position.y = 0;
+      this.popAnim = null;
+    }
+    this.sopGoodsType = type || 'plush';
+
+    // Auto-select authentic JS rubber tip sleeves for each goods category
+    if (this.sopGoodsType === 'snack' || this.sopGoodsType === 'bigbag') {
+      this.setRubberSleeve('white');
+    } else if (this.sopGoodsType === 'drink' || this.sopGoodsType === 'box') {
+      this.setRubberSleeve('black');
+    }
+
+    this._syncSceneVisibility();
+
+    // Smooth vertical drop-in reveal for the selected non-plush goods group
+    var grpMap = {
+      snack: this.goodsSnackGroup,
+      drink: this.goodsDrinkGroup,
+      box: this.goodsBoxGroup,
+      bigbag: this.goodsBigBagGroup
+    };
+    var g = grpMap[this.sopGoodsType];
+    if (g) {
+      g.position.y = 0.18;
+      this.popAnim = { group: g, t: 0, dur: 0.45 };
+    }
+  };
+
   CatcherScene.prototype.setSopStep = function (step) {
     if (this.popAnim) {
       this.popAnim.group.position.y = 0;
@@ -3098,10 +3708,24 @@
       if (self.mode === 'technique') {
         self._updateTechniqueAnimation(dt);
       } else if (self.mode === 'sop') {
-        if (self.sopStep === 1) {
+        if (self.sopGoodsType === 'plush' && self.sopStep === 1) {
           // Gentle demo breathing of JS claw prongs on Step 1
           self.clawState.open = 0.45 + Math.sin(self.elapsed * 2.2) * 0.35;
           self.clawState.swingZ = Math.sin(self.elapsed * 1.4) * 0.08;
+          self._updateClawVisuals();
+        } else if (self.sopGoodsType === 'box') {
+          // Live 3-prong edge grip-check breathing on angled Hero Box!
+          var bPulse = 0.5 + 0.5 * Math.sin(self.elapsed * 2.1);
+          self.clawState.open = lerp(0.26, 0.58, bPulse);
+          self.clawState.cordLen = lerp(0.204, 0.192, bPulse);
+          self.clawState.swingZ = 0;
+          self._updateClawVisuals();
+        } else if (self.sopGoodsType === 'bigbag') {
+          // Live wide-spread full-pack grab-check breathing on Hero Jumbo 5-Pack!
+          var gPulse = 0.5 + 0.5 * Math.sin(self.elapsed * 1.9);
+          self.clawState.open = lerp(0.42, 0.90, gPulse);
+          self.clawState.cordLen = lerp(0.192, 0.172, gPulse);
+          self.clawState.swingZ = 0;
           self._updateClawVisuals();
         }
       } else if (self.mode === 'lab') {
