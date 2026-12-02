@@ -1,9 +1,13 @@
 """
 Build Bilingual (Vietnamese - English) OJT Report for Taiwan Catcher (KingKong Arcade)
 Output: Taiwan_Catcher_OJT_Report_Bilingual.docx
+
+Self-contained: uses repo-local photos under web3d/assets/ and web3d/assets/demos/.
 """
 
+import io
 import os
+from PIL import Image
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -12,30 +16,42 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn, nsdecls
 
 # ---------------------------------------------------------------------------
-# Paths
+# Paths (100% repo-local, self-contained)
 # ---------------------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DOCX = os.path.join(BASE_DIR, "Taiwan_Catcher_OJT_Report_Bilingual.docx")
+FALLBACK_PREVIEW_DOCX = (
+    r"C:\Users\duyng\.gemini\antigravity\brain\a15564d6-022f-4213-960e-06dfaab106da"
+    r"\scratch\Taiwan_Catcher_OJT_Report_Bilingual_preview.docx"
+)
 
-UPLOAD_DIR = r"C:\Users\duyng\.gemini\antigravity\brain\a15564d6-022f-4213-960e-06dfaab106da\.user_uploaded"
-IMG_CABINET = os.path.join(UPLOAD_DIR, "media_1796100181627_f2054da7.jpg")
-IMG_CLAW_BLACK = os.path.join(UPLOAD_DIR, "media_1796100249606_a37805ca.jpg")
-IMG_GANTRY = os.path.join(UPLOAD_DIR, "media_1796100264699_3a9b0b4f.jpg")
-IMG_CLAW_WHITE_SNACK = os.path.join(UPLOAD_DIR, "media_1796100276301_01924865.jpg")
+ASSETS_DIR = os.path.join(BASE_DIR, "web3d", "assets")
+DEMOS_DIR = os.path.join(ASSETS_DIR, "demos")
+
+IMG_CABINET = os.path.join(ASSETS_DIR, "cabinet_real.jpg")
+IMG_GANTRY = os.path.join(ASSETS_DIR, "gantry_real.jpg")
+IMG_CLAW_BLACK = os.path.join(ASSETS_DIR, "claw_black_real.jpg")
+IMG_CLAW_WHITE_SNACK = os.path.join(ASSETS_DIR, "claw_white_snack_real.jpg")
+
+IMG_DEMO_PLUSH = os.path.join(DEMOS_DIR, "plush_kawaii.jpg")
+IMG_DEMO_SNACK = os.path.join(DEMOS_DIR, "snack_calbee.jpg")
+IMG_DEMO_DRINK = os.path.join(DEMOS_DIR, "drink_tea.jpg")
+IMG_DEMO_BOX = os.path.join(DEMOS_DIR, "box_cookies.jpg")
+IMG_DEMO_BIGBAG = os.path.join(DEMOS_DIR, "bigbag_shin_red.jpg")
 
 # ---------------------------------------------------------------------------
-# Brand Palette (KingKong Arcade Inspired)
+# Brand Palette (KingKong Arcade)
 # ---------------------------------------------------------------------------
 HEX_DARK = "1E242B"        # Deep charcoal header / headings
 HEX_GOLD = "E5A000"        # KingKong Arcade gold accent
 HEX_GOLD_DARK = "B87D00"   # Deep amber for labels
-HEX_GOLD_BG = "FFF9E6"     # Soft warm yellow callout tint
+HEX_GOLD_BG = "FFF9E6"     # Soft warm yellow highlight
 HEX_ROW_ALT = "F6F8FA"     # Subtle alternating row gray
 HEX_BORDER = "D8DEE6"      # Crisp table border gray
-HEX_PLACEHOLDER_BG = "F9FAFB"
-HEX_PLACEHOLDER_BD = "9AA5B1"
 HEX_WARN_BG = "FDF2F2"     # Soft red warning tint
 HEX_WARN_BD = "C53030"     # Alert red accent
+HEX_OK_BG = "F0FDF4"       # Soft green DO tint
+HEX_OK_BD = "15803D"       # Deep green DO accent
 HEX_TIP_BG = "EEF6FF"      # Soft blue info tint
 HEX_TIP_BD = "2B6CB0"      # Info blue accent
 
@@ -43,11 +59,51 @@ RGB_DARK = RGBColor(0x1E, 0x24, 0x2B)
 RGB_BODY = RGBColor(0x2D, 0x37, 0x48)
 RGB_MUTED = RGBColor(0x5A, 0x67, 0x77)
 RGB_GOLD_DARK = RGBColor(0xB8, 0x7D, 0x00)
+RGB_GOLD_BRIGHT = RGBColor(0xFF, 0xC9, 0x33)
 RGB_WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 RGB_WARN = RGBColor(0xB9, 0x1C, 0x1C)
+RGB_OK = RGBColor(0x16, 0x65, 0x34)
 RGB_TIP = RGBColor(0x1E, 0x4E, 0x8C)
 
 FONT_NAME = "Segoe UI"
+CONTENT_WIDTH = 7.20  # Letter 8.5 - 2*0.65 margins = 7.20 inches
+
+
+# ---------------------------------------------------------------------------
+# Image Cropping Helper (in-memory BytesIO, never modifies source files)
+# ---------------------------------------------------------------------------
+def crop_image_stream(path, target_ratio, y_anchor=0.5, max_width_px=1000):
+    """
+    Crop an image to target_ratio (width / height) anchored vertically by y_anchor
+    (0.0 = top, 0.5 = center, 1.0 = bottom) and return an in-memory JPEG BytesIO.
+    """
+    with Image.open(path) as im:
+        im = im.convert("RGB")
+        w, h = im.size
+        cur_ratio = w / h
+        if cur_ratio > target_ratio:
+            # Too wide -> trim left/right symmetrically
+            new_w = int(round(h * target_ratio))
+            x0 = max(0, (w - new_w) // 2)
+            box = (x0, 0, x0 + new_w, h)
+        else:
+            # Too tall -> trim top/bottom using y_anchor
+            new_h = int(round(w / target_ratio))
+            slack = max(0, h - new_h)
+            y0 = int(round(slack * y_anchor))
+            y0 = max(0, min(slack, y0))
+            box = (0, y0, w, y0 + new_h)
+        cropped = im.crop(box)
+        if cropped.width > max_width_px:
+            scale = max_width_px / cropped.width
+            cropped = cropped.resize(
+                (max_width_px, int(round(cropped.height * scale))),
+                Image.Resampling.LANCZOS,
+            )
+        buf = io.BytesIO()
+        cropped.save(buf, format="JPEG", quality=92, optimize=True)
+        buf.seek(0)
+        return buf
 
 
 # ---------------------------------------------------------------------------
@@ -61,7 +117,7 @@ def set_cell_shading(cell, fill_hex):
     tcPr.append(shd)
 
 
-def set_cell_margins(cell, top=100, bottom=100, left=140, right=140):
+def set_cell_margins(cell, top=80, bottom=80, left=120, right=120):
     """Margins in dxa (1 pt = 20 dxa)."""
     tcPr = cell._tc.get_or_add_tcPr()
     for old in tcPr.findall(qn("w:tcMar")):
@@ -113,7 +169,7 @@ def set_table_fixed_layout(table, total_width_inches, col_widths_inches):
     for old in tblPr.findall(qn("w:tblW")):
         tblPr.remove(old)
     tblW = OxmlElement("w:tblW")
-    tblW.set(qn("w:w"), str(int(total_width_inches * 1440)))
+    tblW.set(qn("w:w"), str(int(round(total_width_inches * 1440))))
     tblW.set(qn("w:type"), "dxa")
     tblPr.append(tblW)
 
@@ -123,13 +179,12 @@ def set_table_fixed_layout(table, total_width_inches, col_widths_inches):
     layout.set(qn("w:type"), "fixed")
     tblPr.append(layout)
 
-    # Set tblGrid explicitly
     for old in table._tbl.findall(qn("w:tblGrid")):
         table._tbl.remove(old)
     tblGrid = OxmlElement("w:tblGrid")
     for w in col_widths_inches:
         gc = OxmlElement("w:gridCol")
-        gc.set(qn("w:w"), str(int(w * 1440)))
+        gc.set(qn("w:w"), str(int(round(w * 1440))))
         tblGrid.append(gc)
     tblPr.addnext(tblGrid)
 
@@ -140,7 +195,7 @@ def set_table_fixed_layout(table, total_width_inches, col_widths_inches):
             for old in tcPr.findall(qn("w:tcW")):
                 tcPr.remove(old)
             tcW = OxmlElement("w:tcW")
-            tcW.set(qn("w:w"), str(int(w * 1440)))
+            tcW.set(qn("w:w"), str(int(round(w * 1440))))
             tcW.set(qn("w:type"), "dxa")
             tcPr.append(tcW)
 
@@ -157,60 +212,41 @@ def set_row_header(row):
         trPr.append(OxmlElement("w:tblHeader"))
 
 
+def add_run(p, text, size=9.0, bold=False, italic=False, color=RGB_BODY):
+    r = p.add_run(text)
+    r.font.name = FONT_NAME
+    r.font.size = Pt(size)
+    r.bold = bold
+    r.italic = italic
+    r.font.color.rgb = color
+    return r
+
+
 def add_page_number_field(paragraph):
-    run = paragraph.add_run("Trang / Page ")
-    run.font.name = FONT_NAME
-    run.font.size = Pt(8.5)
-    run.font.color.rgb = RGB_MUTED
-
+    add_run(paragraph, "Trang / Page ", size=8.2, color=RGB_MUTED)
     for field_name, sep in [("PAGE", " / "), ("NUMPAGES", "")]:
-        r_begin = paragraph.add_run()
-        r_begin.font.name = FONT_NAME
-        r_begin.font.size = Pt(8.5)
-        r_begin.font.color.rgb = RGB_MUTED
-        fld1 = OxmlElement("w:fldChar")
-        fld1.set(qn("w:fldCharType"), "begin")
-        r_begin._r.append(fld1)
-
-        r_instr = paragraph.add_run()
-        r_instr.font.name = FONT_NAME
-        r_instr.font.size = Pt(8.5)
-        r_instr.font.color.rgb = RGB_MUTED
-        instr = OxmlElement("w:instrText")
-        instr.set(qn("xml:space"), "preserve")
-        instr.text = f" {field_name} "
-        r_instr._r.append(instr)
-
-        r_end = paragraph.add_run()
-        r_end.font.name = FONT_NAME
-        r_end.font.size = Pt(8.5)
-        r_end.font.color.rgb = RGB_MUTED
-        fld2 = OxmlElement("w:fldChar")
-        fld2.set(qn("w:fldCharType"), "end")
-        r_end._r.append(fld2)
-
+        for fld_type, text in [("begin", None), (None, f" {field_name} "), ("end", None)]:
+            r = paragraph.add_run()
+            r.font.name = FONT_NAME
+            r.font.size = Pt(8.2)
+            r.font.color.rgb = RGB_MUTED
+            if fld_type:
+                el = OxmlElement("w:fldChar")
+                el.set(qn("w:fldCharType"), fld_type)
+                r._r.append(el)
+            else:
+                el = OxmlElement("w:instrText")
+                el.set(qn("xml:space"), "preserve")
+                el.text = text
+                r._r.append(el)
         if sep:
-            r_sep = paragraph.add_run(sep)
-            r_sep.font.name = FONT_NAME
-            r_sep.font.size = Pt(8.5)
-            r_sep.font.color.rgb = RGB_MUTED
+            add_run(paragraph, sep, size=8.2, color=RGB_MUTED)
 
 
 # ---------------------------------------------------------------------------
-# Styled Document Building Blocks
+# Styled Building Blocks
 # ---------------------------------------------------------------------------
-CONTENT_WIDTH = 7.1  # Letter 8.5 - 2*0.7 margins = 7.1 inches
-
-
-def add_spacer(doc, pts=6):
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(0)
-    p.paragraph_format.space_after = Pt(pts)
-    p.paragraph_format.line_spacing = 1.0
-    return p
-
-
-def add_tiny_spacer(doc, pts=3):
+def add_spacer(doc, pts=5):
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(0)
     p.paragraph_format.space_after = Pt(pts)
@@ -220,161 +256,78 @@ def add_tiny_spacer(doc, pts=3):
     return p
 
 
-def add_section_header(doc, num_str, title_vi, title_en):
-    """Distinct dark-badge + gold-underline bilingual section header."""
+def add_section_header(doc, num_str, title_vi, title_en, space_after=5):
+    """Dark badge + gold-underlined bilingual section header."""
     tbl = doc.add_table(rows=1, cols=2)
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders_none(tbl)
-    set_table_fixed_layout(tbl, CONTENT_WIDTH, [0.55, CONTENT_WIDTH - 0.55])
-
-    c0, c1 = tbl.rows[0].cells
+    set_table_fixed_layout(tbl, CONTENT_WIDTH, [0.52, CONTENT_WIDTH - 0.52])
     set_row_cant_split(tbl.rows[0])
 
-    # Left dark badge with gold number
+    c0, c1 = tbl.rows[0].cells
     set_cell_shading(c0, HEX_DARK)
-    set_cell_margins(c0, top=90, bottom=90, left=60, right=60)
+    set_cell_margins(c0, top=70, bottom=70, left=50, right=50)
     c0.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
     p0 = c0.paragraphs[0]
     p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p0.paragraph_format.space_before = Pt(0)
     p0.paragraph_format.space_after = Pt(0)
     p0.paragraph_format.keep_with_next = True
-    r0 = p0.add_run(num_str)
-    r0.bold = True
-    r0.font.name = FONT_NAME
-    r0.font.size = Pt(13)
-    r0.font.color.rgb = RGBColor(0xFF, 0xC9, 0x33)
+    add_run(p0, num_str, size=12.5, bold=True, color=RGB_GOLD_BRIGHT)
 
-    # Right title cell with gold bottom border
     set_cell_shading(c1, "FBFBFD")
-    set_cell_margins(c1, top=70, bottom=70, left=140, right=100)
+    set_cell_margins(c1, top=55, bottom=55, left=130, right=90)
     set_cell_borders(c1, bottom={"val": "single", "sz": "16", "color": HEX_GOLD})
     c1.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+
     p1 = c1.paragraphs[0]
     p1.paragraph_format.space_before = Pt(0)
     p1.paragraph_format.space_after = Pt(1)
     p1.paragraph_format.keep_with_next = True
-    r_vi = p1.add_run(title_vi)
-    r_vi.bold = True
-    r_vi.font.name = FONT_NAME
-    r_vi.font.size = Pt(12.5)
-    r_vi.font.color.rgb = RGB_DARK
+    add_run(p1, title_vi, size=11.8, bold=True, color=RGB_DARK)
 
     p2 = c1.add_paragraph()
     p2.paragraph_format.space_before = Pt(0)
     p2.paragraph_format.space_after = Pt(0)
     p2.paragraph_format.keep_with_next = True
-    r_en = p2.add_run(title_en)
-    r_en.italic = True
-    r_en.font.name = FONT_NAME
-    r_en.font.size = Pt(9.5)
-    r_en.font.color.rgb = RGB_MUTED
+    add_run(p2, title_en, size=8.8, italic=True, color=RGB_MUTED)
 
-    add_spacer(doc, 6)
+    if space_after:
+        add_spacer(doc, space_after)
 
 
-def add_subheading(doc, title_vi, title_en):
+def add_subheading(doc, title_vi, title_en=None, space_before=6, space_after=3, page_break=False):
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(8)
-    p.paragraph_format.space_after = Pt(3)
+    p.paragraph_format.space_before = Pt(0 if page_break else space_before)
+    p.paragraph_format.space_after = Pt(space_after)
     p.paragraph_format.keep_with_next = True
-    r1 = p.add_run(title_vi)
-    r1.bold = True
-    r1.font.name = FONT_NAME
-    r1.font.size = Pt(10.5)
-    r1.font.color.rgb = RGB_DARK
+    if page_break:
+        p.paragraph_format.page_break_before = True
+    add_run(p, title_vi, size=10.2, bold=True, color=RGB_DARK)
     if title_en:
-        r2 = p.add_run(f"  |  {title_en}")
-        r2.bold = True
-        r2.font.name = FONT_NAME
-        r2.font.size = Pt(9.5)
-        r2.font.color.rgb = RGB_GOLD_DARK
+        add_run(p, f"  |  {title_en}", size=9.2, bold=True, color=RGB_GOLD_DARK)
     return p
 
 
-def add_bilingual_para(doc, vi_text, en_text, lead_vi=None, lead_en=None, space_after=5):
-    """Stacked Vietnamese (crisp dark) + English (clean muted italic) paragraph."""
+def add_bilingual_para(doc, vi_text, en_text, space_after=5, size_vi=9.2, size_en=8.4):
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(0)
     p.paragraph_format.space_after = Pt(space_after)
-    p.paragraph_format.line_spacing = 1.15
-
-    if lead_vi:
-        rl = p.add_run(lead_vi)
-        rl.bold = True
-        rl.font.name = FONT_NAME
-        rl.font.size = Pt(9.8)
-        rl.font.color.rgb = RGB_DARK
-    rv = p.add_run(vi_text)
-    rv.font.name = FONT_NAME
-    rv.font.size = Pt(9.8)
-    rv.font.color.rgb = RGB_BODY
-
+    p.paragraph_format.line_spacing = 1.13
+    add_run(p, vi_text, size=size_vi, color=RGB_BODY)
     if en_text:
         p.add_run("\n")
-        if lead_en:
-            rle = p.add_run(lead_en)
-            rle.bold = True
-            rle.italic = True
-            rle.font.name = FONT_NAME
-            rle.font.size = Pt(9.0)
-            rle.font.color.rgb = RGB_MUTED
-        re_ = p.add_run(en_text)
-        re_.italic = True
-        re_.font.name = FONT_NAME
-        re_.font.size = Pt(9.0)
-        re_.font.color.rgb = RGB_MUTED
+        add_run(p, en_text, size=size_en, italic=True, color=RGB_MUTED)
     return p
 
 
-def add_bilingual_bullet(doc, lead_vi, vi_text, lead_en, en_text, space_after=4):
-    p = doc.add_paragraph()
-    p.paragraph_format.left_indent = Inches(0.22)
-    p.paragraph_format.first_line_indent = Inches(-0.14)
-    p.paragraph_format.space_before = Pt(0)
-    p.paragraph_format.space_after = Pt(space_after)
-    p.paragraph_format.line_spacing = 1.15
-
-    rb = p.add_run("▸ ")
-    rb.bold = True
-    rb.font.name = FONT_NAME
-    rb.font.size = Pt(9.5)
-    rb.font.color.rgb = RGB_GOLD_DARK
-
-    if lead_vi:
-        rl = p.add_run(lead_vi)
-        rl.bold = True
-        rl.font.name = FONT_NAME
-        rl.font.size = Pt(9.6)
-        rl.font.color.rgb = RGB_DARK
-    rv = p.add_run(vi_text)
-    rv.font.name = FONT_NAME
-    rv.font.size = Pt(9.6)
-    rv.font.color.rgb = RGB_BODY
-
-    if en_text:
-        p.add_run("\n")
-        if lead_en:
-            rle = p.add_run(lead_en)
-            rle.bold = True
-            rle.italic = True
-            rle.font.name = FONT_NAME
-            rle.font.size = Pt(8.8)
-            rle.font.color.rgb = RGB_MUTED
-        re_ = p.add_run(en_text)
-        re_.italic = True
-        re_.font.name = FONT_NAME
-        re_.font.size = Pt(8.8)
-        re_.font.color.rgb = RGB_MUTED
-    return p
-
-
-def add_callout_box(doc, title_vi, title_en, body_vi, body_en, style="gold", compact=False):
-    """Shaded callout card with thick left accent bar."""
+def add_callout_box(doc, title_vi, title_en, body_vi, body_en, style="gold", space_after=5, compact=False):
     if style == "warn":
         bg, bd, title_rgb = HEX_WARN_BG, HEX_WARN_BD, RGB_WARN
     elif style == "tip":
         bg, bd, title_rgb = HEX_TIP_BG, HEX_TIP_BD, RGB_TIP
+    elif style == "ok":
+        bg, bd, title_rgb = HEX_OK_BG, HEX_OK_BD, RGB_OK
     else:
         bg, bd, title_rgb = HEX_GOLD_BG, HEX_GOLD, RGB_GOLD_DARK
 
@@ -386,8 +339,8 @@ def add_callout_box(doc, title_vi, title_en, body_vi, body_en, style="gold", com
 
     cell = tbl.rows[0].cells[0]
     set_cell_shading(cell, bg)
-    vpad = 65 if compact else 110
-    set_cell_margins(cell, top=vpad, bottom=vpad, left=160 if compact else 180, right=140 if compact else 160)
+    vpad = 45 if compact else 65
+    set_cell_margins(cell, top=vpad, bottom=vpad, left=130 if compact else 145, right=115 if compact else 125)
     set_cell_borders(
         cell,
         left={"val": "single", "sz": "24", "color": bd},
@@ -398,99 +351,49 @@ def add_callout_box(doc, title_vi, title_en, body_vi, body_en, style="gold", com
 
     p = cell.paragraphs[0]
     p.paragraph_format.space_before = Pt(0)
-    p.paragraph_format.space_after = Pt(2 if compact else 3)
-    p.paragraph_format.line_spacing = 1.08 if compact else 1.15
-    rt = p.add_run(title_vi)
-    rt.bold = True
-    rt.font.name = FONT_NAME
-    rt.font.size = Pt(9.0 if compact else 9.8)
-    rt.font.color.rgb = title_rgb
+    p.paragraph_format.space_after = Pt(1.5 if compact else 2)
+    p.paragraph_format.line_spacing = 1.05 if compact else 1.08
+    add_run(p, title_vi, size=8.6 if compact else 9.0, bold=True, color=title_rgb)
     if title_en:
-        rte = p.add_run(f"  /  {title_en}")
-        rte.bold = True
-        rte.font.name = FONT_NAME
-        rte.font.size = Pt(8.4 if compact else 9.2)
-        rte.font.color.rgb = title_rgb
+        add_run(p, f"  /  {title_en}", size=8.1 if compact else 8.4, bold=True, color=title_rgb)
 
     pb = cell.add_paragraph()
     pb.paragraph_format.space_before = Pt(0)
     pb.paragraph_format.space_after = Pt(0)
-    pb.paragraph_format.line_spacing = 1.08 if compact else 1.15
-    rv = pb.add_run(body_vi)
-    rv.font.name = FONT_NAME
-    rv.font.size = Pt(8.4 if compact else 9.4)
-    rv.font.color.rgb = RGB_BODY
+    pb.paragraph_format.line_spacing = 1.05 if compact else 1.08
+    add_run(pb, body_vi, size=8.1 if compact else 8.5, color=RGB_BODY)
     if body_en:
         pb.add_run("\n")
-        re_ = pb.add_run(body_en)
-        re_.italic = True
-        re_.font.name = FONT_NAME
-        re_.font.size = Pt(7.9 if compact else 8.8)
-        re_.font.color.rgb = RGB_MUTED
+        add_run(pb, body_en, size=7.6 if compact else 8.0, italic=True, color=RGB_MUTED)
 
-    if not compact:
-        add_spacer(doc, 6)
+    if space_after:
+        add_spacer(doc, space_after)
 
 
-def add_photo_placeholder(doc, label_vi, label_en, height_pts=42, space_after=5):
-    """Clean dashed-border drop zone for adding actual photos later."""
-    tbl = doc.add_table(rows=1, cols=1)
-    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-    set_table_borders_none(tbl)
-    set_table_fixed_layout(tbl, CONTENT_WIDTH, [CONTENT_WIDTH])
-    set_row_cant_split(tbl.rows[0])
-
-    # Set minimum row height
-    trPr = tbl.rows[0]._tr.get_or_add_trPr()
-    trHeight = OxmlElement("w:trHeight")
-    trHeight.set(qn("w:val"), str(int(height_pts * 20)))
-    trHeight.set(qn("w:hRule"), "atLeast")
-    trPr.append(trHeight)
-
-    cell = tbl.rows[0].cells[0]
-    cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
-    set_cell_shading(cell, HEX_PLACEHOLDER_BG)
-    set_cell_margins(cell, top=70, bottom=70, left=140, right=140)
-    dashed = {"val": "dashed", "sz": "8", "color": HEX_PLACEHOLDER_BD}
-    set_cell_borders(cell, top=dashed, bottom=dashed, left=dashed, right=dashed)
-
-    p = cell.paragraphs[0]
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(0)
-    p.paragraph_format.space_after = Pt(0)
-    p.paragraph_format.line_spacing = 1.12
-
-    r1 = p.add_run(f"[ CHÈN ẢNH THỰC TẾ: {label_vi} ]")
-    r1.bold = True
-    r1.font.name = FONT_NAME
-    r1.font.size = Pt(8.8)
-    r1.font.color.rgb = RGB_MUTED
-
-    p.add_run("\n")
-    r2 = p.add_run(f"[ INSERT ACTUAL PHOTO: {label_en} ]")
-    r2.italic = True
-    r2.font.name = FONT_NAME
-    r2.font.size = Pt(8.1)
-    r2.font.color.rgb = RGBColor(0x7B, 0x87, 0x94)
-
-    add_spacer(doc, space_after)
-
-
-def add_two_photo_grid(doc, img1_path, cap1_vi, cap1_en, img2_path, cap2_vi, cap2_en, img_width=1.82):
-    """Side-by-side framed photo showcase with bilingual captions."""
+def add_two_photo_grid(
+    doc,
+    item1,
+    item2,
+    img_width=2.30,
+    target_ratio=0.92,
+    space_after=4,
+):
+    """
+    Side-by-side framed real photo showcase with uniform cropped aspect ratio.
+    item = (path, cap_vi, cap_en, y_anchor)
+    """
     tbl = doc.add_table(rows=1, cols=2)
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders_none(tbl)
-    col_w = (CONTENT_WIDTH - 0.16) / 2.0
-    set_table_fixed_layout(tbl, CONTENT_WIDTH, [col_w + 0.08, col_w + 0.08])
+    col_w = CONTENT_WIDTH / 2.0
+    set_table_fixed_layout(tbl, CONTENT_WIDTH, [col_w, col_w])
     set_row_cant_split(tbl.rows[0])
 
     border_spec = {"val": "single", "sz": "4", "color": HEX_BORDER}
-    items = [(img1_path, cap1_vi, cap1_en), (img2_path, cap2_vi, cap2_en)]
-    for idx, (path, c_vi, c_en) in enumerate(items):
+    for idx, (path, c_vi, c_en, y_anchor) in enumerate([item1, item2]):
         cell = tbl.rows[0].cells[idx]
         set_cell_shading(cell, "FFFFFF")
-        set_cell_margins(cell, top=75, bottom=70, left=85, right=85)
+        set_cell_margins(cell, top=65, bottom=60, left=75, right=75)
         set_cell_borders(cell, top=border_spec, bottom=border_spec, left=border_spec, right=border_spec)
         cell.vertical_alignment = WD_ALIGN_VERTICAL.TOP
 
@@ -500,26 +403,34 @@ def add_two_photo_grid(doc, img1_path, cap1_vi, cap1_en, img2_path, cap2_vi, cap
         p_img.paragraph_format.space_after = Pt(4)
         p_img.paragraph_format.keep_with_next = True
         if os.path.exists(path):
-            p_img.add_run().add_picture(path, width=Inches(img_width))
+            stream = crop_image_stream(path, target_ratio=target_ratio, y_anchor=y_anchor, max_width_px=1000)
+            p_img.add_run().add_picture(stream, width=Inches(img_width))
 
         p_cap = cell.add_paragraph()
         p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_cap.paragraph_format.space_before = Pt(0)
         p_cap.paragraph_format.space_after = Pt(0)
-        p_cap.paragraph_format.line_spacing = 1.08
-        rv = p_cap.add_run(c_vi)
-        rv.bold = True
-        rv.font.name = FONT_NAME
-        rv.font.size = Pt(8.3)
-        rv.font.color.rgb = RGB_DARK
+        p_cap.paragraph_format.line_spacing = 1.07
+        add_run(p_cap, c_vi, size=8.2, bold=True, color=RGB_DARK)
         p_cap.add_run("\n")
-        re_ = p_cap.add_run(c_en)
-        re_.italic = True
-        re_.font.name = FONT_NAME
-        re_.font.size = Pt(7.8)
-        re_.font.color.rgb = RGB_MUTED
+        add_run(p_cap, c_en, size=7.6, italic=True, color=RGB_MUTED)
 
-    add_spacer(doc, 5)
+    if space_after:
+        add_spacer(doc, space_after)
+
+
+def style_header_row(row, labels, pad_v=65, font_size=8.6):
+    set_row_header(row)
+    set_row_cant_split(row)
+    for idx, text in enumerate(labels):
+        cell = row.cells[idx]
+        set_cell_shading(cell, HEX_DARK)
+        set_cell_margins(cell, top=pad_v, bottom=pad_v, left=80, right=80)
+        cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        add_run(p, text, size=font_size, bold=True, color=RGB_WHITE)
 
 
 # ---------------------------------------------------------------------------
@@ -528,34 +439,34 @@ def add_two_photo_grid(doc, img1_path, cap1_vi, cap1_en, img2_path, cap2_vi, cap
 def build_document():
     doc = Document()
 
-    # Page setup: Letter, clean 0.7 in L/R, 0.6 in T/B
+    # Page setup: Letter, 0.65" L/R, 0.55" T/B (printable height = 9.90")
     for section in doc.sections:
         section.page_width = Inches(8.5)
         section.page_height = Inches(11.0)
-        section.left_margin = Inches(0.7)
-        section.right_margin = Inches(0.7)
-        section.top_margin = Inches(0.6)
-        section.bottom_margin = Inches(0.6)
+        section.left_margin = Inches(0.65)
+        section.right_margin = Inches(0.65)
+        section.top_margin = Inches(0.55)
+        section.bottom_margin = Inches(0.55)
+        section.footer_distance = Inches(0.28)
         section.different_first_page_header_footer = False
 
-        # Subtle Footer
         footer = section.footer
         fp = footer.paragraphs[0]
         fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        r_left = fp.add_run("Taiwan Catcher OJT Report (VI / EN)   •   ")
-        r_left.font.name = FONT_NAME
-        r_left.font.size = Pt(8.5)
-        r_left.font.color.rgb = RGB_MUTED
+        fp.paragraph_format.space_before = Pt(0)
+        fp.paragraph_format.space_after = Pt(0)
+        add_run(fp, "KingKong Arcade — Taiwan Catcher OJT Report (VI / EN)   •   ", size=8.2, color=RGB_MUTED)
         add_page_number_field(fp)
 
-    # Normal style defaults
     normal = doc.styles["Normal"]
     normal.font.name = FONT_NAME
-    normal.font.size = Pt(9.8)
+    normal.font.size = Pt(9.2)
     normal.font.color.rgb = RGB_BODY
 
+    bd = {"val": "single", "sz": "4", "color": HEX_BORDER}
+
     # =========================================================================
-    # CLEAN HEADER BANNER (No administrative boilerplate)
+    # PAGE 1: BANNER + SECTION 01 (PHILOSOPHY, 3 PILLARS, MACHINE PHOTOS)
     # =========================================================================
     banner = doc.add_table(rows=1, cols=1)
     banner.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -565,58 +476,48 @@ def build_document():
 
     bcell = banner.rows[0].cells[0]
     set_cell_shading(bcell, HEX_DARK)
-    set_cell_margins(bcell, top=180, bottom=180, left=220, right=220)
-    set_cell_borders(bcell, bottom={"val": "single", "sz": "36", "color": HEX_GOLD})
+    set_cell_margins(bcell, top=140, bottom=140, left=190, right=190)
+    set_cell_borders(bcell, bottom={"val": "single", "sz": "32", "color": HEX_GOLD})
 
     bp0 = bcell.paragraphs[0]
     bp0.paragraph_format.space_before = Pt(0)
-    bp0.paragraph_format.space_after = Pt(4)
-    r_kicker = bp0.add_run("ON-THE-JOB TRAINING (OJT) REPORT  •  KINGKONG ARCADE")
-    r_kicker.bold = True
-    r_kicker.font.name = FONT_NAME
-    r_kicker.font.size = Pt(8.8)
-    r_kicker.font.color.rgb = RGBColor(0xFF, 0xC9, 0x33)
+    bp0.paragraph_format.space_after = Pt(3)
+    add_run(bp0, "ON-THE-JOB TRAINING (OJT) REPORT  •  KINGKONG ARCADE", size=8.6, bold=True, color=RGB_GOLD_BRIGHT)
 
     bp1 = bcell.add_paragraph()
     bp1.paragraph_format.space_before = Pt(0)
-    bp1.paragraph_format.space_after = Pt(3)
-    r_title_vi = bp1.add_run("BÁO CÁO ĐÀO TẠO THỰC TẾ VẬN HÀNH MÁY TAIWAN CATCHER")
-    r_title_vi.bold = True
-    r_title_vi.font.name = FONT_NAME
-    r_title_vi.font.size = Pt(14.5)
-    r_title_vi.font.color.rgb = RGB_WHITE
+    bp1.paragraph_format.space_after = Pt(2)
+    add_run(bp1, "BÁO CÁO ĐÀO TẠO THỰC TẾ VẬN HÀNH MÁY TAIWAN CATCHER", size=14.2, bold=True, color=RGB_WHITE)
 
     bp2 = bcell.add_paragraph()
     bp2.paragraph_format.space_before = Pt(0)
     bp2.paragraph_format.space_after = Pt(0)
-    r_title_en = bp2.add_run(
-        "Taiwan Catcher Technical Play, Board Settings (A / B / D), Plush Display SOP & Calibration Guide"
+    add_run(
+        bp2,
+        "2-Stage Swing Skill, Machine Settings (A / B1–BM / D), 5-Category Display SOP & Calibration Playbook",
+        size=9.2,
+        italic=True,
+        color=RGBColor(0xD1, 0xD5, 0xDB),
     )
-    r_title_en.italic = True
-    r_title_en.font.name = FONT_NAME
-    r_title_en.font.size = Pt(9.8)
-    r_title_en.font.color.rgb = RGBColor(0xD1, 0xD5, 0xDB)
 
     add_spacer(doc, 8)
 
-    # =========================================================================
-    # SECTION 1: KEY OBJECTIVES & PHILOSOPHY
-    # =========================================================================
     add_section_header(
         doc,
         "01",
         "MỤC TIÊU CỐT LÕI & TƯ DUY VẬN HÀNH",
         "Key Objectives & Taiwan Catcher Philosophy",
+        space_after=6,
     )
 
     add_bilingual_para(
         doc,
-        "Trong đợt đào tạo thực tế (OJT), trọng tâm là hiểu bản chất vận hành máy gắp thú kiểu Đài Loan (Taiwan Catcher): xây dựng trải nghiệm chơi dựa trên kỹ năng thực sự thay vì để khách hàng chỉ chờ lượt trúng đảm bảo (guaranteed grab). Sau khi thực hành thành thục kỹ thuật lắc càng, cảm giác chơi rất thú vị — phá bỏ hoàn toàn rào cản suy nghĩ rằng máy gắp thú chỉ dựa vào may rủi (pure luck, no skill involved).",
-        "During on-the-job training (OJT), the primary focus was mastering the Taiwan Catcher philosophy: delivering a genuinely skill-based experience rather than leaving customers waiting purely for a guaranteed grab. Practicing the claw swing technique hands-on proved how engaging the game truly is — breaking the common misconception that claw machines rely strictly on luck with no skill involved.",
-        space_after=7,
+        "Bản chất máy Taiwan Catcher là trò chơi dựa trên kỹ năng thực sự (lắc càng & bấu đúng nhịp), không phải may rủi thuần túy hay chờ lượt trúng đảm bảo (guaranteed grab). Khi làm chủ kỹ thuật lắc càng, trải nghiệm chơi trở nên cuốn hút và công bằng — giữ chân khách chơi lặp lại lâu dài.",
+        "Taiwan Catcher is engineered around genuine player skill (claw swing & timed hook-grab), not pure luck or waiting for guaranteed payout. Mastering the swing makes gameplay rewarding, fair, and highly replayable.",
+        space_after=8,
     )
 
-    # 3-Pillar Key Objective Cards
+    # 3-Pillar Cards
     pillars_tbl = doc.add_table(rows=1, cols=3)
     pillars_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders_none(pillars_tbl)
@@ -628,844 +529,972 @@ def build_document():
         (
             "1. TRƯNG BÀY HẤP DẪN",
             "Attractive Display",
-            "Hàng hóa trông đầy đặn, gọn gàng, chỉn chu và bắt mắt ngay từ ánh nhìn đầu tiên.",
-            "Prizes should look full, organized, and visually appealing.",
+            "Hàng đầy đặn, mặt hướng ra kính, tạo dốc cao về góc sau và bắt mắt ngay từ cái nhìn đầu tiên.",
+            "Prizes look full, front-facing, sloped cleanly, and irresistible on sight.",
         ),
         (
             "2. ĐỘ KHÓ CÂN BẰNG",
             "Balanced Difficulty",
-            "Đủ tính thử thách để giữ lợi nhuận nhưng vẫn cho phép khách thắng bằng kỹ năng.",
-            "Challenging yet fair — players can win through skill.",
+            "Đủ thử thách để đảm bảo lợi nhuận nhưng khách có kỹ năng vẫn thắng được minh bạch.",
+            "Profitable challenge while staying fair and winnable through real skill.",
         ),
         (
             "3. TRẢI NGHIỆM MƯỢT MÀ",
             "Smooth Gameplay",
-            "Lực càng, tốc độ di chuyển và nhịp thời gian phối hợp đồng bộ để tạo cảm giác chơi vui.",
-            "Claw strength, speed, and timing work together smoothly.",
+            "Lực càng, tốc độ 6 chiều và nhịp nhả phối hợp đồng bộ — càng luôn bám và nhấc được hàng.",
+            "Grip force, 6-axis speed, and timing sync smoothly — claw always grips & lifts.",
         ),
     ]
     for idx, (t_vi, t_en, d_vi, d_en) in enumerate(pillars):
         c = pillars_tbl.rows[0].cells[idx]
         set_cell_shading(c, HEX_GOLD_BG)
-        set_cell_margins(c, top=100, bottom=100, left=110, right=110)
+        set_cell_margins(c, top=85, bottom=85, left=105, right=105)
         set_cell_borders(
             c,
             top={"val": "single", "sz": "18", "color": HEX_GOLD},
-            bottom={"val": "single", "sz": "4", "color": HEX_BORDER},
-            left={"val": "single", "sz": "4", "color": HEX_BORDER},
-            right={"val": "single", "sz": "4", "color": HEX_BORDER},
+            bottom=bd,
+            left=bd,
+            right=bd,
         )
         p = c.paragraphs[0]
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(2)
-        rt = p.add_run(t_vi)
-        rt.bold = True
-        rt.font.name = FONT_NAME
-        rt.font.size = Pt(9.2)
-        rt.font.color.rgb = RGB_DARK
+        p.paragraph_format.space_after = Pt(1)
+        add_run(p, t_vi, size=9.0, bold=True, color=RGB_DARK)
 
-        p_en = c.add_paragraph()
-        p_en.paragraph_format.space_before = Pt(0)
-        p_en.paragraph_format.space_after = Pt(4)
-        re_t = p_en.add_run(t_en)
-        re_t.bold = True
-        re_t.italic = True
-        re_t.font.name = FONT_NAME
-        re_t.font.size = Pt(8.6)
-        re_t.font.color.rgb = RGB_GOLD_DARK
+        pe = c.add_paragraph()
+        pe.paragraph_format.space_before = Pt(0)
+        pe.paragraph_format.space_after = Pt(4)
+        add_run(pe, t_en, size=8.3, bold=True, italic=True, color=RGB_GOLD_DARK)
 
-        p_b = c.add_paragraph()
-        p_b.paragraph_format.space_before = Pt(0)
-        p_b.paragraph_format.space_after = Pt(0)
-        p_b.paragraph_format.line_spacing = 1.12
-        rbv = p_b.add_run(d_vi)
-        rbv.font.name = FONT_NAME
-        rbv.font.size = Pt(8.7)
-        rbv.font.color.rgb = RGB_BODY
-        p_b.add_run("\n")
-        rbe = p_b.add_run(d_en)
-        rbe.italic = True
-        rbe.font.name = FONT_NAME
-        rbe.font.size = Pt(8.2)
-        rbe.font.color.rgb = RGB_MUTED
+        pb = c.add_paragraph()
+        pb.paragraph_format.space_before = Pt(0)
+        pb.paragraph_format.space_after = Pt(0)
+        pb.paragraph_format.line_spacing = 1.12
+        add_run(pb, d_vi, size=8.5, color=RGB_BODY)
+        pb.add_run("\n")
+        add_run(pb, d_en, size=7.9, italic=True, color=RGB_MUTED)
 
-    add_spacer(doc, 8)
+    add_spacer(doc, 10)
 
-    # Real machine showcase (Photo 1 + Photo 3) - sized to fit cleanly on Page 1
+    # 2 Real Machine Photos (cabinet_real.jpg + gantry_real.jpg)
     add_two_photo_grid(
         doc,
-        IMG_CABINET,
-        "Hình 1: Tổng thể máy Taiwan Catcher (KingKong Arcade)",
-        "Fig 1: KingKong Arcade cabinet, front-left chute & L-shaped acrylic barrier",
-        IMG_GANTRY,
-        "Hình 2: Cụm thanh ray gantry & hộp motor di chuyển càng",
-        "Fig 2: Overhead X/Y gantry rails & claw carriage motor unit",
-        img_width=1.82,
+        (
+            IMG_CABINET,
+            "Hình 1: Tổng thể máy Taiwan Catcher KingKong Arcade",
+            "Fig 1: KingKong Arcade cabinet, front-left chute & acrylic barrier",
+            0.05,
+        ),
+        (
+            IMG_GANTRY,
+            "Hình 2: Cụm thanh ray gantry X/Y & hộp motor càng JS",
+            "Fig 2: Overhead X/Y gantry rails & JS claw carriage motor unit",
+            0.35,
+        ),
+        img_width=2.85,
+        target_ratio=0.90,
+        space_after=2,
     )
 
     # =========================================================================
-    # SECTION 2: PLAYING TECHNIQUE & 2-STAGE MECHANICS
+    # PAGE 2: SECTION 02 (2-STAGE SWING VS STRAIGHT DROP) + SECTION 03A
     # =========================================================================
     doc.add_page_break()
     add_section_header(
         doc,
         "02",
-        "KỸ THUẬT CHƠI CHUẨN & NGUYÊN LÝ 2 GIAI ĐOẠN",
-        "Playing Technique & 2-Stage Swing Mechanics",
+        "KỸ THUẬT LẮC CÀNG 2 GIAI ĐOẠN VS. THẢ THẲNG",
+        "2-Stage Swing Mechanics vs. Straight Drop",
+        space_after=5,
     )
 
     add_bilingual_para(
         doc,
-        "Để chơi đúng chuẩn Taiwan Catcher và thực hiện kỹ thuật lắc cần (swing) hiệu quả, cần nắm vững 2 giai đoạn cốt lõi (2 stages): Lui về (Swing-back) và Kẹp (Grab). Đồng thời, tốc độ càng trên máy phải được thiết lập khớp với nhịp chơi này để người chơi dễ cảm nhận độ văng và chủ động điều khiển.",
-        "Proper Taiwan Catcher play centers on mastering how to swing the claw across 2 core stages: Swing-back (retract) and Grab (advance). Machine claw speed must be tuned specifically to match this 2-stage rhythm so players enjoy active skill-based control instead of waiting passively for guaranteed payouts.",
-        space_after=6,
+        "Kỹ thuật chơi chuẩn gồm 2 giai đoạn liên hoàn kết hợp cùng tốc độ Motor Speed (D) đồng bộ để người chơi chủ động điều khiển độ văng của càng:",
+        "Standard Taiwan Catcher technique pairs 2 linked stages with synchronized Motor Speed (D) so players actively control claw momentum:",
+        space_after=5,
     )
 
-    # 2-Stage Summary Table
+    # 2-Stage Table
     stage_tbl = doc.add_table(rows=3, cols=3)
     stage_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders_none(stage_tbl)
-    set_table_fixed_layout(stage_tbl, CONTENT_WIDTH, [1.25, 2.95, 2.90])
-
-    s_headers = ["Giai đoạn / Stage", "Thao tác & Chuyển động (VI)", "Action & Mechanics (EN)"]
-    hdr_row = stage_tbl.rows[0]
-    set_row_header(hdr_row)
-    set_row_cant_split(hdr_row)
-    for idx, text in enumerate(s_headers):
-        cell = hdr_row.cells[idx]
-        set_cell_shading(cell, HEX_DARK)
-        set_cell_margins(cell, top=85, bottom=85, left=100, right=100)
-        p = cell.paragraphs[0]
-        p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(0)
-        r = p.add_run(text)
-        r.bold = True
-        r.font.name = FONT_NAME
-        r.font.size = Pt(9.0)
-        r.font.color.rgb = RGB_WHITE
+    set_table_fixed_layout(stage_tbl, CONTENT_WIDTH, [1.45, 2.95, 2.80])
+    style_header_row(stage_tbl.rows[0], ["Giai đoạn / Stage", "Thao tác & Nhịp Motor Speed (D) (VI)", "Action & Timing Mechanics (EN)"])
 
     stage_rows = [
         (
-            "Stage 1\nLui về / Swing",
-            "Lắc càng tạo đà trước khi thả. Khi càng bắt đầu hạ xuống, càng phải đu/văng về phía miệng lỗ rơi.",
-            "Swing the claw before dropping so that as it descends, the claw swings backward toward the drop chute.",
+            "Stage 1\nLui về / Swing-Back",
+            "Lắc cần tạo đà trước khi thả. Khi càng bắt đầu hạ xuống, càng phải đu/văng về phía miệng lỗ rơi. Chỉnh Motor Speed (D) hạ vừa nhịp để tạo biên độ lắc rõ ràng.",
+            "Swing the claw before drop so it swings back toward the chute on descent. Tune Motor Speed (D) descent pace to match clean swing amplitude.",
         ),
         (
-            "Stage 2\nGrab / Tiến tới",
-            "Canh đúng nhịp khi càng tiến về phía trước để bấm kẹp (grab) trúng thú, sau đó càng nâng lên và tạo đà kéo/hất thú về phía lỗ.",
-            "Time the grab as the claw swings forward into the prize, allowing the upward lift and return motion to carry or toss the prize toward the chute.",
+            "Stage 2\nTiến tới & Bấu /\nAdvance & Hook-Grab",
+            "Canh đúng nhịp càng văng tiến tới mục tiêu để bấm bấu (hook/grab) chắc vào thân thú; lực nhấc kết hợp đà lắc kéo/lật thú vượt vách mica rơi vào lỗ.",
+            "Time the hook-grab as the claw swings forward into the plush; upward lift plus swing momentum pulls or flips the prize over the barrier into the chute.",
         ),
     ]
     for r_idx, (c0_t, c1_t, c2_t) in enumerate(stage_rows, start=1):
         row = stage_tbl.rows[r_idx]
         set_row_cant_split(row)
         bg = "FFFFFF" if r_idx % 2 == 1 else HEX_ROW_ALT
-        bd = {"val": "single", "sz": "4", "color": HEX_BORDER}
         for c_idx, val in enumerate([c0_t, c1_t, c2_t]):
             cell = row.cells[c_idx]
             set_cell_shading(cell, HEX_GOLD_BG if c_idx == 0 else bg)
-            set_cell_margins(cell, top=85, bottom=85, left=100, right=100)
+            set_cell_margins(cell, top=65, bottom=65, left=85, right=85)
             set_cell_borders(cell, top=bd, bottom=bd, left=bd, right=bd)
+            cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER if c_idx == 0 else WD_ALIGN_VERTICAL.TOP
             p = cell.paragraphs[0]
             p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(0)
-            p.paragraph_format.line_spacing = 1.15
-            r = p.add_run(val)
-            r.font.name = FONT_NAME
+            p.paragraph_format.line_spacing = 1.12
             if c_idx == 0:
-                r.bold = True
-                r.font.size = Pt(9.2)
-                r.font.color.rgb = RGB_DARK
+                add_run(p, val, size=8.7, bold=True, color=RGB_DARK)
             elif c_idx == 1:
-                r.font.size = Pt(9.2)
-                r.font.color.rgb = RGB_BODY
+                add_run(p, val, size=8.7, color=RGB_BODY)
             else:
-                r.italic = True
-                r.font.size = Pt(8.8)
-                r.font.color.rgb = RGB_MUTED
+                add_run(p, val, size=8.2, italic=True, color=RGB_MUTED)
 
-    add_spacer(doc, 6)
+    add_spacer(doc, 7)
 
-    add_callout_box(
-        doc,
-        "Ghi chú trực quan 3D",
-        "3D Visual Reference Note",
-        "Quỹ đạo lắc càng 2 giai đoạn (hạ càng văng về lỗ → tiến tới kẹp → nhấc lên & hất về lỗ) sẽ được minh họa động trực quan trên bản Web 3D (Giai đoạn 2) để nhân sự mới dễ quan sát góc xoay 360°.",
-        "The 2-stage claw trajectory (swing-down toward chute → advance & grab → lift & toss) will be animated interactively in the upcoming 3D Web Guide (Phase 2) for easy 360° training.",
-        style="tip",
-    )
+    # Critical 2-Column Comparison: No Swing vs. Swing & Hook Skill
+    cmp_tbl = doc.add_table(rows=2, cols=2)
+    cmp_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders_none(cmp_tbl)
+    half_w = CONTENT_WIDTH / 2.0
+    set_table_fixed_layout(cmp_tbl, CONTENT_WIDTH, [half_w, half_w])
+    set_row_cant_split(cmp_tbl.rows[0])
+    set_row_cant_split(cmp_tbl.rows[1])
 
-    add_photo_placeholder(
-        doc,
-        "Ảnh minh họa kỹ thuật lắc càng 2 giai đoạn (tùy chọn bổ sung)",
-        "2-Stage Claw Swing Technique Photo (Optional)",
-        height_pts=38,
-        space_after=8,
-    )
+    cmp_headers = [
+        ("KHÔNG LẮC CÀNG (THẢ THẲNG)", "No Swing Skill — Straight Drop", HEX_WARN_BD),
+        ("CÓ KỸ NĂNG LẮC & BẤU (SWING & HOOK)", "With Swing & Hook-Grab Skill", HEX_OK_BD),
+    ]
+    for idx, (h_vi, h_en, bg_hex) in enumerate(cmp_headers):
+        cell = cmp_tbl.rows[0].cells[idx]
+        set_cell_shading(cell, bg_hex)
+        set_cell_margins(cell, top=65, bottom=65, left=100, right=100)
+        set_cell_borders(cell, top=bd, bottom=bd, left=bd, right=bd)
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.08
+        add_run(p, h_vi, size=8.8, bold=True, color=RGB_WHITE)
+        p.add_run("\n")
+        add_run(p, h_en, size=7.9, italic=True, color=RGBColor(0xF3, 0xF4, 0xF6))
+
+    cmp_bodies = [
+        (
+            HEX_WARN_BG,
+            HEX_WARN_BD,
+            [
+                ("Thả thẳng xuống gắp: ", "Càng hạ thẳng đứng, không có lực văng hướng về miệng lỗ."),
+                ("Hành vi mặc định (Figure): ", "Khi càng kéo lên đến đỉnh, máy Taiwan Catcher LUÔN ném ngược thú về phía đối diện lỗ rơi (vào sâu trong máy)."),
+                ("Kết quả: ", "Rất khó đưa thú vượt vách mica — người chơi dễ nản nếu không hiểu kỹ thuật lắc."),
+            ],
+            "Straight drop grabs with zero chute momentum → on reaching top, default Figure mode ALWAYS tosses the prize backward opposite the chute (deeper inside the cabinet).",
+        ),
+        (
+            HEX_OK_BG,
+            HEX_OK_BD,
+            [
+                ("Lắc đu về phía lỗ khi hạ: ", "Chủ động tạo đà văng hướng về miệng lỗ ngay từ pha hạ càng."),
+                ("Tiến tới bấu (hook/grab) đúng nhịp: ", "Khóa chắc thân/mép thú đúng thời điểm đà văng hướng ra lỗ."),
+                ("Kết quả: ", "Kéo/lật được thú bông vượt qua vách mica và rơi gọn vào lỗ — thắng bằng kỹ năng thực sự."),
+            ],
+            "Swing toward the chute on descent → advance and hook-grab on rhythm → pull/flip the plush cleanly over the acrylic barrier into the drop chute.",
+        ),
+    ]
+    for idx, (bg_hex, accent_hex, bullets, en_sum) in enumerate(cmp_bodies):
+        cell = cmp_tbl.rows[1].cells[idx]
+        set_cell_shading(cell, bg_hex)
+        set_cell_margins(cell, top=75, bottom=75, left=105, right=100)
+        set_cell_borders(
+            cell,
+            top=bd,
+            bottom={"val": "single", "sz": "12", "color": accent_hex},
+            left=bd,
+            right=bd,
+        )
+        for b_idx, (lead, text) in enumerate(bullets):
+            p = cell.paragraphs[0] if b_idx == 0 else cell.add_paragraph()
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(3)
+            p.paragraph_format.line_spacing = 1.10
+            add_run(p, "• ", size=8.6, bold=True, color=RGB_WARN if idx == 0 else RGB_OK)
+            add_run(p, lead, size=8.6, bold=True, color=RGB_DARK)
+            add_run(p, text, size=8.6, color=RGB_BODY)
+
+        pe = cell.add_paragraph()
+        pe.paragraph_format.space_before = Pt(2)
+        pe.paragraph_format.space_after = Pt(0)
+        pe.paragraph_format.line_spacing = 1.08
+        add_run(pe, en_sum, size=8.0, italic=True, color=RGB_MUTED)
+
+    add_spacer(doc, 10)
 
     # =========================================================================
-    # SECTION 3: MACHINE SETTINGS REFERENCE (English Specs + VI Notes)
+    # SECTION 03: THÔNG SỐ SETTING (A / B1–BM / D & SELF-DIAGNOSIS)
     # =========================================================================
     add_section_header(
         doc,
         "03",
-        "HƯỚNG DẪN CÀI ĐẶT THÔNG SỐ MÁY (A / B / D & SELF-DIAGNOSIS)",
-        "Machine Settings Reference (English Controller Parameters & Bilingual Notes)",
+        "THÔNG SỐ SETTING (A / B1–BM / D & SELF-DIAGNOSIS)",
+        "Machine Settings Reference (English Parameters & Bilingual Operational Guide)",
+        space_after=5,
     )
 
     # --- 3A. General Settings ---
-    add_subheading(doc, "A. General Settings", "Cài đặt Chung")
-    add_bilingual_bullet(
-        doc,
-        "Thông số cơ bản: ",
-        "Thiết lập số xu/lượt chơi (Token/Play), thời gian mỗi lượt (Play Time), chọn nhạc nền (Music) và âm lượng (Music Volume).",
-        "Basic Parameters: ",
-        "Configure Token/Play, Play Time, Music selection, and Music Volume.",
-    )
-    add_bilingual_bullet(
-        doc,
-        "Chế độ Wholesaler (Khuyến mãi nhiều lượt): ",
-        "Có thể cài đặt khi khách bỏ X xu sẽ nhận được X+1 lượt chơi nhằm khuyến khích khách chơi liên tiếp nhiều lần trên cùng một máy.",
-        "Wholesaler / Bulk Play Mode: ",
-        "Reward players with X+1 plays when inserting X tokens, encouraging repeated attempts on the same machine.",
-    )
-    add_bilingual_bullet(
-        doc,
-        "Ghi chú trao đổi với anh Naoya (Máy Snack): ",
-        "Hầu hết các máy snack có thể thiết lập mức 5 (VD: cài đặt 5 xu / gói khuyến mãi theo trao đổi — xác nhận lại đơn vị áp dụng cụ thể khi triển khai tại cửa hàng).",
-        "Discussion Note with Naoya (Snack Machines): ",
-        "Most snack machines can be set to 5 (confirm exact unit — e.g., 5 tokens/bundle — per store pricing target).",
-        space_after=4,
-    )
+    add_subheading(doc, "A. General Settings", "Cài đặt Chung & Chính sách Xu", space_before=2, space_after=4)
 
-    # --- 3B. Advanced Settings (B1 - BM) ---
-    p_adv_hdr = add_subheading(doc, "B. Advanced Settings (B1 – BM)", "Cài đặt Nâng cao Điện áp, Thời gian & Độ sâu Càng")
-    p_adv_hdr.paragraph_format.page_break_before = True
-    p_adv_hdr.paragraph_format.space_before = Pt(0)
+    gen_tbl = doc.add_table(rows=4, cols=3)
+    gen_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders_none(gen_tbl)
+    set_table_fixed_layout(gen_tbl, CONTENT_WIDTH, [1.55, 1.35, 4.30])
+    style_header_row(gen_tbl.rows[0], ["Hạng mục / Group", "Thông số / Spec", "Hướng dẫn Vận hành (VI & EN)"])
+
+    gen_rows = [
+        (
+            "Basic Settings\nThông số cơ bản",
+            "Token/Play\nPlay Time\nMusic / Volume",
+            "Thiết lập số xu mỗi lượt chơi, thời gian điều khiển mỗi lượt, chọn nhạc nền và mức âm lượng phù hợp không gian cửa hàng.",
+            "Configure tokens per play, per-play timer, background track, and speaker volume.",
+        ),
+        (
+            "Wholesaler Mode\nKhuyến mãi gói lượt",
+            "X → X+1\n(Bulk Play)",
+            "Khi khách bỏ X xu sẽ nhận được X+1 lượt chơi — khuyến khích khách nạp liên tục và chơi nhiều lượt trên cùng một máy.",
+            "Insert X tokens to receive X+1 plays — boosts consecutive plays per machine.",
+        ),
+        (
+            "Snack Setup Note\n(Ghi chú anh Naoya)",
+            "Wholesaler = 5\nMid-V1 = 40.0\nWhite Sleeves",
+            "Hầu hết máy Snack cài mức 5 (theo trao đổi anh Naoya), thiết lập lực giữ Mid-V1 = 40.0 và lắp mút bọc càng màu trắng.",
+            "Naoya guideline: set most snack machines to 5, Mid-V1 = 40.0, with white claw tip sleeves.",
+        ),
+    ]
+    for r_idx, (grp, spec, vi_t, en_t) in enumerate(gen_rows, start=1):
+        row = gen_tbl.rows[r_idx]
+        set_row_cant_split(row)
+        bg = "FFFFFF" if r_idx % 2 == 1 else HEX_ROW_ALT
+        is_note = r_idx == 3
+
+        c0, c1, c2 = row.cells
+        for c_i, c in enumerate([c0, c1, c2]):
+            set_cell_shading(c, HEX_GOLD_BG if (is_note and c_i < 2) else bg)
+            set_cell_margins(c, top=60, bottom=60, left=80, right=80)
+            set_cell_borders(c, top=bd, bottom=bd, left=bd, right=bd)
+            c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+
+        p0 = c0.paragraphs[0]
+        p0.paragraph_format.space_before = Pt(0)
+        p0.paragraph_format.space_after = Pt(0)
+        p0.paragraph_format.line_spacing = 1.08
+        add_run(p0, grp, size=8.5, bold=True, color=RGB_DARK)
+
+        p1 = c1.paragraphs[0]
+        p1.paragraph_format.space_before = Pt(0)
+        p1.paragraph_format.space_after = Pt(0)
+        p1.paragraph_format.line_spacing = 1.08
+        add_run(p1, spec, size=8.3, bold=True, color=RGB_GOLD_DARK)
+
+        p2 = c2.paragraphs[0]
+        p2.paragraph_format.space_before = Pt(0)
+        p2.paragraph_format.space_after = Pt(0)
+        p2.paragraph_format.line_spacing = 1.10
+        add_run(p2, vi_t, size=8.6, color=RGB_BODY)
+        p2.add_run("\n")
+        add_run(p2, en_t, size=8.0, italic=True, color=RGB_MUTED)
+
+    # =========================================================================
+    # PAGE 3: SINGLE-PAGE CONTROLLER REFERENCE — B1–BM (ALL 21 CODES) + D
+    # =========================================================================
+    add_subheading(
+        doc,
+        "B. Advanced Settings (B1 – BM)",
+        "Bảng Tra cứu Đầy đủ 21 Mã Điện áp, Thời gian & Độ sâu Càng",
+        page_break=True,
+        space_after=3,
+    )
 
     add_callout_box(
         doc,
-        "Lưu ý quan trọng tại B1 (Volt Mode)",
-        "Critical Note on B1 (Volt Mode)",
-        "Chế độ mặc định 'Figure' sẽ ném/hất đồ vật về phía ngược lại so với lỗ rơi (vào trong máy) khi càng lên đến đỉnh; chế độ 'Doll' và 'BigDoll' sẽ giữ và kéo đồ về tận miệng lỗ. Nếu muốn càng KHÔNG ném ngược khi lên đỉnh, bắt buộc chỉnh thêm phần Low Volt Method: Top → Low V.",
-        "Default 'Figure' mode tosses the prize backward (away from the drop chute, inward into the cabinet) when the claw reaches the top; 'Doll' and 'BigDoll' continue holding and carry it back to the chute. To prevent top-tossing, also adjust Low Volt Method: Top → Low V.",
+        "Quy tắc B1 (Volt Mode) — Bắt buộc nhớ",
+        "Critical B1 Volt Mode Rule",
+        "Mặc định 'Figure' luôn ném ngược hàng về phía đối diện lỗ khi lên đỉnh; 'Doll' / 'BigDoll' giữ kéo về lỗ. Muốn tắt ném đỉnh → chỉnh thêm Low Volt Method: Top → Low V.",
+        "Default 'Figure' always tosses backward opposite the chute at top; 'Doll'/'BigDoll' hold to chute. To disable top-tossing, set Low Volt Method: Top → Low V.",
         style="gold",
+        space_after=3,
+        compact=True,
     )
 
-    # Full 21-Row Advanced Settings Table
+    # Complete 21-Row Advanced Settings Table (11 highlighted core codes + ultra-compact inactive rows)
     adv_data = [
         (
-            "B1",
-            "Volt Mode",
-            'Default: "Figure"\n(Doll / BigDoll / Figure)',
-            '"Figure" tosses the prize when the claw reaches the top; "Doll" & "BigDoll" hold and pull the prize back to the chute. To stop top-tossing, also set Low Volt Method: Top → Low V.',
-            'Chế độ "Figure" ném hàng khi càng lên đỉnh; "Doll"/"BigDoll" giữ kéo về lỗ. Muốn không ném khi lên đỉnh cần chỉnh thêm Low Volt Method (Top → Low V).',
+            "B1", "Volt Mode", 'Default: "Figure"',
+            '"Figure" ném ngược khi lên đỉnh; "Doll"/"BigDoll" kéo về lỗ. Tắt ném đỉnh: chỉnh Top → Low V.',
+            'Figure tosses backward at top; Doll/BigDoll hold to chute. Disable top-toss via Top → Low V.',
+            False,
         ),
         (
-            "B2",
-            "Strong-V",
-            "30.0 (Plush)",
-            "Initial gripping voltage when closing on the prize. Default is 30.0 for plush toys.",
-            "Điện áp kẹp mạnh ban đầu khi càng đóng giữ thú. Mặc định 30.0 cho gấu bông.",
+            "B2", "Strong-V", "30.0 (Plush)",
+            "Điện áp kẹp mạnh ban đầu khi càng đóng giữ hàng.",
+            "Initial gripping voltage on claw close.",
+            False,
         ),
         (
-            "B3",
-            "Mid-V1",
-            "50.0 (Plush)\n40.0 (Snacks)",
-            "Intermediate holding voltage during lift/return. Default 50.0 for plush toys; 40.0 for snacks.",
-            "Điện áp giữ trung gian khi nhấc/kéo hàng. Mặc định 50.0 cho gấu bông; 40.0 cho snack.",
+            "B3", "Mid-V1", "50.0 Plush / 40.0 Snack",
+            "Điện áp giữ trung gian khi nhấc và kéo hàng về.",
+            "Intermediate holding voltage during lift & return.",
+            False,
+        ),
+        ("B4", "Mid-V2", "No config", "Không cần cài đặt.", "No configuration required.", True),
+        ("B5", "Weak-V", "Default: 0", "Điện áp thả yếu (mặc định 0).", "Weak/release voltage (default 0).", True),
+        (
+            "B6", "Strong-V Time", "Default: 0.30s",
+            "Thời gian duy trì lực kẹp mạnh (Strong-V).",
+            "Duration Strong-V is applied during grab.",
+            False,
         ),
         (
-            "B4",
-            "Mid-V2",
-            "No config req.",
-            "No configuration required.",
-            "Không cần cài đặt.",
+            "B7", "Mid-V1 Time", "Default: 1.80s",
+            "Thời gian giữ Mid-V1. Khoảng cách càng–hàng lớn cần tăng để tránh dừng sớm khi kéo về.",
+            "Increase if claw-to-prize distance is large to prevent early stop on return.",
+            False,
+        ),
+        ("B8", "Mid-V2 Time", "No config", "Không cần cài đặt.", "No configuration required.", True),
+        ("B9", "Weak-V Time", "No config", "Không cần cài đặt.", "No configuration required.", True),
+        (
+            "BA", "Weak-V Method", "No config",
+            "Mặc định không chỉnh (xem B1 khi tắt ném đỉnh: Top → Low V).",
+            "Default; see B1 for Top → Low V.",
+            True,
         ),
         (
-            "B5",
-            "Weak-V",
-            "Default: 0",
-            "Weak/release voltage stage. Default is 0.",
-            "Điện áp thả yếu. Mặc định bằng 0.",
+            "BB", "Pull Time", "Default: 0.02s",
+            "Thời gian chờ trước khi càng nhả thú (giá trị cao = chờ lâu hơn sau khi kéo về).",
+            "Wait time before release; higher value = longer hold after return.",
+            False,
         ),
         (
-            "B6",
-            "Strong-V Time",
-            "Default: 0.30s",
-            "Duration for which Strong-V is applied during grab.",
-            "Thời gian duy trì lực kẹp mạnh (Strong-V). Mặc định 0.30 giây.",
+            "BC", "Pull Power", "Default: 2",
+            "Giá trị càng cao thì lực càng giật/ném ngược thú về phía sau càng mạnh.",
+            "Higher value increases backward pull/toss force.",
+            False,
+        ),
+        ("BD", "Drop Delay", "No config", "Không cần cài đặt.", "No configuration required.", True),
+        ("BE", "StrongVDelay", "No config", "Không cần cài đặt.", "No configuration required.", True),
+        ("BF", "Rise Delay", "No config", "Không cần cài đặt.", "No configuration required.", True),
+        (
+            "BG", "SuperStrongV", "Default: 48.0",
+            "Điện áp kẹp siêu mạnh (chế độ lực tối đa).",
+            "Max boost grip voltage (default 48.0).",
+            True,
         ),
         (
-            "B7",
-            "Mid-V1 Time",
-            "Default: 1.80s",
-            "Duration of Mid-V1. If the distance between claw and prize is large, increase this value; otherwise the claw may stop prematurely while returning. Adjust by actual distance.",
-            "Thời gian duy trì Mid-V1. Nếu khoảng cách từ càng đến hàng lớn cần tăng giá trị này để tránh càng dừng sớm khi đang kéo về. Chỉnh theo khoảng cách thực tế.",
+            "BH", "PullTimeDelay", "Conditional",
+            'Khi BB/BK chậm & BC/BD "Off", chỉnh BH tạo lực văng khi về (giảm BH = mở trễ hơn).',
+            'Tune return swing when BB/BK slow & BC/BD "Off"; lower = longer open delay.',
+            False,
         ),
         (
-            "B8",
-            "Mid-V2 Time",
-            "No config req.",
-            "No configuration required.",
-            "Không cần cài đặt.",
+            "BJ", "Delay Loose", 'Default: "Off"',
+            'Tăng nếu hàng to/nặng dễ tuột khi kéo về; hàng thường giữ mặc định "Off".',
+            'Increase if large/heavy prizes slip on return; keep "Off" otherwise.',
+            False,
         ),
         (
-            "B9",
-            "Weak-V Time",
-            "No config req.",
-            "No configuration required.",
-            "Không cần cài đặt.",
+            "BK", "Down Time", "Adjust by setup",
+            "Thời gian càng hạ xuống đích — quyết định trực tiếp biên độ lắc càng (swing).",
+            "Descent time to target — directly controls swing amplitude.",
+            False,
         ),
         (
-            "BA",
-            "Weak-V Method",
-            "No config req.",
-            "No configuration required (default). Related to low-volt release behavior (see B1 note if disabling top toss).",
-            "Mặc định không cần chỉnh (liên quan hành vi chuyển áp thấp — tham khảo lưu ý B1 khi muốn tắt chế độ ném).",
+            "BL", "Up Stop Delay", 'Default: "Off"',
+            'Độ trễ dừng khi lên đến đỉnh (thường giữ "Off").',
+            'Stop delay at top (keep "Off").',
+            True,
         ),
         (
-            "BB",
-            "Pull Time",
-            "Default: 0.02s",
-            "Adjusts waiting time before the claw releases the prize. A higher value results in a longer wait after the claw returns.",
-            "Chỉnh thời gian chờ trước khi càng nhả thú (giá trị càng lớn thì chờ càng lâu sau khi càng kéo về).",
-        ),
-        (
-            "BC",
-            "Pull Power",
-            "Default: 2",
-            "Higher value increases the force with which the claw pulls/tosses the prize backward.",
-            "Giá trị càng cao thì lực càng giật/ném thú ngược về phía sau càng mạnh.",
-        ),
-        (
-            "BD",
-            "Drop Delay",
-            "No config req.",
-            "No configuration required.",
-            "Không cần cài đặt.",
-        ),
-        (
-            "BE",
-            "StrongVDelay",
-            "No config req.",
-            "No configuration required.",
-            "Không cần cài đặt.",
-        ),
-        (
-            "BF",
-            "Rise Delay",
-            "No config req.",
-            "No configuration required.",
-            "Không cần cài đặt.",
-        ),
-        (
-            "BG",
-            "SuperStrongV",
-            "Default: 48.0",
-            "Maximum boost gripping voltage (e.g., high-power grab mode). Default is 48.0.",
-            "Điện áp kẹp siêu mạnh. Mặc định 48.0.",
-        ),
-        (
-            "BH",
-            "PullTimeDelay",
-            "Conditional",
-            'If BB (Pull Time) & BK (Down Time) are relatively slow, and BC (Pull Power) & BD (Drop Delay) are "Off", adjust BH to create a swinging effect as the claw returns. Decreasing PullTimeDelay yields a longer delay before opening after returning.',
-            'Khi BB và BK tương đối chậm, còn BC & BD đặt "Off", chỉnh BH để tạo hiệu ứng văng (swing) khi càng kéo về. Giảm giá trị BH sẽ làm tăng độ trễ trước khi càng mở ở điểm gốc.',
-        ),
-        (
-            "BJ",
-            "Delay Loose",
-            'Default: "Off"',
-            'If prizes are large and slip out while returning, increase this value. Keep at "Off" unless prizes are particularly large.',
-            'Nếu hàng kích thước lớn dễ bị tuột khi đang kéo về thì tăng thông số này. Nếu hàng không quá lớn nên giữ mặc định "Off".',
-        ),
-        (
-            "BK",
-            "Down Time",
-            "Adjust by setup",
-            "Adjusts the time it takes for the claw to descend to a specific position (also impacts swing amplitude).",
-            "Chỉnh thời gian càng hạ xuống vị trí chỉ định (ảnh hưởng trực tiếp đến biên độ lắc càng).",
-        ),
-        (
-            "BL",
-            "Up Stop Delay",
-            'Default: "Off"',
-            'Default is "Off" (typically no adjustment needed). Controls delay before the claw stops once returned to upper position.',
-            'Mặc định "Off", thường không cần chỉnh. Điều khiển độ trễ dừng khi càng đã lên đến vị trí trên cùng.',
-        ),
-        (
-            "BM",
-            "Drop Depth",
-            "Adjust by setup",
-            "Adjusts how far down the claw descends. Rule: If the claw fails to reach the intended lowest position, increase BK (Down Time) first, then adjust BM (Drop Depth).",
-            "Chỉnh độ sâu thả càng. Quy tắc: Nếu càng chưa chạm tới độ sâu mong muốn, tăng BK (Down Time) trước rồi mới chỉnh BM (Drop Depth).",
+            "BM", "Drop Depth", "Adjust by setup",
+            "Độ sâu thả càng. Quy tắc: chưa tới đích → tăng BK trước rồi mới chỉnh BM.",
+            "Claw drop depth. Rule: if too shallow, increase BK first, then tune BM.",
+            False,
         ),
     ]
+
+    key_codes = {"B1", "B2", "B3", "B6", "B7", "BB", "BC", "BH", "BJ", "BK", "BM"}
 
     adv_tbl = doc.add_table(rows=len(adv_data) + 1, cols=4)
     adv_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders_none(adv_tbl)
-    set_table_fixed_layout(adv_tbl, CONTENT_WIDTH, [0.55, 1.25, 1.25, 4.05])
+    set_table_fixed_layout(adv_tbl, CONTENT_WIDTH, [0.44, 1.06, 1.24, 4.46])
+    style_header_row(
+        adv_tbl.rows[0],
+        ["Code", "Parameter", "Default / Mode", "Chức năng & Lưu ý Cài đặt (VI / EN)"],
+        pad_v=44,
+        font_size=8.1,
+    )
 
-    hdr = adv_tbl.rows[0]
-    set_row_header(hdr)
-    set_row_cant_split(hdr)
-    for idx, label in enumerate(["Code", "Parameter (EN)", "Default / Mode", "Technical Function (EN) & Hướng dẫn (VI)"]):
-        cell = hdr.cells[idx]
-        set_cell_shading(cell, HEX_DARK)
-        set_cell_margins(cell, top=80, bottom=80, left=80, right=80)
-        p = cell.paragraphs[0]
-        p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(0)
-        r = p.add_run(label)
-        r.bold = True
-        r.font.name = FONT_NAME
-        r.font.size = Pt(8.8)
-        r.font.color.rgb = RGB_WHITE
-
-    bd = {"val": "single", "sz": "4", "color": HEX_BORDER}
-    key_codes = {"B1", "B2", "B3", "B6", "B7", "BB", "BC", "BH", "BJ", "BK", "BM"}
-
-    for idx, (code, param, default, en_desc, vi_desc) in enumerate(adv_data, start=1):
+    for idx, (code, param, default, vi_desc, en_desc, is_compact) in enumerate(adv_data, start=1):
         row = adv_tbl.rows[idx]
         set_row_cant_split(row)
         is_key = code in key_codes
         bg = "FFFFFF" if idx % 2 == 1 else HEX_ROW_ALT
+        vpad = 16 if is_compact else 26
 
-        # Code cell
-        c0 = row.cells[0]
-        set_cell_shading(c0, HEX_GOLD_BG if is_key else bg)
-        set_cell_margins(c0, top=46, bottom=46, left=55, right=55)
-        set_cell_borders(c0, top=bd, bottom=bd, left=bd, right=bd)
+        c0, c1, c2, c3 = row.cells
+        for c_i, c in enumerate([c0, c1, c2, c3]):
+            set_cell_shading(c, HEX_GOLD_BG if (c_i == 0 and is_key) else bg)
+            set_cell_margins(c, top=vpad, bottom=vpad, left=45 if c_i == 0 else 58, right=45 if c_i == 0 else 58)
+            set_cell_borders(c, top=bd, bottom=bd, left=bd, right=bd)
+            c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+
         p0 = c0.paragraphs[0]
         p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p0.paragraph_format.space_before = Pt(0)
         p0.paragraph_format.space_after = Pt(0)
-        r0 = p0.add_run(code)
-        r0.bold = True
-        r0.font.name = FONT_NAME
-        r0.font.size = Pt(8.6)
-        r0.font.color.rgb = RGB_DARK if is_key else RGB_MUTED
+        add_run(p0, code, size=7.9, bold=True, color=RGB_DARK if is_key else RGB_MUTED)
 
-        # Parameter cell
-        c1 = row.cells[1]
-        set_cell_shading(c1, bg)
-        set_cell_margins(c1, top=46, bottom=46, left=75, right=65)
-        set_cell_borders(c1, top=bd, bottom=bd, left=bd, right=bd)
         p1 = c1.paragraphs[0]
         p1.paragraph_format.space_before = Pt(0)
         p1.paragraph_format.space_after = Pt(0)
-        r1 = p1.add_run(param)
-        r1.bold = is_key
-        r1.font.name = FONT_NAME
-        r1.font.size = Pt(8.6)
-        r1.font.color.rgb = RGB_DARK if is_key else RGB_MUTED
+        add_run(p1, param, size=7.9, bold=is_key, color=RGB_DARK if is_key else RGB_MUTED)
 
-        # Default cell
-        c2 = row.cells[2]
-        set_cell_shading(c2, bg)
-        set_cell_margins(c2, top=46, bottom=46, left=70, right=70)
-        set_cell_borders(c2, top=bd, bottom=bd, left=bd, right=bd)
         p2 = c2.paragraphs[0]
         p2.paragraph_format.space_before = Pt(0)
         p2.paragraph_format.space_after = Pt(0)
-        p2.paragraph_format.line_spacing = 1.08
-        r2 = p2.add_run(default)
-        r2.font.name = FONT_NAME
-        r2.font.size = Pt(8.1)
-        r2.font.color.rgb = RGB_GOLD_DARK if is_key else RGB_MUTED
+        add_run(p2, default, size=7.5, bold=is_key, color=RGB_GOLD_DARK if is_key else RGB_MUTED)
 
-        # Description cell (English primary + Vietnamese operational guide)
-        c3 = row.cells[3]
-        set_cell_shading(c3, bg)
-        set_cell_margins(c3, top=46, bottom=46, left=80, right=80)
-        set_cell_borders(c3, top=bd, bottom=bd, left=bd, right=bd)
         p3 = c3.paragraphs[0]
         p3.paragraph_format.space_before = Pt(0)
         p3.paragraph_format.space_after = Pt(0)
-        p3.paragraph_format.line_spacing = 1.09
-        r_en = p3.add_run(en_desc)
-        r_en.font.name = FONT_NAME
-        r_en.font.size = Pt(8.3)
-        r_en.font.color.rgb = RGB_DARK if is_key else RGB_MUTED
-        p3.add_run("\n")
-        r_vi = p3.add_run(f"→ {vi_desc}")
-        r_vi.italic = True
-        r_vi.font.name = FONT_NAME
-        r_vi.font.size = Pt(8.0)
-        r_vi.font.color.rgb = RGB_MUTED
+        p3.paragraph_format.line_spacing = 1.03
+        if is_compact:
+            add_run(p3, vi_desc, size=7.6, color=RGB_MUTED)
+            add_run(p3, f"  ({en_desc})", size=7.3, italic=True, color=RGB_MUTED)
+        else:
+            add_run(p3, vi_desc, size=7.8, color=RGB_DARK)
+            p3.add_run("\n")
+            add_run(p3, en_desc, size=7.3, italic=True, color=RGB_MUTED)
 
-    add_spacer(doc, 8)
+    add_spacer(doc, 4)
 
     # --- 3D. Motor Speed & Self-Diagnosis ---
-    add_subheading(doc, "D. Motor Speed (6-Axis) & Self-Diagnosis", "Tốc độ Motor 6 chiều & Tự chẩn đoán lỗi")
-    add_bilingual_bullet(
-        doc,
-        "D — Motor Speed (6 chiều): ",
-        "Điều chỉnh độc lập tốc độ di chuyển của cụm càng theo cả 6 hướng: Trái / Phải (Left / Right), Tiến / Lùi (Forward / Backward), và Xuống / Lên (Down / Up). Đặc biệt quan trọng khi đồng bộ tốc độ hạ càng với lối chơi swing 2 giai đoạn.",
-        "D — Motor Speed (6 Directions): ",
-        "Independently configure gantry & claw speed across all 6 axes: Left/Right, Forward/Backward, and Down/Up — crucial for tuning 2-stage swing responsiveness.",
-    )
-    add_bilingual_bullet(
-        doc,
-        "Self-Diagnosis (Tự chẩn đoán & Xử lý sự cố): ",
-        "Bo mạch tích hợp chế độ tự kiểm tra (Self-Diagnosis) giúp kiểm tra nhanh cảm biến, hành trình motor và cụm càng khi cần sửa chữa hoặc khắc phục sự cố (troubleshooting).",
-        "Self-Diagnosis & Troubleshooting: ",
-        "Built-in diagnostic menu for inspecting machine behavior, sensors, motors, and claw assemblies during maintenance or troubleshooting.",
-        space_after=6,
-    )
+    add_subheading(doc, "D. Motor Speed (6-Axis) & Self-Diagnosis", "Tốc độ 6 Chiều & Tự Chẩn đoán", space_before=1, space_after=3)
 
-    add_photo_placeholder(
-        doc,
-        "Ảnh màn hình menu cài đặt bo mạch / giao diện Self-Diagnosis",
-        "Controller Menu Screen / Self-Diagnosis Display Photo",
-        height_pts=40,
-        space_after=2,
-    )
+    d_tbl = doc.add_table(rows=2, cols=2)
+    d_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders_none(d_tbl)
+    set_table_fixed_layout(d_tbl, CONTENT_WIDTH, [1.65, CONTENT_WIDTH - 1.65])
+
+    d_rows = [
+        (
+            "D — Motor Speed\n(6-Axis Control)",
+            "Chỉnh độc lập tốc độ cụm càng 6 hướng: Left/Right, Forward/Backward, Down/Up — đồng bộ tốc độ hạ/nâng khớp nhịp lắc 2 giai đoạn.",
+            "Independently tune all 6 axes (L/R, F/B, Down/Up) to align Down/Up speed smoothly with 2-stage swing rhythm.",
+        ),
+        (
+            "Self-Diagnosis\n(Tự chẩn đoán lỗi)",
+            "Menu tích hợp kiểm tra nhanh cảm biến (sensor), hành trình motor và cụm càng khi bảo trì hoặc xử lý lỗi kỹ thuật.",
+            "Built-in diagnostic menu to inspect sensors, motor travel, and claw assembly during troubleshooting.",
+        ),
+    ]
+    for r_idx, (lbl, vi_t, en_t) in enumerate(d_rows):
+        row = d_tbl.rows[r_idx]
+        set_row_cant_split(row)
+        c0, c1 = row.cells
+        set_cell_shading(c0, HEX_GOLD_BG if r_idx == 0 else HEX_ROW_ALT)
+        set_cell_shading(c1, "FFFFFF" if r_idx == 0 else HEX_ROW_ALT)
+        for c in [c0, c1]:
+            set_cell_margins(c, top=36, bottom=36, left=68, right=68)
+            set_cell_borders(c, top=bd, bottom=bd, left=bd, right=bd)
+            c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+
+        p0 = c0.paragraphs[0]
+        p0.paragraph_format.space_before = Pt(0)
+        p0.paragraph_format.space_after = Pt(0)
+        p0.paragraph_format.line_spacing = 1.05
+        add_run(p0, lbl, size=8.0, bold=True, color=RGB_DARK)
+
+        p1 = c1.paragraphs[0]
+        p1.paragraph_format.space_before = Pt(0)
+        p1.paragraph_format.space_after = Pt(0)
+        p1.paragraph_format.line_spacing = 1.05
+        add_run(p1, vi_t, size=7.9, color=RGB_BODY)
+        p1.add_run("\n")
+        add_run(p1, en_t, size=7.4, italic=True, color=RGB_MUTED)
 
     # =========================================================================
-    # SECTION 4: PLUSH DISPLAY LAYOUT SOP (7 STEPS)
+    # PAGE 4: SECTION 04A — 7-STEP PLUSH DISPLAY SOP + HARDWARE PHOTOS
     # =========================================================================
     doc.add_page_break()
     add_section_header(
         doc,
         "04",
-        "SOP TRƯNG BÀY THÚ BÔNG (THEO CHUẨN NHÀ CUNG CẤP)",
-        "Plush Display Layout SOP (7 Supplier Standard Steps)",
+        "SOP TRƯNG BÀY THÚ BÔNG (7 BƯỚC) & QUY TẮC 5 LOẠI HÀNG",
+        "7-Step Plush Display SOP & 5-Category Merchandising Rules",
+        space_after=5,
     )
 
-    add_bilingual_para(
+    add_subheading(doc, "4A. Quy trình Trưng bày Thú bông (7 Bước Chuẩn)", "7-Step Plush Display SOP", space_before=0, space_after=4)
+
+    add_two_photo_grid(
         doc,
-        "Quy trình 7 bước trưng bày chuẩn dưới đây giúp tối ưu cả thẩm mỹ tủ máy lẫn độ khó kiểm soát được cho dòng sản phẩm thú bông (Plush). Các khung ảnh đính kèm sẵn phía dưới để bạn chèn ảnh thực tế từng bước sau khi chụp.",
-        "Follow this 7-step supplier SOP to balance visual abundance with controlled, fair difficulty for plush toys. Photo slots are pre-formatted below for inserting step-by-step actual display photos.",
+        (
+            IMG_CLAW_BLACK,
+            "Hình 3: Càng JS bọc mút đen (dành cho Thú bông)",
+            "Fig 3: Gold JS claw with black rubber sleeves (Plush setup)",
+            0.50,
+        ),
+        (
+            IMG_CLAW_WHITE_SNACK,
+            "Hình 4: Càng JS bọc mút trắng & thùng carton độn nền (Snack)",
+            "Fig 4: JS claw with white tip sleeves & filler carton box (Snack setup)",
+            0.50,
+        ),
+        img_width=1.68,
+        target_ratio=0.75,
         space_after=6,
     )
 
-    # Show actual claw sleeve & snack/box photos right before Steps 1-2
-    add_two_photo_grid(
-        doc,
-        IMG_CLAW_BLACK,
-        "Hình 3: Càng JS bọc mút đen (chọn mút theo độ ma sát hàng)",
-        "Fig 3: Gold JS claw with black rubber tip sleeves",
-        IMG_CLAW_WHITE_SNACK,
-        "Hình 4: Càng JS bọc mút trắng & hộp carton độn nền máy snack",
-        "Fig 4: JS claw with white tip sleeves & cardboard filler box (snack setup)",
-        img_width=1.78,
-    )
-
-    sop_steps = [
+    # Single Clean 7-Row SOP Table
+    sop_rows = [
         (
-            "Bước 1 / Step 1",
-            "Chọn sản phẩm, mút bọc càng & size máy phù hợp",
-            "Select Suitable Product, Claw Sleeves & Machine Size",
-            "Chọn kích thước thú bông khớp với độ mở càng, chọn loại mút bọc đầu càng (đen/trắng tùy độ ma sát cần thiết) và chọn kích thước tủ máy tương ứng với sản phẩm.",
-            "Match prize dimensions with claw geometry, select appropriate rubber claw sleeves for desired grip/friction, and pair with the proper cabinet size.",
-            None,  # Already illustrated by Figs 3 & 4 above
+            "Bước 1",
+            "Chọn sản phẩm, mút bọc đầu càng & size tủ phù hợp",
+            "Khớp kích cỡ thú với độ mở càng JS và kích thước tủ; lắp mút đen cho thú bông (mút trắng cho snack).",
+            "Match prize size to claw span & cabinet size; use black tip sleeves for plush (white for snacks).",
         ),
         (
-            "Bước 2 / Step 2",
-            "Chọn box độn nền vào các phần trong máy",
-            "Fill Cabinet Base with Support Boxes",
-            "Đặt các hộp/khối độn (box) vào khoang dưới của máy để nâng chiều cao trưng bày. Kích thước và số lượng box tùy chỉnh theo kích cỡ sản phẩm và tủ máy.",
-            "Place filler boxes inside the cabinet base to elevate the playfield. Box dimensions and quantity depend on the specific prize and machine size.",
-            ("Ảnh đặt box/khối độn nền bên trong tủ Plush", "Filler Boxes Placed Inside Plush Cabinet"),
+            "Bước 2",
+            "Đặt 1 thùng carton độn lên trên lớp sàn trắng mặc định",
+            "Đặt 1 thùng carton độn lên trên sàn trắng mặc định của máy để tiết kiệm stock — BẮT BUỘC che kín hoàn toàn dưới lớp thú (tuyệt đối không để lộ thùng carton).",
+            "Place 1 filler carton box atop the white floor panel to save stock — must be 100% hidden beneath plush (never exposed).",
         ),
         (
-            "Bước 3 / Step 3",
-            "Trưng bày 1 lớp nền Face-Up (xếp rất chặt)",
-            "Arrange 1st Base Layer Face-Up (Tightly Packed)",
-            "Xếp một lớp thú bông nằm ngửa mặt lên trên (face-up) làm nền, ép thật chặt và khít nhau để tạo mặt phẳng ổn định.",
-            "Lay down one base layer of plush toys facing up, packed tightly together to form a solid decorative foundation.",
-            ("Ảnh lớp nền Face-Up xếp khít", "Tightly Packed Face-Up Base Layer"),
+            "Bước 3",
+            "Xếp 1 lớp nền mặt ngửa (face-up) thật chặt kín toàn bộ sàn",
+            "Phủ kín toàn bộ mặt sàn — kể cả dưới hành lang chữ L gần lỗ rơi. Lớp nền này chỉ để trang trí, tuyệt đối không để BM chạm tới.",
+            "Pack 1 tight face-up base layer covering the entire floor (including under the L-corridor) — decorative only; BM must never reach it.",
         ),
         (
-            "Bước 4 / Step 4",
-            "Trưng bày các lớp xung quanh hướng mặt về người chơi",
-            "Arrange Surrounding Layers Facing Players",
-            "Sắp xếp các lớp thú xung quanh sao cho mặt thú hướng thẳng ra phía kính trước (phía người chơi) để tăng tối đa sức hút thị giác.",
-            "Position surrounding plush layers facing outward toward the player for maximum shelf appeal and eye contact.",
-            ("Ảnh các lớp thú xung quanh xoay mặt ra trước", "Perimeter Plush Layers Facing Outward"),
+            "Bước 4",
+            "Xếp các lớp xung quanh hướng mặt ra kính về phía người chơi",
+            "Toàn bộ thú ở các tầng xung quanh phải quay mặt thẳng ra phía kính trước để tạo cảm giác sống động và thu hút ánh nhìn.",
+            "Face all surrounding plush layers outward toward the front glass for maximum visual appeal.",
         ),
         (
-            "Bước 5 / Step 5",
-            "Chừa khoảng trống gần lỗ & Bắt buộc giữ thú tại 3 điểm A, B, C",
-            "Leave Toss Gap Near Chute While Keeping Plush at Points A, B & C",
-            "Chừa một khoảng trống sát miệng lỗ để càng có không gian ném/hất thú rơi xuống, NHƯNG vẫn phải đặt thú tại 3 điểm A, B, C quanh khu vực miệng lỗ để máy trông hấp dẫn.\n• Quy tắc độ khó: Khoảng trống gần lỗ càng lớn → càng KHÓ; càng nhỏ → càng DỄ.",
-            "Leave a clear toss zone near the drop chute so prizes can be thrown in, while keeping plush toys positioned at key points A, B, and C to maintain visual attractiveness.\n• Difficulty Rule: Larger chute gap = Harder; smaller gap = Easier.",
-            ("Ảnh khu vực miệng lỗ — Đánh dấu rõ 3 điểm A, B, C", "Chute Area Top View — Mark Points A, B, C Clearly"),
+            "Bước 5",
+            "Chừa trống hành lang chữ L — chỉ giữ 3 con thú đứng tại điểm A, B, C",
+            "Giữ trống hành lang chữ L quanh lỗ rơi phía trên lớp nền, đặt đúng 3 con thú đứng tại 3 điểm A, B, C. Quy tắc độ khó: khoảng trống lớn = KHÓ; khoảng trống nhỏ = DỄ.",
+            "Keep the L-shaped corridor above the base clear with exactly 3 standing plush at points A, B, C. Larger gap = Harder; smaller gap = Easier.",
         ),
         (
-            "Bước 6 / Step 6",
-            "Thiết lập vách chắn mica (Chiều cao tối ưu = 1/2 con thú)",
-            "Set Up Acrylic Chute Barrier (Ideal Height = 1/2 Plush Height)",
-            "Lắp vách chắn quanh miệng lỗ với chiều cao đẹp nhất bằng 1/2 chiều cao con thú. Vách cao hơn sẽ tăng độ khó, tuy nhiên nếu quá cao khách hàng sẽ giảm động lực chơi (less incentivized to play).",
-            "Install the chute barrier at an optimal height of 1/2 the plush height. A taller barrier increases difficulty, but setting it too high discourages players from trying.",
-            ("Ảnh đo chiều cao vách chắn mica bằng 1/2 thú bông", "Acrylic Barrier Height at 1/2 Plush Height"),
+            "Bước 6",
+            "Thiết lập vách chắn mica cao lý tưởng = 1/2 chiều cao con thú",
+            "Chiều cao chuẩn bằng 1/2 con thú giúp giữ độ thử thách cân bằng; vách quá cao sẽ làm khách mất động lực chơi.",
+            "Set acrylic chute barrier ideally to 1/2 plush height — too high discourages players from trying.",
         ),
         (
-            "Bước 7 / Step 7",
-            "Tạo độ dốc trưng bày về phía góc máy",
-            "Slope the Display Toward the Machine Corner",
-            "Chỉnh hoàn thiện phần trưng bày sao cho khối thú tạo độ dốc về phía góc máy, giúp tổng thể tủ nhìn đầy đặn, có chiều sâu và thu hút người chơi.",
-            "Shape the final plush arrangement so the display slopes toward the corner of the cabinet, making the machine look full and abundant.",
-            ("Ảnh hoàn thiện toàn bộ mặt trưng bày dốc về góc máy", "Completed Sloped Plush Display Overview"),
+            "Bước 7",
+            "Tạo độ dốc trưng bày cao dần về phía góc sau máy",
+            "Hoàn thiện tổng thể khối thú dốc dần lên về góc sau tủ, tạo chiều sâu trưng bày đầy đặn và bắt mắt.",
+            "Slope the finished display upward toward the rear corner so the cabinet looks lush and abundant.",
         ),
     ]
 
-    for step_idx, (badge, t_vi, t_en, b_vi, b_en, ph) in enumerate(sop_steps):
-        has_ph = ph is not None
-        tbl = doc.add_table(rows=2 if has_ph else 1, cols=2)
-        tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-        set_table_borders_none(tbl)
-        set_table_fixed_layout(tbl, CONTENT_WIDTH, [1.10, CONTENT_WIDTH - 1.10])
-        set_row_cant_split(tbl.rows[0])
+    sop_tbl = doc.add_table(rows=len(sop_rows) + 1, cols=2)
+    sop_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders_none(sop_tbl)
+    set_table_fixed_layout(sop_tbl, CONTENT_WIDTH, [0.82, CONTENT_WIDTH - 0.82])
+    style_header_row(sop_tbl.rows[0], ["Bước / Step", "Nội dung Quy chuẩn (VI & EN)"], pad_v=58, font_size=8.6)
 
-        c0, c1 = tbl.rows[0].cells
+    for idx, (step_lbl, head_vi, body_vi, body_en) in enumerate(sop_rows, start=1):
+        row = sop_tbl.rows[idx]
+        set_row_cant_split(row)
+        bg = "FFFFFF" if idx % 2 == 1 else HEX_ROW_ALT
+
+        c0, c1 = row.cells
         set_cell_shading(c0, HEX_DARK)
-        set_cell_margins(c0, top=60, bottom=60, left=60, right=60)
+        set_cell_margins(c0, top=55, bottom=55, left=45, right=45)
+        set_cell_borders(c0, top=bd, bottom=bd, left=bd, right=bd)
         c0.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         p0 = c0.paragraphs[0]
         p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p0.paragraph_format.space_before = Pt(0)
         p0.paragraph_format.space_after = Pt(0)
-        if has_ph:
-            p0.paragraph_format.keep_with_next = True
-        r0 = p0.add_run(badge.replace(" / ", "\n"))
-        r0.bold = True
-        r0.font.name = FONT_NAME
-        r0.font.size = Pt(8.6)
-        r0.font.color.rgb = RGBColor(0xFF, 0xC9, 0x33)
+        add_run(p0, step_lbl, size=8.6, bold=True, color=RGB_GOLD_BRIGHT)
+        p0.add_run("\n")
+        add_run(p0, f"Step {idx}", size=7.4, italic=True, color=RGBColor(0xD1, 0xD5, 0xDB))
 
-        set_cell_shading(c1, "FFFFFF")
-        set_cell_margins(c1, top=60, bottom=60, left=110, right=100)
-        set_cell_borders(
-            c1,
-            top={"val": "single", "sz": "4", "color": HEX_BORDER},
-            bottom={"val": "single", "sz": "4", "color": HEX_BORDER},
-            right={"val": "single", "sz": "4", "color": HEX_BORDER},
-        )
+        set_cell_shading(c1, bg)
+        set_cell_margins(c1, top=52, bottom=52, left=95, right=85)
+        set_cell_borders(c1, top=bd, bottom=bd, left=bd, right=bd)
+        c1.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         p1 = c1.paragraphs[0]
         p1.paragraph_format.space_before = Pt(0)
-        p1.paragraph_format.space_after = Pt(2)
-        p1.paragraph_format.line_spacing = 1.08
-        if has_ph:
-            p1.paragraph_format.keep_with_next = True
-        rt_vi = p1.add_run(t_vi)
-        rt_vi.bold = True
-        rt_vi.font.name = FONT_NAME
-        rt_vi.font.size = Pt(9.3)
-        rt_vi.font.color.rgb = RGB_DARK
-        p1.add_run("\n")
-        rt_en = p1.add_run(t_en)
-        rt_en.bold = True
-        rt_en.italic = True
-        rt_en.font.name = FONT_NAME
-        rt_en.font.size = Pt(8.2)
-        rt_en.font.color.rgb = RGB_GOLD_DARK
+        p1.paragraph_format.space_after = Pt(1.5)
+        p1.paragraph_format.line_spacing = 1.07
+        add_run(p1, head_vi, size=8.8, bold=True, color=RGB_DARK)
 
         p2 = c1.add_paragraph()
-        p2.paragraph_format.space_before = Pt(1)
+        p2.paragraph_format.space_before = Pt(0)
         p2.paragraph_format.space_after = Pt(0)
-        p2.paragraph_format.line_spacing = 1.10
-        if has_ph:
-            p2.paragraph_format.keep_with_next = True
-        rb_vi = p2.add_run(b_vi)
-        rb_vi.font.name = FONT_NAME
-        rb_vi.font.size = Pt(8.8)
-        rb_vi.font.color.rgb = RGB_BODY
+        p2.paragraph_format.line_spacing = 1.08
+        add_run(p2, body_vi, size=8.3, color=RGB_BODY)
         p2.add_run("\n")
-        rb_en = p2.add_run(b_en)
-        rb_en.italic = True
-        rb_en.font.name = FONT_NAME
-        rb_en.font.size = Pt(8.1)
-        rb_en.font.color.rgb = RGB_MUTED
-
-        if has_ph:
-            # Row 2 merged across both columns — physically glued to the Step card!
-            set_row_cant_split(tbl.rows[1])
-            trPr = tbl.rows[1]._tr.get_or_add_trPr()
-            trHeight = OxmlElement("w:trHeight")
-            trHeight.set(qn("w:val"), str(int(34 * 20)))
-            trHeight.set(qn("w:hRule"), "atLeast")
-            trPr.append(trHeight)
-
-            ph_cell = tbl.rows[1].cells[0].merge(tbl.rows[1].cells[1])
-            ph_cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
-            set_cell_shading(ph_cell, HEX_PLACEHOLDER_BG)
-            set_cell_margins(ph_cell, top=48, bottom=48, left=100, right=100)
-            dashed = {"val": "dashed", "sz": "6", "color": HEX_PLACEHOLDER_BD}
-            set_cell_borders(ph_cell, top=dashed, bottom=dashed, left=dashed, right=dashed)
-
-            p_ph = ph_cell.paragraphs[0]
-            p_ph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p_ph.paragraph_format.space_before = Pt(0)
-            p_ph.paragraph_format.space_after = Pt(0)
-            p_ph.paragraph_format.line_spacing = 1.08
-            r_ph1 = p_ph.add_run(f"[ CHÈN ẢNH THỰC TẾ: {ph[0]} ]")
-            r_ph1.bold = True
-            r_ph1.font.name = FONT_NAME
-            r_ph1.font.size = Pt(8.2)
-            r_ph1.font.color.rgb = RGB_MUTED
-            p_ph.add_run("\n")
-            r_ph2 = p_ph.add_run(f"[ INSERT PHOTO: {ph[1]} ]")
-            r_ph2.italic = True
-            r_ph2.font.name = FONT_NAME
-            r_ph2.font.size = Pt(7.8)
-            r_ph2.font.color.rgb = RGBColor(0x7B, 0x87, 0x94)
-
-        if step_idx < len(sop_steps) - 1:
-            add_spacer(doc, 3)
+        add_run(p2, body_en, size=7.7, italic=True, color=RGB_MUTED)
 
     # =========================================================================
-    # SECTION 5: STEP-BY-STEP SETUP & CALIBRATION WORKFLOW
+    # PAGE 5: SECTION 04B — 4 CATEGORY RULES + 5-PHOTO REAL STORE VISUAL PROOF
+    # =========================================================================
+    add_subheading(
+        doc,
+        "4B. Quy tắc Trưng bày Theo Loại Hàng (Snack · Nước · Hộp · Túi lớn)",
+        "Category-Specific Display Rules",
+        page_break=True,
+        space_after=4,
+    )
+
+    add_bilingual_para(
+        doc,
+        "Áp dụng cùng quy tắc nền tảng như Thú bông — chỉ bổ sung lưu ý đặc thù theo từng loại hàng:",
+        "Apply the same core foundation rules as Plush — add only these category-specific rules:",
+        space_after=5,
+        size_vi=9.1,
+        size_en=8.3,
+    )
+
+    cat_rows = [
+        (
+            "Snack\n(Gói bánh)",
+            "Có thể tung hết vào máy",
+            "Đổ/tung rải tự nhiên để tạo núi dốc cao dần về góc sau (không cần xếp thẳng hàng từng gói). Lắp mút trắng, cài Mid-V1 = 40.0 và Wholesaler = 5.",
+            "Can be tossed freely into the cabinet to build a natural rear-sloping mound. Use white sleeves, Mid-V1 = 40.0, Wholesaler = 5.",
+        ),
+        (
+            "Nước & Lon trụ\n(Drinks & Tubes)",
+            "Cần để nằm xuống & Bắt buộc chặn sau",
+            "Đặt chai/lon nằm ngang (nắp hướng ra kính) và bắt buộc chèn/chặn chắc ở phía sau để hàng không bị bay, lăn hoặc văng lung tung khi càng tác động.",
+            "Lay bottles/tubes horizontally (caps facing glass) and ALWAYS block the rear so items cannot roll, fly, or scatter.",
+        ),
+        (
+            "Hộp\n(Box / Blind Box)",
+            "Make sure càng có thể bám được",
+            "Nền và tường hậu xếp phẳng ngay ngắn; tầng hộp chơi phía trên đặt nghiêng/đan chéo có khe hở rõ ràng để 3 chấu càng JS bám chắc vào cạnh hộp.",
+            "Stack flat base/back wall, then angle or crisscross playable top boxes with clear gaps so all 3 JS claw prongs grip box edges.",
+        ),
+        (
+            "Túi lớn\n(Big Bag)",
+            "Make sure có thể grab được cả túi",
+            "Xếp phồng tự nhiên vừa tầm độ mở rộng của càng và lực kẹp đủ ôm trọn cả túi (nếu túi to/nặng dễ tuột khi kéo về → tăng BJ Delay Loose).",
+            "Keep bags naturally puffed so the open claw spans and grabs the entire bag cleanly (increase BJ Delay Loose if heavy bags slip).",
+        ),
+    ]
+
+    cat_tbl = doc.add_table(rows=len(cat_rows) + 1, cols=3)
+    cat_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders_none(cat_tbl)
+    set_table_fixed_layout(cat_tbl, CONTENT_WIDTH, [1.22, 1.58, 4.40])
+    style_header_row(cat_tbl.rows[0], ["Loại hàng / Type", "Nguyên tắc Cốt lõi / Key Rule", "Chi tiết Thực hiện (VI & EN)"], pad_v=55, font_size=8.4)
+
+    for idx, (cat_lbl, rule_lbl, vi_t, en_t) in enumerate(cat_rows, start=1):
+        row = cat_tbl.rows[idx]
+        set_row_cant_split(row)
+        bg = "FFFFFF" if idx % 2 == 1 else HEX_ROW_ALT
+
+        c0, c1, c2 = row.cells
+        set_cell_shading(c0, HEX_GOLD_BG)
+        set_cell_shading(c1, bg)
+        set_cell_shading(c2, bg)
+        for c in [c0, c1, c2]:
+            set_cell_margins(c, top=55, bottom=55, left=75, right=75)
+            set_cell_borders(c, top=bd, bottom=bd, left=bd, right=bd)
+            c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+
+        p0 = c0.paragraphs[0]
+        p0.paragraph_format.space_before = Pt(0)
+        p0.paragraph_format.space_after = Pt(0)
+        p0.paragraph_format.line_spacing = 1.07
+        add_run(p0, cat_lbl, size=8.4, bold=True, color=RGB_DARK)
+
+        p1 = c1.paragraphs[0]
+        p1.paragraph_format.space_before = Pt(0)
+        p1.paragraph_format.space_after = Pt(0)
+        p1.paragraph_format.line_spacing = 1.07
+        add_run(p1, rule_lbl, size=8.3, bold=True, color=RGB_GOLD_DARK)
+
+        p2 = c2.paragraphs[0]
+        p2.paragraph_format.space_before = Pt(0)
+        p2.paragraph_format.space_after = Pt(0)
+        p2.paragraph_format.line_spacing = 1.08
+        add_run(p2, vi_t, size=8.3, color=RGB_BODY)
+        p2.add_run("\n")
+        add_run(p2, en_t, size=7.7, italic=True, color=RGB_MUTED)
+
+    add_spacer(doc, 7)
+
+    # Visual Proof Gallery: 2x3 Crisp Grid (5 real store demo photos + 1 Dark-Gold Quick Matrix Card)
+    p_gal = doc.add_paragraph()
+    p_gal.paragraph_format.space_before = Pt(0)
+    p_gal.paragraph_format.space_after = Pt(4)
+    p_gal.paragraph_format.keep_with_next = True
+    add_run(p_gal, "Ảnh Thực tế Trưng bày 5 Loại Hàng tại Cửa hàng", size=9.4, bold=True, color=RGB_DARK)
+    add_run(p_gal, "  |  Real Store Display Proof (5 Categories)", size=8.6, bold=True, color=RGB_GOLD_DARK)
+
+    gallery_items = [
+        (IMG_DEMO_PLUSH, "1. Thú bông / Plush", "Mặt ngửa nền kín · 3 điểm A-B-C", 0.55),
+        (IMG_DEMO_SNACK, "2. Snack", "Tung rải tạo núi · Mút trắng · Mid-V1 40", 0.72),
+        (IMG_DEMO_DRINK, "3. Nước / Drinks", "Đặt nằm ngang · Bắt buộc chặn sau", 0.65),
+        (IMG_DEMO_BOX, "4. Hộp / Box", "Đặt nghiêng/chéo · Chừa khe bám càng", 0.56),
+        (IMG_DEMO_BIGBAG, "5. Túi lớn / Big Bag", "Xếp phồng · Ôm trọn cả túi · BJ nếu nặng", 0.52),
+    ]
+
+    gal_tbl = doc.add_table(rows=2, cols=3)
+    gal_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders_none(gal_tbl)
+    gw = CONTENT_WIDTH / 3.0
+    set_table_fixed_layout(gal_tbl, CONTENT_WIDTH, [gw, gw, gw])
+    set_row_cant_split(gal_tbl.rows[0])
+    set_row_cant_split(gal_tbl.rows[1])
+
+    for idx, (img_path, title_t, sub_t, y_anc) in enumerate(gallery_items):
+        r, c_i = divmod(idx, 3)
+        cell = gal_tbl.rows[r].cells[c_i]
+        set_cell_shading(cell, "FFFFFF")
+        set_cell_margins(cell, top=55, bottom=55, left=55, right=55)
+        set_cell_borders(cell, top=bd, bottom=bd, left=bd, right=bd)
+        cell.vertical_alignment = WD_ALIGN_VERTICAL.TOP
+
+        p_img = cell.paragraphs[0]
+        p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_img.paragraph_format.space_before = Pt(0)
+        p_img.paragraph_format.space_after = Pt(3)
+        p_img.paragraph_format.keep_with_next = True
+        if os.path.exists(img_path):
+            stream = crop_image_stream(img_path, target_ratio=1.0, y_anchor=y_anc, max_width_px=800)
+            p_img.add_run().add_picture(stream, width=Inches(2.08))
+
+        p_cap = cell.add_paragraph()
+        p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_cap.paragraph_format.space_before = Pt(0)
+        p_cap.paragraph_format.space_after = Pt(0)
+        p_cap.paragraph_format.line_spacing = 1.06
+        add_run(p_cap, title_t, size=8.2, bold=True, color=RGB_DARK)
+        p_cap.add_run("\n")
+        add_run(p_cap, sub_t, size=7.4, italic=True, color=RGB_MUTED)
+
+    # 6th Slot: Dark-Gold Quick Setup Matrix Card (balances 2x3 grid cleanly with zero filler)
+    qcell = gal_tbl.rows[1].cells[2]
+    set_cell_shading(qcell, HEX_DARK)
+    set_cell_margins(qcell, top=85, bottom=75, left=95, right=85)
+    set_cell_borders(
+        qcell,
+        top={"val": "single", "sz": "18", "color": HEX_GOLD},
+        bottom=bd,
+        left=bd,
+        right=bd,
+    )
+    qcell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+
+    qp0 = qcell.paragraphs[0]
+    qp0.paragraph_format.space_before = Pt(0)
+    qp0.paragraph_format.space_after = Pt(5)
+    add_run(qp0, "QUICK-CHECK MATRIX", size=8.8, bold=True, color=RGB_GOLD_BRIGHT)
+    qp0.add_run("\n")
+    add_run(qp0, "Thông số đối chiếu nhanh", size=7.8, italic=True, color=RGBColor(0xD1, 0xD5, 0xDB))
+
+    matrix_lines = [
+        ("Mút càng: ", "Đen (Thú/Hộp) · Trắng (Snack)"),
+        ("Mid-V1 (B3): ", "50.0 (Thú) · 40.0 (Snack)"),
+        ("Strong-V (B2): ", "30.0 (Plush mặc định)"),
+        ("Wholesaler: ", "X → X+1 (Snack mức 5)"),
+        ("Vách mica: ", "1/2 chiều cao sản phẩm"),
+        ("Lớp đáy: ", "Kín sàn — BM không chạm"),
+        ("Túi nặng: ", "Tăng BJ (Delay Loose)"),
+    ]
+    for m_lead, m_val in matrix_lines:
+        mp = qcell.add_paragraph()
+        mp.paragraph_format.space_before = Pt(0)
+        mp.paragraph_format.space_after = Pt(3.5)
+        mp.paragraph_format.line_spacing = 1.06
+        add_run(mp, "▸ ", size=7.8, bold=True, color=RGB_GOLD_BRIGHT)
+        add_run(mp, m_lead, size=7.8, bold=True, color=RGB_WHITE)
+        add_run(mp, m_val, size=7.8, color=RGBColor(0xE5, 0xE7, 0xEB))
+
+    # =========================================================================
+    # PAGE 6: SECTION 05 — 5-STEP CALIBRATION + DO / AVOID PLAYBOOK
     # =========================================================================
     doc.add_page_break()
     add_section_header(
         doc,
         "05",
-        "QUY TRÌNH CÀI ĐẶT THÔNG SỐ & TEST PLAY THỰC TẾ",
-        "Step-by-Step Machine Calibration & Test Play Workflow",
+        "QUY TRÌNH CÀI ĐẶT (5 BƯỚC) & NGUYÊN TẮC NÊN LÀM / CẤM KỴ",
+        "5-Step Calibration Sequence & DO / AVOID Operational Playbook",
+        space_after=5,
     )
 
-    add_bilingual_para(
-        doc,
-        "Sau khi hoàn tất trưng bày sản phẩm theo SOP 7 bước, tiến hành cài đặt và tinh chỉnh thông số máy theo đúng trình tự 5 bước dưới đây để đảm bảo tỷ lệ thắng hợp lý và trải nghiệm mượt mà:",
-        "Once physical display setup is complete, calibrate machine parameters in this exact 5-step sequence to ensure fair win rates and enjoyable gameplay:",
-        space_after=4,
-    )
+    add_subheading(doc, "5A. Trình tự 5 Bước Cài đặt & Test Play", "5-Step Calibration Sequence", space_before=0, space_after=4)
 
-    calib_steps = [
+    calib_rows = [
         (
             "01",
-            "Cài đặt General Settings & Wholesaler theo mục tiêu lợi nhuận",
-            "Configure General Settings & Wholesaler Pricing",
-            "• Thiết lập số xu/lần chơi theo biên lợi nhuận mục tiêu.\n"
-            "• Cân nhắc bật chế độ Wholesaler (dùng X xu được X+1 lượt chơi) để khuyến khích khách chơi nhiều lượt liên tiếp trên 1 máy.\n"
-            "• Lưu ý trao đổi với anh Naoya: Hầu hết các máy snack có thể thiết lập mức 5.",
-            "• Set tokens per play based on target profit margin.\n"
-            "• Enable Wholesaler mode (X tokens → X+1 plays) to encourage repeated plays on the same machine.\n"
-            "• Note from Naoya: Most snack machines can be set to 5.",
+            "General Settings & Wholesaler",
+            "Cài Token/Play theo mục tiêu lợi nhuận; bật Wholesaler (X → X+1) kích thích chơi nhiều lượt. Máy Snack cài mức 5 (theo anh Naoya).",
+            "Set Token/Play to profit target; enable Wholesaler (X → X+1). Snack machines: set to 5.",
         ),
         (
             "02",
-            "Cài đặt tốc độ lên/xuống của càng (Down Speed — 2 Stages)",
-            "Tune Claw Up/Down Speed for 2-Stage Gameplay",
-            "Điều chỉnh tốc độ hạ và nâng càng trong mục Motor Speed (D) sao cho khớp nhịp lắc 2 giai đoạn (lui về & grab), giúp khách căn nhịp chuẩn và tự tin khi chơi.",
-            "Set claw descending/ascending speed (Section D: Motor Speed) to match the 2-stage swing & grab technique smoothly.",
+            "Motor Speed (D) — Nhịp 2 Giai đoạn",
+            "Chỉnh tốc độ hạ/nâng càng (Down/Up) và 4 trục X/Y khớp nhịp lắc 2 giai đoạn để khách dễ căn lực văng.",
+            "Tune Motor Speed (D) Down/Up & X/Y axes to match the 2-stage swing rhythm smoothly.",
         ),
         (
             "03",
-            "Tinh chỉnh Advanced Settings theo đúng thứ tự chuẩn",
-            "Calibrate Advanced Settings in Strict Tuning Order",
-            "1) Strong-V, Mid-V1 & Time (B2, B3, B6, B7): Cài lực điện áp và thời gian sao cho càng LUÔN bám chắc và nhấc được đồ lên (nếu càng không bám/không kéo lên nổi, khách sẽ có cảm giác bị lừa/scam, rất khó thắng và mất vui).\n"
-            "2) Down Time (BK): Cài vừa đủ độ swing — lắc quá mạnh sẽ mất kiểm soát; độ swing vừa phải mới tạo gameplay thú vị.\n"
-            "3) Drop Depth (BM): Chỉnh độ sâu thả càng tùy theo từng mặt hàng để kiểm soát độ khó. KHÔNG cho càng chạm xuống tận đáy cùng vì lớp đáy chỉ là lớp trang trí.\n"
-            "4) Pull Time (BB) & Pull Power (BC): Tinh chỉnh 2 thông số này để kiểm soát độ văng/ném ngược (swing/backward toss) của thú về phía ngược lại so với lỗ khi càng lên đỉnh.",
-            "1) Strong-V, Mid-V1 & Time (B2, B3, B6, B7): Ensure the claw always grips and lifts the prize — otherwise gameplay feels unfair ('scammy'), overly difficult, and unenjoyable.\n"
-            "2) Down Time (BK): Tune for controlled swing — excessive swinging loses control; moderate swing maximizes fun.\n"
-            "3) Drop Depth (BM): Adjust depth per item to dial difficulty. Never allow the claw to drop all the way to the bottom decorative layer.\n"
-            "4) Pull Time (BB) & Pull Power (BC): Fine-tune these two parameters to control the backward swing/toss away from the chute when the claw reaches the top.",
+            "Advanced Settings — Đúng thứ tự 4 bước:\nB2/B3/B6/B7 → BK → BM → BB/BC",
+            "1) B2, B3, B6, B7: Đảm bảo càng LUÔN bám chắc & nhấc được hàng (tránh cảm giác scam).\n"
+            "2) BK (Down Time): Tạo độ swing vừa phải, kiểm soát tốt.\n"
+            "3) BM (Drop Depth): Chỉnh độ sâu theo từng loại hàng — không chạm lớp đáy trang trí.\n"
+            "4) BB (Pull Time) & BC (Pull Power): Kiểm soát lực giật/ném ngược khi càng lên đỉnh.",
+            "Strict tuning order: 1) Strong-V/Mid-V1 & Time (must grip & lift) → 2) BK (controlled swing) → 3) BM (depth above base) → 4) BB/BC (backward toss force).",
         ),
         (
             "04",
-            "Chơi thử kiểm chứng (Test Play: Người mới vs Người chơi lâu năm)",
-            "Live Test Play (Beginner vs. Experienced Player)",
-            "Trực tiếp chơi thử dưới cả hai góc độ — người mới chơi (chưa biết kỹ thuật swing) và người chơi lâu năm (thành thục lắc càng) — để đo lường tỷ lệ thắng thực tế và cảm giác cầm cần.",
-            "Test-play from both a beginner's and an experienced player's perspective to benchmark actual win rates and overall feel.",
+            "Live Test Play (Người mới vs. Pro)",
+            "Chơi thử thực tế ở cả 2 vai: Người mới (thả thẳng) và Người chơi lâu năm (lắc & bấu 2 giai đoạn) để kiểm chứng tỷ lệ thắng.",
+            "Benchmark live play as both a Beginner (straight drop) and Experienced Player (2-stage swing).",
         ),
         (
             "05",
-            "Tinh chỉnh hoàn thiện (Final Adjustments)",
-            "Make Final Adjustments for Balanced Gameplay",
-            "Điều chỉnh nhỏ lại các thông số (lực kẹp, độ sâu càng, lực ném hoặc độ rộng khoảng trống gần lỗ) cho đến khi đạt trọn vẹn 3 mục tiêu: Trưng bày hấp dẫn – Độ khó cân bằng – Trải nghiệm mượt mà.",
-            "Apply final micro-adjustments across voltage, drop depth, toss power, or chute gap until achieving balanced gameplay across all three Key Objectives: Attractive Display, Balanced Difficulty, and Smooth Gameplay.",
+            "Tinh chỉnh Hoàn thiện (Final Adjustments)",
+            "Vi chỉnh nhỏ lực kẹp, BM, BB/BC hoặc độ rộng hành lang chữ L đến khi đạt đủ 3 trụ cột: Đẹp – Cân bằng – Mượt mà.",
+            "Fine-tune voltage, BM, BB/BC, or chute gap until Attractive Display, Balanced Difficulty & Smooth Gameplay align.",
         ),
     ]
 
-    for num, t_vi, t_en, b_vi, b_en in calib_steps:
-        tbl = doc.add_table(rows=1, cols=2)
-        tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-        set_table_borders_none(tbl)
-        set_table_fixed_layout(tbl, CONTENT_WIDTH, [0.55, CONTENT_WIDTH - 0.55])
-        set_row_cant_split(tbl.rows[0])
+    cal_tbl = doc.add_table(rows=len(calib_rows) + 1, cols=3)
+    cal_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders_none(cal_tbl)
+    set_table_fixed_layout(cal_tbl, CONTENT_WIDTH, [0.46, 1.90, CONTENT_WIDTH - 2.36])
+    style_header_row(cal_tbl.rows[0], ["#", "Bước / Step", "Thao tác Chuẩn (VI & EN)"], pad_v=52, font_size=8.4)
 
-        c0, c1 = tbl.rows[0].cells
+    for idx, (num, step_t, vi_t, en_t) in enumerate(calib_rows, start=1):
+        row = cal_tbl.rows[idx]
+        set_row_cant_split(row)
+        bg = "FFFFFF" if idx % 2 == 1 else HEX_ROW_ALT
+
+        c0, c1, c2 = row.cells
         set_cell_shading(c0, HEX_GOLD)
-        set_cell_margins(c0, top=42, bottom=42, left=30, right=30)
-        c0.vertical_alignment = WD_ALIGN_VERTICAL.TOP
+        set_cell_shading(c1, HEX_GOLD_BG if idx == 3 else bg)
+        set_cell_shading(c2, bg)
+        for c_i, c in enumerate([c0, c1, c2]):
+            set_cell_margins(c, top=48, bottom=48, left=45 if c_i == 0 else 75, right=45 if c_i == 0 else 75)
+            set_cell_borders(c, top=bd, bottom=bd, left=bd, right=bd)
+            c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+
         p0 = c0.paragraphs[0]
         p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p0.paragraph_format.space_before = Pt(0)
         p0.paragraph_format.space_after = Pt(0)
-        r0 = p0.add_run(num)
-        r0.bold = True
-        r0.font.name = FONT_NAME
-        r0.font.size = Pt(10.5)
-        r0.font.color.rgb = RGB_DARK
+        add_run(p0, num, size=9.8, bold=True, color=RGB_DARK)
 
-        set_cell_shading(c1, HEX_ROW_ALT if int(num) % 2 == 0 else "FFFFFF")
-        set_cell_margins(c1, top=42, bottom=42, left=105, right=90)
-        set_cell_borders(
-            c1,
-            top={"val": "single", "sz": "4", "color": HEX_BORDER},
-            bottom={"val": "single", "sz": "4", "color": HEX_BORDER},
-            right={"val": "single", "sz": "4", "color": HEX_BORDER},
-        )
         p1 = c1.paragraphs[0]
         p1.paragraph_format.space_before = Pt(0)
-        p1.paragraph_format.space_after = Pt(1.5)
-        p1.paragraph_format.line_spacing = 1.05
-        rt_vi = p1.add_run(t_vi)
-        rt_vi.bold = True
-        rt_vi.font.name = FONT_NAME
-        rt_vi.font.size = Pt(8.9)
-        rt_vi.font.color.rgb = RGB_DARK
-        p1.add_run("  |  ")
-        rt_en = p1.add_run(t_en)
-        rt_en.bold = True
-        rt_en.italic = True
-        rt_en.font.name = FONT_NAME
-        rt_en.font.size = Pt(8.0)
-        rt_en.font.color.rgb = RGB_GOLD_DARK
+        p1.paragraph_format.space_after = Pt(0)
+        p1.paragraph_format.line_spacing = 1.07
+        add_run(p1, step_t, size=8.4, bold=True, color=RGB_DARK)
 
-        p2 = c1.add_paragraph()
-        p2.paragraph_format.space_before = Pt(1)
+        p2 = c2.paragraphs[0]
+        p2.paragraph_format.space_before = Pt(0)
         p2.paragraph_format.space_after = Pt(0)
-        p2.paragraph_format.line_spacing = 1.06
-        rb_vi = p2.add_run(b_vi)
-        rb_vi.font.name = FONT_NAME
-        rb_vi.font.size = Pt(8.3)
-        rb_vi.font.color.rgb = RGB_BODY
+        p2.paragraph_format.line_spacing = 1.08
+        add_run(p2, vi_t, size=8.2, color=RGB_BODY)
         p2.add_run("\n")
-        rb_en = p2.add_run(b_en)
-        rb_en.italic = True
-        rb_en.font.name = FONT_NAME
-        rb_en.font.size = Pt(7.7)
-        rb_en.font.color.rgb = RGB_MUTED
+        add_run(p2, en_t, size=7.6, italic=True, color=RGB_MUTED)
 
-        add_tiny_spacer(doc, 2)
+    add_spacer(doc, 8)
 
-    add_callout_box(
-        doc,
-        "2 Nguyên tắc Cấm kỵ khi Cài đặt Máy",
-        "2 Golden 'Do-Not' Rules During Calibration",
-        "1. KHÔNG chỉnh lực kẹp quá yếu khiến càng không bám và không nhấc được thú → Tạo cảm giác 'scam', khách mất hứng ngay lập tức.\n"
-        "2. KHÔNG chỉnh Drop Depth (BM) quá sâu chạm xuống lớp đáy → Lớp đáy chỉ dùng để trang trí giữ dáng tủ, không phải lớp hàng để gắp.",
-        "1. NEVER weaken Strong-V / Mid-V1 so much that the claw fails to grip and lift → Feels 'scammy' and destroys gameplay fun.\n"
-        "2. NEVER set Drop Depth (BM) down to the very bottom → The bottom layer is decorative base fill only.",
-        style="warn",
-        compact=True,
-    )
-    # Keep Word's mandatory post-table trailing paragraph tiny so no trailing blank page spawns
+    # --- 5B. Side-by-Side DO vs AVOID Table ---
+    add_subheading(doc, "5B. Nguyên tắc Nên làm (DO) & Cấm kỵ (AVOID)", "Operational DO / AVOID Checklist", space_before=0, space_after=4)
+
+    da_tbl = doc.add_table(rows=2, cols=2)
+    da_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    set_table_borders_none(da_tbl)
+    set_table_fixed_layout(da_tbl, CONTENT_WIDTH, [half_w, half_w])
+    set_row_cant_split(da_tbl.rows[0])
+    set_row_cant_split(da_tbl.rows[1])
+
+    for idx, (h_vi, h_en, bg_hex) in enumerate([
+        ("NÊN LÀM (DO — CHUẨN VẬN HÀNH)", "Recommended Best Practices", HEX_OK_BD),
+        ("CẤM KỴ (AVOID — TUYỆT ĐỐI TRÁNH)", "Critical Mistakes to Never Make", HEX_WARN_BD),
+    ]):
+        cell = da_tbl.rows[0].cells[idx]
+        set_cell_shading(cell, bg_hex)
+        set_cell_margins(cell, top=60, bottom=60, left=95, right=95)
+        set_cell_borders(cell, top=bd, bottom=bd, left=bd, right=bd)
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        add_run(p, h_vi, size=8.8, bold=True, color=RGB_WHITE)
+        p.add_run("\n")
+        add_run(p, h_en, size=7.8, italic=True, color=RGBColor(0xF3, 0xF4, 0xF6))
+
+    do_items = [
+        ("Càng luôn bám & nhấc được hàng: ", "Chỉnh Strong-V / Mid-V1 đủ lực để khách thấy rõ tương tác thật.", "Keep grip strong enough to lift reliably."),
+        ("Chỉnh BM dừng trên lớp đáy: ", "Lớp mặt ngửa dưới sàn chỉ trang trí — luôn giữ khoảng cách an toàn.", "Stop BM above the decorative face-up base."),
+        ("Chỉnh BK tạo swing vừa phải: ", "Đủ biên độ lắc mượt để khách kiểm soát bằng kỹ năng 2 giai đoạn.", "Tune moderate BK for controllable 2-stage swing."),
+        ("Vách mica chuẩn 1/2 con thú: ", "Cân bằng tỷ lệ thắng và giữ nguyên động lực chinh phục của khách.", "Keep acrylic barrier at 1/2 plush height."),
+        ("Chỉnh Top → Low V khi tắt ném đỉnh: ", "Kiểm tra kèm B1 (Volt Mode) để hành vi nhả hàng đúng ý đồ.", "Always set Low Volt Method: Top → Low V to disable top-toss."),
+    ]
+    avoid_items = [
+        ("KHÔNG cài lực kẹp yếu kiểu 'scam': ", "Càng không bám, không nhấc nổi thú làm khách mất hứng ngay lập tức.", "Never weaken grip so claw fails to grip/lift."),
+        ("KHÔNG để BM chạm lớp nền đáy: ", "Càng gắp bung lớp nền trang trí, lộ thùng carton và hỏng bố cục tủ.", "Never let BM reach bottom base or expose carton."),
+        ("KHÔNG chỉnh BK lắc quá mạnh: ", "Càng văng mất kiểm soát, khó căn điểm bấu và giảm trải nghiệm chơi.", "Never set excessive BK causing wild swing."),
+        ("KHÔNG lắp vách mica quá cao: ", "Khách nhìn vào thấy bất khả thi → bỏ đi, giảm doanh thu máy.", "Never set barrier too high — kills play motivation."),
+        ("KHÔNG quên Top → Low V: ", "Chỉ đổi chế độ mà quên Low Volt Method khiến máy vẫn ném ngược.", "Never forget Top → Low V when stopping top-tossing."),
+    ]
+
+    for idx, (bg_hex, accent_hex, mark, items) in enumerate([
+        (HEX_OK_BG, HEX_OK_BD, "✓ ", do_items),
+        (HEX_WARN_BG, HEX_WARN_BD, "✕ ", avoid_items),
+    ]):
+        cell = da_tbl.rows[1].cells[idx]
+        set_cell_shading(cell, bg_hex)
+        set_cell_margins(cell, top=70, bottom=68, left=95, right=90)
+        set_cell_borders(
+            cell,
+            top=bd,
+            bottom={"val": "single", "sz": "14", "color": accent_hex},
+            left=bd,
+            right=bd,
+        )
+        for i_idx, (lead, vi_b, en_b) in enumerate(items):
+            p = cell.paragraphs[0] if i_idx == 0 else cell.add_paragraph()
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(4 if i_idx < len(items) - 1 else 0)
+            p.paragraph_format.line_spacing = 1.07
+            add_run(p, mark, size=8.5, bold=True, color=RGB_OK if idx == 0 else RGB_WARN)
+            add_run(p, lead, size=8.4, bold=True, color=RGB_DARK)
+            add_run(p, vi_b, size=8.3, color=RGB_BODY)
+            p.add_run("\n")
+            add_run(p, f"   {en_b}", size=7.6, italic=True, color=RGB_MUTED)
+
+    # Keep Word's mandatory post-table trailing paragraph tiny so zero blank page spawns
     p_end = doc.add_paragraph()
     p_end.paragraph_format.space_before = Pt(0)
     p_end.paragraph_format.space_after = Pt(0)
     p_end.paragraph_format.line_spacing = 1.0
     p_end.add_run().font.size = Pt(1)
 
-    doc.save(OUTPUT_DOCX)
-    print("Successfully generated:", OUTPUT_DOCX)
+    # Save (with graceful preview fallback if target .docx is locked open in MS Word)
+    try:
+        doc.save(OUTPUT_DOCX)
+        print("SUCCESS_OVERWRITE:", OUTPUT_DOCX)
+    except PermissionError:
+        os.makedirs(os.path.dirname(FALLBACK_PREVIEW_DOCX), exist_ok=True)
+        doc.save(FALLBACK_PREVIEW_DOCX)
+        print("LOCKED_FALLBACK_SAVED:", FALLBACK_PREVIEW_DOCX)
 
 
 if __name__ == "__main__":
